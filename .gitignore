@@ -1,0 +1,91 @@
+# Mudrik — files Git must never track.
+# Policy: no secrets, raw data, model weights or personal data in Git
+# (see AGENTS.md, data/README.md, models/README.md).
+
+# ───────────── Secrets & environment ─────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+service-account*.json
+
+# ───────────── Python (backend/, ml/, scripts/) ─────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter: keep notebooks, drop checkpoints
+.ipynb_checkpoints/
+
+# ───────────── Frontend (Next.js) ─────────────
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vercel/
+
+# ───────────── Data (real datasets live outside Git) ─────────────
+data/local/
+data/raw/
+data/processed/
+data/**/images/
+data/**/labels/
+data/**/*.zip
+data/**/*.tar
+data/**/*.tar.gz
+data/**/*.png
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.webp
+data/**/*.parquet
+data/**/*.h5
+
+# ───────────── Model artifacts (shared storage, not Git) ─────────────
+# Keep models/README.md and per-artifact manifest.json files only.
+models/**
+!models/**/
+!models/README.md
+!models/**/manifest.json
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.pkl
+*.joblib
+
+# ───────────── Training run outputs ─────────────
+runs/
+wandb/
+mlruns/
+lightning_logs/
+
+# ───────────── Database & logs ─────────────
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# ───────────── OS & editors ─────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
