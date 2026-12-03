@@ -1,0 +1,2 @@
+# M1 · 6.3 deployment
+Local compose only: no actual authentication or persistence yet. Do not expose fixture publicly. Before deployment: platform authentication, tenant isolation, HTTPS, upload validation, rate limits, secrets, trusted model loading, Postgres migrations, immutable proposal export. Target frontend Vercel and backend Render/Railway/HF Spaces per plan; choose after checking costs and resources. Record public URL, fresh clone verification, PDF/JSON export and backup video.

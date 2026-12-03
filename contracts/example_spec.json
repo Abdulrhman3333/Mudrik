@@ -1,0 +1,138 @@
+{
+  "spec_version": 1,
+  "meta": {
+    "name": "Coffee demo",
+    "category": "ordering",
+    "purpose": "Order coffee",
+    "languages": [
+      "ar",
+      "en"
+    ]
+  },
+  "constraints": {
+    "budget_sar": null,
+    "deadline": null,
+    "platforms": [
+      "mobile"
+    ]
+  },
+  "theme": {
+    "primary": "#416a51",
+    "background": "#f6f6f2",
+    "radius": 12,
+    "mode": "light",
+    "density": "comfortable"
+  },
+  "features": [
+    {
+      "id": "f-menu",
+      "catalog_id": "menu",
+      "priority": "must",
+      "status": "included",
+      "source": "client",
+      "requires": []
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "template": "generic",
+      "components": [
+        {
+          "id": "home-bar",
+          "type": "AppBar",
+          "props": {
+            "label": "قائمة القهوة"
+          }
+        },
+        {
+          "id": "home-banner",
+          "type": "Banner",
+          "props": {
+            "label": "بيانات تجريبية / Demo data"
+          }
+        },
+        {
+          "id": "home-button",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "عرض السلة"
+          },
+          "action": {
+            "type": "navigate",
+            "screen_id": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cart",
+      "template": "generic",
+      "components": [
+        {
+          "id": "cart-bar",
+          "type": "AppBar",
+          "props": {
+            "label": "السلة"
+          }
+        },
+        {
+          "id": "cart-banner",
+          "type": "Banner",
+          "props": {
+            "label": "بيانات تجريبية / Demo data"
+          }
+        },
+        {
+          "id": "cart-button",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "إتمام الطلب"
+          },
+          "action": {
+            "type": "navigate",
+            "screen_id": "status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "template": "generic",
+      "components": [
+        {
+          "id": "status-bar",
+          "type": "AppBar",
+          "props": {
+            "label": "حالة الطلب"
+          }
+        },
+        {
+          "id": "status-banner",
+          "type": "Banner",
+          "props": {
+            "label": "بيانات تجريبية / Demo data"
+          }
+        },
+        {
+          "id": "status-button",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "العودة للقائمة"
+          },
+          "action": {
+            "type": "navigate",
+            "screen_id": "home"
+          }
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "initial_screen_id": "home"
+  },
+  "assumptions": [
+    "Fixture only: not extracted from a client message.",
+    "Payments and login are simulated."
+  ]
+}

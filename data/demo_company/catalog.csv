@@ -1,0 +1,2 @@
+id,name,category,platforms,effort_hours_min,effort_hours_max,requires,variant_group,status
+menu,Menu,ordering,"[""mobile""]",4,8,[],,supported

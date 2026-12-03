@@ -1,0 +1,2 @@
+# M4 · 1.3
+Classifiers: macro F1 and confusion matrix; change model also missed-feature rate. Effort: MAE versus median (points, not SAR). Detector: mAP@0.5 and per-class recall. Recommender: Precision@5. Style: purity with Enrico topics; palette visual inspection; optimizer: feasibility and violations. System: time to first prototype and edit correctness. Agree numerical acceptance threshold for routing before testing. Report uncertainty and missing metrics as not evaluated.

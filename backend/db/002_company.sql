@@ -1,0 +1,1 @@
+-- TODO(M1 supporting M2 6.2): companies, memberships, submissions, decisions, pinned comments, estimate overrides; RLS or equivalent API authorization.

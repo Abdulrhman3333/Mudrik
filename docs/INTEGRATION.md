@@ -1,0 +1,24 @@
+# Integration contract (provisional — M1 approves)
+All paths are relative to repo root. App Spec is data only. `backend/schemas.py` is canonical; export with `python -m scripts.export_schemas`; synchronize `frontend/src/lib/contracts.ts`. `contracts/example_spec.json` is a deliberately small coffee fixture, not live AI output. State changes are owned by M1, never the LLM. Fixed React library renders data; no generated code. JSON `requires`/`platforms` are arrays; in CSV encode as JSON strings. Catalog status values are lowercase snake_case; display human-friendly labels in UI.
+
+## Runtime boundary
+Implemented starter endpoints: `GET /health`, `POST /sessions` (201: id/state/spec/mode), `GET /sessions/{id}/spec` (AppSpec), `POST /sessions/{id}/messages` (text, selected_component_id optional; returns id/state/spec/mode/reply/route). The fixture returns unchanged specs and no actual predictions. Proposed future endpoints to agree before implementation: `POST /sessions/{id}/undo`, `/impact/confirm`, `/impact/cancel`, `/references`, `/references/confirm`, `/submit`, `/withdraw`; `GET /company/submissions`; `POST /company/submissions/{id}/decision`; use expected spec_version or equivalent optimistic concurrency for every mutation. M1 implements API and persistence; M2 calls API through frontend/src/lib/api.ts. Use 409 for invalid state/version, 422 invalid payload, 403 unauthorized. Do not treat proposed endpoints as working.
+
+## ML callable adapters (M3/M4 own implementation)
+- `ml.inference.change.predict_change(text)` and `ml.inference.requirements.predict_requirement(text)` → `{label, confidence: 0..1, model_version}`. Change labels: cosmetic, content, structural, feature, vague, question. Requirement labels: functional, non_functional, visual, constraint. Confidence threshold chosen on validation; start at 0.6. Discovery is an intake policy, not a seventh label.
+- `ml.inference.effort.estimate_effort(features,catalog,rates)` → `{hours_min,hours_max,sar_min,sar_max,source,model_version}`. Catalog-based fallback if calibration/model does not beat baseline. Story points not money.
+- `ml.inference.ui_detector.detect(image_path)` → list of `{label,confidence,bbox_xyxy}` (original pixel coordinates). Detector classes listed in data/ui/README.md; M2/M3 must agree mapping to renderer names (e.g. Button → PrimaryButton). `palette.palette(image_path,k=5)` → `{colors,shares,mode}`; `style.style_directions(...)` → 3 `{style_id,title,theme}`. `reference_theme.infer_theme(image_paths)` → `{detections,theme}` pending confirmation.
+- `ml.inference.recommender.recommend(category,known_feature_ids,limit=5)` → list of `{catalog_id,score,reason}`. Suggested features excluded from committed scope until accepted.
+- `ml.inference.optimizer.optimize_scope(features,budget_sar)` → `{original,best_within_budget,leanest_mvp,status}`; agree input keys `id,priority,cost_max_sar,requires,variant_group`; explicit infeasible status, never remove must-haves or violate dependency/variant constraints.
+- All inference functions are currently stubs. Train/export in notebooks, move serving code to `.py`, lazy-load trusted artifact once, validate shapes, capture version. No imports of heavy training libraries from backend startup until needed. ML deployment dependency pins must match the trained artifact.
+
+## Routing and version rules
+M4 routes classifier output, then independently checks candidate diff. Cosmetic/content can patch selected component props only; structural/feature go through pending impact. Compare screen IDs/templates/component structure and feature/estimate changes, not just raw screen JSON (cosmetic props are allowed). Vague → diagnosis, question → answer, low confidence → one question; intake discovery handled by M1. Pending changes do not modify committed versions. M1 validates and appends on confirmation; restore creates new version. Submitted/in_review lock enforced by API; withdraw only before review. Company decisions and tenant isolation enforced server-side. Real platform auth required before deployment; mock prototype auth is not real auth.
+
+## Parallel handoff order
+1. M1 freezes schema; M2 starts fixture renderer; M3/M4 start EDA and data collection immediately.
+2. M4 delivers catalog, label guide and metrics; M2 freezes gold scenarios; M3/M4 deliver artifacts + adapters + manifest.
+3. M4 delivers deterministic rules and routing; M3 delivers optimizer and theme proposal. M1 integrates; M2 connects UI.
+4. M2 evaluates end-to-end, M3/M4 report model results; M1 handles deployment and presentation.
+
+Unspecified interface details are scaffold decisions, not claims from the plan. Review them in kickoff; change via lead-reviewed PR, not independent agent rewrites.

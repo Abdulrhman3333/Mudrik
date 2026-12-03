@@ -1,0 +1,2 @@
+# Model artifacts (not included)
+Expected local paths: `models/ui_detector.pt`, `models/style_clusters.pkl`, `models/req_clf/`, `models/change_clf/`, `models/effort/`, `models/recommender/`. M3/M4 publish via approved shared storage, not Git. Each artifact must have a manifest (model_version, dataset/split version, metric, Python/library versions, training commit, checksum, artifact URL, trained vs pretrained). Load only trusted artifacts; pickle/joblib may execute code. Missing artifact should fail clearly, never fabricate predictions.

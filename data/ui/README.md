@@ -1,0 +1,2 @@
+# M3 · 2.1 UI data
+Local paths (ignored): `data/ui/raw/`, `data/ui/processed/`, `data/ui/splits/`. CLAY/RICO; VINS optional. Manifest columns: app_id, image_path, annotation_path, source, split. Keep app groups disjoint. Class order: Button, TextInput, Image, Icon, Text, AppBar, BottomNav, TabBar, ListItem, Card, Toggle, SearchBar. Generate YOLO yaml and document paths/licenses. Do not commit images.

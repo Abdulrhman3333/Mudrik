@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudrik Project Plan</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<style>
+:root{
+  --bg:#f2f4f1; --card:#ffffff; --ink:#1e272b; --muted:#5f6a6e; --line:#dde2dc;
+  --accent:#4f8260; --accent-soft:#e6efe7;
+  --gold:#9c7a33; --gold-soft:#f5eedc;
+  --rose:#a65f5f; --rose-soft:#f6e8e6;
+  --m1:#4f8260; --m2:#9c7a33; --m3:#a65f5f; --m4:#5c6f91;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141a1b; --card:#1b2224; --ink:#e4e9e5; --muted:#9aa5a2; --line:#2c3638;
+    --accent:#8dbe99; --accent-soft:#1f2f25;
+    --gold:#d6b46a; --gold-soft:#2f2816;
+    --rose:#d49494; --rose-soft:#352222;
+    --m1:#8dbe99; --m2:#d6b46a; --m3:#d49494; --m4:#9fb1d0;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6;font-size:15px}
+[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 80px}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:13px;white-space:nowrap}
+nav.tabs a:hover{background:var(--card);color:var(--ink)}
+.langbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+
+/* hero */
+.hero{padding:40px 0 8px}
+.hero h1{font-size:clamp(26px,4.2vw,40px);line-height:1.2;margin:0 0 12px;max-width:820px;letter-spacing:-.01em}
+[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.35}
+.hero p{color:var(--muted);margin:0;max-width:720px;font-size:16px}
+.loop{margin-top:28px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.loop .st{padding:14px 16px;border-inline-start:1px solid var(--line);position:relative}
+.loop .st:first-child{border-inline-start:none}
+.loop .st .k{font-size:28px;font-weight:700;color:var(--accent);line-height:1}
+.loop .st .h{font-weight:700;margin-top:8px}
+.loop .st .d{color:var(--muted);font-size:13px;margin-top:2px}
+.loop .st.lock{background:var(--gold-soft)}
+.loop .st.lock .k{color:var(--gold)}
+.loopnote{font-size:13px;color:var(--muted);margin-top:8px}
+@media (max-width:760px){.loop{grid-template-columns:1fr}.loop .st{border-inline-start:none;border-top:1px solid var(--line)}.loop .st:first-child{border-top:none}}
+
+/* sections */
+section{padding-top:44px;scroll-margin-top:64px}
+h2{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:14px;max-width:760px}
+.grid{display:grid;gap:12px}
+.g5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat .n{font-size:24px;font-weight:700}
+.stat .l{color:var(--muted);font-size:13px;margin-top:2px}
+
+/* routing table */
+.route{margin-top:12px}
+.route h3{margin:0 0 4px;font-size:16px}
+.route table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.route th,.route td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.route th{color:var(--muted);font-weight:600;font-size:12px}
+.route td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.tag.small{background:var(--accent-soft);color:var(--accent)}
+.tag.big{background:var(--gold-soft);color:var(--gold)}
+.tag.vague{background:var(--rose-soft);color:var(--rose)}
+.tag.disc{background:color-mix(in srgb,var(--m4) 16%,transparent);color:var(--m4)}
+.route .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media (max-width:620px){.route td:first-child{white-space:normal}}
+.callout{border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:12px 14px;border-radius:10px;margin-top:12px;font-size:14px}
+
+/* timeline */
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.controls label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+input[type=date],input[type=text]{font-family:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.days{font-size:13px;color:var(--muted);padding-bottom:8px}
+.gantt{display:grid;gap:8px}
+.grow{display:grid;grid-template-columns:minmax(140px,210px) 1fr;gap:12px;align-items:center}
+.glabel{font-size:13px;font-weight:600}
+.glabel small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.track{position:relative;height:24px;background:var(--bg);border-radius:6px;border:1px solid var(--line)}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:4px;opacity:.85}
+.today{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--rose)}
+.legend{font-size:12px;color:var(--muted);margin-top:10px}
+@media (max-width:560px){.grow{grid-template-columns:1fr}}
+
+/* members */
+.member{cursor:pointer;border-top:4px solid var(--mc)}
+.member.active{outline:2px solid var(--mc)}
+.member input{width:100%;font-weight:700;margin:2px 0 4px}
+.member .role{font-size:13px;color:var(--mc);font-weight:600}
+.member .focus{font-size:13px;margin-top:8px;color:var(--muted)}
+.pbar{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;background:var(--mc);width:0}
+.pct{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* WBS */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 14px}
+.phase{margin-bottom:14px}
+.phase>.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px 12px 0 0;font-weight:700}
+.phase>.ph .num{color:var(--accent);margin-inline-end:6px}
+.phase>.ph small{color:var(--muted);font-weight:400;white-space:nowrap}
+.tasks{border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;background:var(--card)}
+.task{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer}
+.task:first-child{border-top:none}
+.task:hover{background:var(--accent-soft)}
+.task .id{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--muted);min-width:30px}
+.task .tt{flex:1;font-size:14px}
+.task.done .tt{text-decoration:line-through;color:var(--muted)}
+.task input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.owner{font-size:11px;padding:2px 9px;border-radius:999px;color:var(--mc);background:color-mix(in srgb,var(--mc) 15%,transparent);border:1px solid color-mix(in srgb,var(--mc) 40%,transparent);white-space:nowrap;font-weight:600}
+.support{font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(540px,100%);background:var(--card);z-index:50;transform:translateX(105%);transition:transform .25s;overflow-y:auto;border-inline-start:1px solid var(--line)}
+[dir="rtl"] .drawer{transform:translateX(-105%)}
+.drawer.on{transform:translateX(0)!important}
+.dhead{position:sticky;top:0;background:var(--card);padding:16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:start}
+.dhead h3{margin:0;font-size:18px;flex:1;line-height:1.4}
+.close{border:none;background:var(--bg);color:var(--ink);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px}
+.dbody{padding:16px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.blk{margin-bottom:16px}
+.blk h4{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.blk ol{margin:0;padding-inline-start:20px}
+.blk li{margin-bottom:6px}
+.box{padding:10px 12px;border-radius:10px;font-size:14px}
+.box.tip{background:var(--accent-soft);border-inline-start:3px solid var(--accent)}
+.box.pit{background:var(--rose-soft);border-inline-start:3px solid var(--rose)}
+.box.done{background:var(--bg);border-inline-start:3px solid var(--m4)}
+.box.demo{background:var(--gold-soft);border-inline-start:3px solid var(--gold)}
+pre{direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.rules li{margin-bottom:8px}
+footer{color:var(--muted);font-size:12px;margin-top:44px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <div class="brand" id="brand"></div>
+    <nav class="tabs">
+      <a href="#overview" data-t="navOverview"></a>
+      <a href="#timeline" data-t="navTimeline"></a>
+      <a href="#team" data-t="navTeam"></a>
+      <a href="#wbs" data-t="navWbs"></a>
+      <a href="#rules" data-t="navRules"></a>
+    </nav>
+    <button class="langbtn" id="langBtn"></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1 data-t="heroTitle"></h1>
+    <p data-t="heroSub"></p>
+    <div class="loop" id="loop"></div>
+    <div class="loopnote" data-t="loopNote"></div>
+  </div>
+
+  <section id="overview">
+    <h2 data-t="ovTitle"></h2>
+    <p class="sub" data-t="ovSub"></p>
+    <div class="grid g5" id="stats"></div>
+    <div class="card route">
+      <h3 data-t="routeTitle"></h3>
+      <table><thead><tr id="routeHead"></tr></thead><tbody id="routeBody"></tbody></table>
+      <p class="note" data-t="routeNote"></p>
+    </div>
+    <div class="callout" data-t="trap"></div>
+  </section>
+
+  <section id="timeline">
+    <h2 data-t="tlTitle"></h2>
+    <p class="sub" data-t="tlSub"></p>
+    <div class="controls">
+      <label><span data-t="startLbl"></span><input type="date" id="startDate"></label>
+      <label><span data-t="endLbl"></span><input type="date" id="endDate"></label>
+      <div class="days" id="daysLeft"></div>
+    </div>
+    <div class="card"><div class="gantt" id="gantt"></div><div class="legend" data-t="todayLegend"></div></div>
+  </section>
+
+  <section id="team">
+    <h2 data-t="teamTitle"></h2>
+    <p class="sub" data-t="teamSub"></p>
+    <div class="grid g4" id="members"></div>
+  </section>
+
+  <section id="wbs">
+    <h2 data-t="wbsTitle"></h2>
+    <p class="sub" data-t="wbsSub"></p>
+    <div class="filters" id="filters"></div>
+    <p class="hint" data-t="clickHint"></p>
+    <div id="wbsTree"></div>
+  </section>
+
+  <section id="rules">
+    <h2 data-t="rulesTitle"></h2>
+    <div class="card"><ol class="rules" id="rulesList"></ol></div>
+  </section>
+
+  <footer data-t="footer"></footer>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead"><h3 id="dTitle"></h3><button class="close" id="dClose" aria-label="close">&times;</button></div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<script>
+/* ---------- storage ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- UI strings ---------- */
+const UI={
+en:{brand:"<span>Mudrik</span> App Maker plan",navOverview:"Overview",navTimeline:"Timeline",navTeam:"Team",navWbs:"Tasks",navRules:"Team rules",
+heroTitle:"From a client's idea to an app both sides agree on, before anyone writes code",
+heroSub:"Plan, timeline and work breakdown for a 4-member team. Click any task to see why it matters, the steps, the trap to avoid, when it counts as done, and what to say on demo day.",
+loopNote:"The five stages of every client session. One App Spec sits underneath all of them.",
+ovTitle:"1. The project in one minute",
+ovSub:"Small app companies lose days in meetings, and often a whole build cycle, before the client sees anything. Then the client often rejects it. Mudrik turns the client's chat into a clickable prototype, handles every change correctly, and lets the company approve, request changes or decline before development starts.",
+routeTitle:"One chat box, very different messages",
+routeNote:"The change-request classifier picks the path, and a spec diff double-checks it. This routing is the heart of the product.",
+trap:"<b>The biggest trap:</b> if the LLM writes the UI directly, Mudrik becomes a Lovable clone and the ML disappears. The rule: the LLM only edits the App Spec, trained models and rules make the decisions, and a fixed component library draws the prototype.",
+tlTitle:"2. Timeline",tlSub:"Set the start date and the real deadline; phase dates adjust automatically. Phases overlap on purpose: the walking skeleton starts in week 1 and models train in parallel.",
+startLbl:"Start date",endLbl:"Deadline (demo day)",todayLegend:"Red line = today. The overlaps are intentional so nobody waits.",daysLeft:"days to the deadline",
+teamTitle:"3. Team and roles",teamSub:"Click a member to show only their tasks. Edit names directly. Progress updates as tasks are ticked.",
+wbsTitle:"4. Work breakdown",wbsSub:"Kickoff, problem, data and EDA, walking skeleton, models, wiring, company side and deployment, then evaluation and presentation.",
+clickHint:"Click a task for details. Tick the box when it's done (saved in this browser).",
+all:"Everyone",owner:"Owner",support:"Support",dependsOn:"Depends on",
+why:"Why it matters",steps:"Steps",tip:"Tip",pitfall:"Watch out",done:"Done when",demo:"Demo day",code:"Starter code",
+rulesTitle:"5. Team rules",
+footer:"Based on the Mudrik App Maker build specification. Tuwaiq Academy AI and Data Science capstone.",
+tasksDone:"tasks done"},
+ar:{brand:"<span>مدرك</span> خطة صانع التطبيقات",navOverview:"نظرة عامة",navTimeline:"الجدول الزمني",navTeam:"الفريق",navWbs:"المهام",navRules:"قواعد الفريق",
+heroTitle:"من فكرة العميل إلى تطبيق متفق عليه بين الطرفين، قبل ما أحد يكتب سطر كود",
+heroSub:"خطة العمل والجدول الزمني وتقسيم المهام لفريق من 4 أعضاء. اضغط على أي مهمة عشان تشوف ليش مهمة، الخطوات، الغلطة اللي لازم تتجنبها، متى تعتبر خلصت، ووش تقول يوم العرض.",
+loopNote:"المراحل الخمس لكل جلسة عميل، وتحتها كلها App Spec واحد.",
+ovTitle:"١. المشروع في دقيقة",
+ovSub:"شركات التطبيقات الصغيرة تضيّع أيام في الاجتماعات، وأحيانًا أسبوع بناء كامل، قبل ما يشوف العميل أي شي. وبعدها غالبًا العميل يرفض. مدرك يحوّل محادثة العميل إلى نموذج تفاعلي، ويتعامل مع كل تعديل صح، ويخلي الشركة توافق أو تطلب تعديل أو ترفض قبل ما يبدأ التطوير.",
+routeTitle:"نفس خانة المحادثة، ورسائل مختلفة تمامًا",
+routeNote:"مصنّف طلبات التعديل يحدد المسار، ومقارنة الـ Spec تتأكد منه. هذا التوجيه هو قلب المنتج.",
+trap:"<b>الفخ الأكبر:</b> لو الـ LLM يكتب الواجهة مباشرة، مدرك يصير نسخة من Lovable وتختفي الـ ML. القاعدة: الـ LLM يعدّل الـ App Spec بس، والمودلات المدرّبة والقواعد هي اللي تقرر، ومكتبة مكونات ثابتة ترسم النموذج.",
+tlTitle:"٢. الجدول الزمني",tlSub:"حدد تاريخ البداية وموعد التسليم الحقيقي، ومواعيد المراحل تتعدل تلقائيًا. المراحل متداخلة عن قصد: الهيكل الأولي يبدأ من الأسبوع الأول، والمودلات تتدرب بالتوازي.",
+startLbl:"تاريخ البداية",endLbl:"موعد التسليم (يوم العرض)",todayLegend:"الخط الأحمر = اليوم. التداخل مقصود عشان ما أحد ينتظر.",daysLeft:"يوم على التسليم",
+teamTitle:"٣. الفريق والأدوار",teamSub:"اضغط على العضو عشان تشوف مهامه بس. تقدر تعدل الأسماء مباشرة، ونسبة الإنجاز تتحدث مع كل مهمة تخلص.",
+wbsTitle:"٤. تقسيم العمل",wbsSub:"الانطلاق، المشكلة، البيانات والـ EDA، الهيكل الأولي، المودلات، الربط، جهة الشركة والنشر، وبعدها التقييم والعرض.",
+clickHint:"اضغط على المهمة عشان تشوف التفاصيل. علّم المربع لما تخلص (ينحفظ في هذا المتصفح).",
+all:"الكل",owner:"المسؤول",support:"دعم",dependsOn:"تعتمد على",
+why:"ليش مهمة",steps:"الخطوات",tip:"نصيحة",pitfall:"انتبه",done:"تعتبر خلصت لما",demo:"يوم العرض",code:"كود للبداية",
+rulesTitle:"٥. قواعد الفريق",
+footer:"مبنية على وثيقة مواصفات بناء مدرك. مشروع التخرج لمعسكر علم البيانات والذكاء الاصطناعي في طويق.",
+tasksDone:"مهام خلصت"}
+};
+
+/* ---------- overview data ---------- */
+const LOOP=[
+{en:["Intake","Chat, and questions only about what's missing"],ar:["الاستقبال","محادثة، وأسئلة عن الناقص بس"]},
+{en:["Prototype","Clickable app with simulated logic"],ar:["النموذج","تطبيق تفاعلي بمنطق وهمي"]},
+{en:["Edit","Small changes instantly, big ones with their cost"],ar:["التعديل","الصغير فوري، والكبير مع تكلفته"]},
+{en:["Send","Proposal locked until the company responds"],ar:["الإرسال","العرض يتقفل لين ترد الشركة"],lock:true},
+{en:["Company","Approve, request changes, or decline"],ar:["الشركة","توافق أو تطلب تعديل أو ترفض"]}
+];
+const STATS=[
+{n:"B2B",en:"Small app studios pay; their clients use Mudrik free",ar:"الاستوديوهات الصغيرة تدفع، وعملاؤها يستخدمون مدرك مجانًا"},
+{n:"Spec first",en:"The AI edits a JSON App Spec; a fixed component library draws it",ar:"الذكاء الاصطناعي يعدّل App Spec بصيغة JSON، ومكتبة مكونات ثابتة ترسمه"},
+{n:"9",en:"models the team trains and evaluates against baselines",ar:"مودلات يدربها الفريق ويقيّمها مقابل مودلات أساسية"},
+{n:"3",en:"proposed app categories: ordering, booking, listings (confirm in interviews, task 1.2)",ar:"فئات تطبيقات مقترحة: الطلبات، الحجوزات، الإعلانات (تتأكد من المقابلات، المهمة 1.2)"},
+{n:"0",en:"real backends built: database, security and payments stay with the company",ar:"أنظمة خلفية حقيقية نبنيها: قاعدة البيانات والأمان والدفع مسؤولية الشركة"}
+];
+const ROUTE={head:{en:["Client types","Type","What Mudrik does"],ar:["العميل يكتب","النوع","وش يسوي مدرك"]},
+rows:[
+{c:"small",en:["\"Make the button smaller\"","Cosmetic","Applies it instantly with no questions, and shows Undo"],ar:["«صغّر الزر»","شكلي","يطبّقه فورًا بدون أسئلة، مع زر تراجع"]},
+{c:"big",en:["\"Add live delivery tracking\"","Feature","Adds the driver app and maps, re-estimates, and shows an impact card to confirm"],ar:["«أبي تتبع التوصيل مباشر»","ميزة","يضيف تطبيق السائق والخرائط، يعيد التقدير، ويعرض بطاقة الأثر للتأكيد"]},
+{c:"vague",en:["\"I don't like it\"","Vague","Asks which part (look, layout, features, flow), then shows 3 directions"],ar:["«ما عجبني»","غير واضح","يسأل وش اللي ما عجبه (الشكل، الترتيب، الميزات، التنقل) ويعرض 3 اتجاهات"]},
+{c:"disc",en:["\"I don't know what I need\"","Discovery","Asks about the business, suggests a starter feature set, and prototypes early"],ar:["«ما أدري وش أحتاج»","استكشاف","يسأل عن النشاط التجاري، يقترح ميزات أساسية، ويبني نموذج بدري"]}
+]};
+
+/* ---------- phases: a and b are fractions of the timeline ---------- */
+const PHASES=[
+{id:"P0",a:0.00,b:0.07,c:"var(--m1)",en:"Kickoff and contracts",ar:"الانطلاق والعقود"},
+{id:"P1",a:0.03,b:0.22,c:"var(--m1)",en:"Problem and validation",ar:"المشكلة والتحقق"},
+{id:"P2",a:0.05,b:0.32,c:"var(--m4)",en:"Data and EDA",ar:"البيانات والـ EDA"},
+{id:"P3",a:0.07,b:0.36,c:"var(--m2)",en:"Walking skeleton",ar:"الهيكل الأولي"},
+{id:"P4",a:0.20,b:0.62,c:"var(--m3)",en:"Models",ar:"المودلات"},
+{id:"P5",a:0.45,b:0.76,c:"var(--m4)",en:"Intelligence wiring",ar:"ربط الذكاء"},
+{id:"P6",a:0.55,b:0.88,c:"var(--m2)",en:"Company side and deployment",ar:"جهة الشركة والنشر"},
+{id:"P7",a:0.78,b:1.00,c:"var(--m1)",en:"Evaluation and presentation",ar:"التقييم والعرض"}
+];
+
+/* ---------- members ---------- */
+const MEMBERS=[
+{id:"m1",color:"var(--m1)",name:{en:"Me",ar:"أنا"},role:{en:"Team lead: product, backend, orchestrator",ar:"قائد الفريق: المنتج والـ Backend والـ Orchestrator"},
+ focus:{en:"You own the App Spec contract, the state machine and the story. Keep everyone unblocked.",ar:"أنت مسؤول عن عقد الـ App Spec والـ State Machine وقصة العرض، وتتأكد إن ما أحد واقف."}},
+{id:"m2",color:"var(--m2)",name:{en:"Member 2",ar:"العضو 2"},role:{en:"Frontend: prototype renderer and dashboards",ar:"Frontend: راسم النموذج واللوحات"},
+ focus:{en:"What people see: the phone prototype, the chat, the proposal page and the company dashboard.",ar:"الشي اللي الناس تشوفه: نموذج الجوال، المحادثة، صفحة العرض، ولوحة الشركة."}},
+{id:"m3",color:"var(--m3)",name:{en:"Member 3",ar:"العضو 3"},role:{en:"Computer vision and optimization",ar:"الرؤية الحاسوبية والتحسين"},
+ focus:{en:"UI detector, style clustering, starter feature recommender and the budget optimizer.",ar:"كاشف عناصر الواجهة، تجميع الأنماط، مقترح الميزات، ومحسّن الميزانية."}},
+{id:"m4",color:"var(--m4)",name:{en:"Member 4",ar:"العضو 4"},role:{en:"NLP and ML: classifiers and estimation",ar:"NLP و ML: المصنفات والتقدير"},
+ focus:{en:"The change and requirement classifiers, the effort estimator, and the datasets behind them.",ar:"مصنف التعديلات ومصنف المتطلبات ومقدّر الجهد، والبيانات اللي وراها."}}
+];
+
+/* ---------- tasks ---------- */
+const TASKS=[
+/* P0 */
+{id:"0.1",ph:"P0",own:"m2",sup:[],dep:[],
+en:{t:"Create the repo and folder structure",why:"One shared home for backend, frontend and ML so no work gets lost, and graders see each member's commits.",
+steps:["Folders: backend/ (FastAPI), frontend/ (Next.js), ml/ (notebooks and training), data/, docs/","Add .gitignore (venv, node_modules, model weights, large data)","One branch per task; merge through a pull request reviewed by a teammate","Pin versions early: requirements.txt and package.json"],
+tip:"Small commits with clear messages: the history is your proof that everyone contributed.",pit:"Never commit model weights or datasets; put a shared drive link in the README.",done:"Everyone cloned the repo and merged one test PR.",demo:"Flash the repo structure for 10 seconds: it signals professional execution."},
+ar:{t:"إنشاء المستودع وهيكل المجلدات",why:"مكان واحد للـ Backend والـ Frontend والـ ML عشان ما يضيع شغل أحد، والمقيّمين يشوفون commits كل عضو.",
+steps:["المجلدات: backend/ (FastAPI) و frontend/ (Next.js) و ml/ (الـ notebooks والتدريب) و data/ و docs/","أضف ‎.gitignore (venv و node_modules وأوزان المودلات والداتا الكبيرة)","Branch لكل مهمة، والدمج عن طريق Pull Request يراجعه زميل","ثبّت النسخ من البداية: requirements.txt و package.json"],
+tip:"Commits صغيرة برسائل واضحة: السجل هو دليلكم إن الكل ساهم.",pit:"لا ترفعون أوزان المودلات أو الداتا، حطوا رابط Drive في الـ README.",done:"الكل سوّى clone ودمج PR تجريبي.",demo:"اعرض هيكل المستودع 10 ثواني: يعطي انطباع تنفيذ احترافي."}},
+
+{id:"0.2",ph:"P0",own:"m1",sup:["m2","m3","m4"],dep:[],
+en:{t:"Kickoff: deadline, roles, read the build spec",why:"Everyone needs the same picture of the product before splitting work, or the pieces won't fit together.",
+steps:["Everyone reads the build spec (sections 1 to 9) before the meeting","Enter the real deadline in the Timeline section","Confirm the owner of every task in this plan","Agree a fixed 10-minute daily check-in","Decide: the full plan or the compressed 2-week plan"],
+tip:"Check-in = 3 questions: what did I finish, what's next, what's blocking me.",pit:"If the deadline is close, cutting scope on day 1 is far cheaper than cutting it in the last week.",done:"Roles, deadline and the chosen plan are written in the README.",demo:"One line in the intro on how the team split the work."},
+ar:{t:"اجتماع الانطلاق: الموعد والأدوار وقراءة وثيقة المواصفات",why:"لازم الكل يكون عنده نفس الصورة عن المنتج قبل توزيع الشغل، وإلا القطع ما بتركب على بعض.",
+steps:["الكل يقرأ وثيقة المواصفات (الأقسام 1 إلى 9) قبل الاجتماع","حطوا موعد التسليم الحقيقي في قسم الجدول الزمني","أكدوا المسؤول عن كل مهمة في هذي الخطة","اتفقوا على 10 دقائق ثابتة يوميًا للمتابعة","قرروا: الخطة الكاملة أو الخطة المختصرة (أسبوعين)"],
+tip:"المتابعة = 3 أسئلة: وش خلصت، وش التالي، وش موقفني.",pit:"لو الموعد قريب، تقليل النطاق من أول يوم أرخص بكثير من تقليله في آخر أسبوع.",done:"الأدوار والموعد والخطة المختارة مكتوبة في الـ README.",demo:"سطر في البداية عن كيف قسمتوا الشغل."}},
+
+{id:"0.3",ph:"P0",own:"m1",sup:["m2","m4"],dep:["0.2"],
+en:{t:"Freeze the App Spec schema and the catalog schema",why:"The App Spec is the contract between every part. Freeze it early and all four of you can work in parallel.",
+steps:["Write Pydantic models: meta, constraints, theme, features, screens, navigation, assumptions","Write the catalog row schema: id, name, category, platforms, effort_hours_min/max, requires, variant_group, status","Export the JSON Schema and share it with the frontend","Write one full example spec (the coffee app) to test everything against"],
+tip:"Any later schema change goes through a PR the lead approves. That rule prevents silent breakage.",pit:"Don't put UI code inside the spec. It holds data; the renderer does the drawing.",done:"backend/schemas.py merged and example_spec.json passes validation.",demo:"Show the JSON next to the prototype: the same app seen two ways."},
+ar:{t:"تثبيت مخطط الـ App Spec ومخطط الكتالوج",why:"الـ App Spec هو العقد بين كل الأجزاء. ثبّته بدري وتقدرون الأربعة تشتغلون بالتوازي.",
+steps:["اكتب Pydantic Models: meta و constraints و theme و features و screens و navigation و assumptions","اكتب مخطط صف الكتالوج: id و name و category و platforms و effort_hours_min/max و requires و variant_group و status","صدّر الـ JSON Schema وشاركه مع الـ Frontend","اكتب مثال كامل (تطبيق القهوة) عشان تختبرون كل شي عليه"],
+tip:"أي تعديل على المخطط بعدين لازم يمر بـ PR يوافق عليه القائد، هالقاعدة تمنع الكسر الصامت.",pit:"لا تحط كود واجهة داخل الـ Spec، هو بيانات بس، والرسم مسؤولية الـ Renderer.",done:"تم دمج backend/schemas.py، و example_spec.json يمر من التحقق.",demo:"اعرض الـ JSON جنب النموذج: نفس التطبيق بطريقتين."},
+code:`from pydantic import BaseModel
+from typing import Literal
+
+class Feature(BaseModel):
+    id: str
+    catalog_id: str | None = None
+    priority: Literal["must", "should", "could"] = "should"
+    status: Literal["included", "excluded", "needs_review"] = "included"
+    source: Literal["client", "dependency", "suggested"] = "client"
+    variant: str | None = None
+    requires: list[str] = []
+
+class Component(BaseModel):
+    id: str
+    type: str
+    props: dict = {}
+    action: dict | None = None
+
+class Screen(BaseModel):
+    id: str
+    template: str
+    components: list[Component] = []
+
+class AppSpec(BaseModel):
+    spec_version: int
+    meta: dict
+    constraints: dict
+    theme: dict
+    features: list[Feature]
+    screens: list[Screen]
+    navigation: dict
+    assumptions: list[str] = []`},
+
+{id:"0.4",ph:"P0",own:"m4",sup:["m1"],dep:["0.3"],
+en:{t:"Build the demo company",why:"Every company-side feature (feasibility, estimates, review) needs a company to read from.",
+steps:["About 60 catalog features across ordering, booking and listings, with effort ranges and dependencies","Rates per role and a minimum project size","10 short past projects with feature lists and actual hours","Mark everything clearly as demo data"],
+tip:"If a real Riyadh studio reviews the catalog for 30 minutes, your estimates gain real credibility.",pit:"Invented numbers presented as real will be the first thing a judge attacks.",done:"catalog.csv, rates.csv and past_projects.json in data/demo_company/.",demo:"Say plainly which numbers came from a real company and which are demo."},
+ar:{t:"بناء الشركة التجريبية",why:"كل ميزات جهة الشركة (الجدوى والتقدير والمراجعة) تحتاج شركة تقرأ منها.",
+steps:["حوالي 60 ميزة في الكتالوج للطلبات والحجوزات والإعلانات، مع نطاق الجهد والاعتماديات","أسعار لكل دور وحد أدنى لحجم المشروع","10 مشاريع سابقة مختصرة فيها قائمة الميزات والساعات الفعلية","علّموا كل شي بوضوح إنه بيانات تجريبية"],
+tip:"لو استوديو حقيقي في الرياض راجع الكتالوج 30 دقيقة، تقديراتكم تكسب مصداقية حقيقية.",pit:"الأرقام المخترعة لو عرضتوها كأنها حقيقية، أول شي بيهاجمه المحكّم.",done:"catalog.csv و rates.csv و past_projects.json في data/demo_company/.",demo:"قولوا بوضوح أي أرقام من شركة حقيقية وأيها تجريبية."}},
+
+/* P1 */
+{id:"1.1",ph:"P1",own:"m1",sup:[],dep:["0.2"],
+en:{t:"Problem statement, target customer and one-sentence pitch",why:"The idea score is won here: a real problem for a real customer, not a model looking for a use.",
+steps:["Story: days of meetings, a week of building, the client rejects it, rework the studio can't afford","Customer: small app studios (about 3 to 50 people) and freelancers, not big tech","Second problem: clients who don't know what they want","Out of scope: the client app's database, security and payments"],
+tip:"Pitch: 'Mudrik lets a client see and shape their app before the company writes code, so both sides agree before money is spent.'",pit:"Don't name Amazon as the competitor. For a small studio the real competitor is a free Figma mockup plus WhatsApp.",done:"Half-page problem statement in the README and the first slide drafted.",demo:"Open with the story of one client and one wasted week."},
+ar:{t:"تعريف المشكلة والعميل المستهدف والفكرة في جملة",why:"درجة الفكرة تنكسب هنا: مشكلة حقيقية لعميل حقيقي، مو مودل يدوّر له استخدام.",
+steps:["القصة: أيام اجتماعات، أسبوع بناء، العميل يرفض، وتعديلات ما يقدر عليها الاستوديو الصغير","العميل: استوديوهات التطبيقات الصغيرة (تقريبًا 3 إلى 50 شخص) والمستقلين، مو الشركات الكبيرة","المشكلة الثانية: عملاء ما يعرفون وش يبون","خارج النطاق: قاعدة بيانات تطبيق العميل وأمانه والدفع"],
+tip:"الفكرة في جملة: «مدرك يخلي العميل يشوف تطبيقه ويعدّله قبل ما الشركة تكتب كود، عشان الطرفين يتفقون قبل ما ينصرف ريال.»",pit:"لا تقولون المنافس أمازون. المنافس الحقيقي للاستوديو الصغير هو Figma مجاني مع واتساب.",done:"نص صفحة تعريف للمشكلة في الـ README ومسودة أول شريحة.",demo:"ابدأ العرض بقصة عميل واحد وأسبوع راح على الفاضي."}},
+
+{id:"1.2",ph:"P1",own:"m1",sup:["m2","m3","m4"],dep:["1.1"],
+en:{t:"Interview 5 to 8 small app companies",why:"Right now the problem is your opinion. Interviews turn it into evidence and give you real quotes for the slides.",
+steps:["Each member contacts 2 studios or freelancers (LinkedIn, the Tuwaiq network, people you know)","Ask: how many meetings per project? How many days until the client sees a first visual? How often is the first build rejected? What does a change round cost?","Describe the prototype idea and ask: would you pay for this? What's missing?","Log each interview in a shared sheet"],
+tip:"Ask about their last real project, not what 'usually' happens. Specific stories give honest numbers.",pit:"Don't pitch for 20 minutes and then ask if they like it. You'll only hear politeness.",done:"At least 5 interviews logged, plus one paragraph on what you learned.",demo:"One real quote on the problem slide beats any statistic you invent."},
+ar:{t:"مقابلة 5 إلى 8 شركات تطبيقات صغيرة",why:"الحين المشكلة رأيكم. المقابلات تحولها لدليل وتعطيكم اقتباسات حقيقية للشرائح.",
+steps:["كل عضو يتواصل مع استوديوين أو مستقلين (LinkedIn، شبكة طويق، المعارف)","اسألوا: كم اجتماع لكل مشروع؟ كم يوم لين يشوف العميل أول شكل؟ كم مرة يُرفض أول إصدار؟ كم تكلف جولة التعديلات؟","اشرحوا فكرة النموذج واسألوا: تدفع على شي زي كذا؟ وش ناقص؟","سجلوا كل مقابلة في Sheet مشترك"],
+tip:"اسأل عن آخر مشروع حقيقي، مو «وش يصير عادةً». القصص المحددة تعطي أرقام صادقة.",pit:"لا تشرح 20 دقيقة وبعدين تسأل «عجبك؟»، بتسمع مجاملة بس.",done:"5 مقابلات على الأقل مسجلة، وفقرة تلخص وش تعلمتوا.",demo:"اقتباس حقيقي واحد في شريحة المشكلة أقوى من أي رقم تخترعه."}},
+
+{id:"1.3",ph:"P1",own:"m4",sup:["m1"],dep:["1.1"],
+en:{t:"Define the metrics and write metrics.py",why:"Each model needs one agreed metric and a baseline, or the results table means nothing.",
+steps:["Classifiers: macro F1 plus the confusion matrix","Change classifier: also the share of feature changes predicted as cosmetic (the costly error)","Effort estimator: MAE against a median baseline","UI detector: mAP@0.5 plus recall per class","Whole system: time to first prototype, share of edits applied correctly"],
+tip:"One shared metrics.py means every member computes scores the same way.",pit:"Accuracy alone hides weak classes. Report per-class numbers.",done:"ml/metrics.py merged; the team agrees on one primary metric per model.",demo:"Say why you chose each metric in one sentence."},
+ar:{t:"تحديد المقاييس وكتابة metrics.py",why:"كل مودل يحتاج مقياس متفق عليه ومودل أساسي، وإلا جدول النتائج ما له معنى.",
+steps:["المصنفات: Macro F1 مع الـ Confusion Matrix","مصنف التعديلات: بعد نسبة تعديلات الميزات اللي انصنفت شكلية (هذا الخطأ المكلف)","مقدّر الجهد: MAE مقارنة بمودل الوسيط (Median baseline)","كاشف الواجهة: mAP@0.5 مع Recall لكل فئة","النظام كامل: الوقت لأول نموذج، ونسبة التعديلات اللي انطبقت صح"],
+tip:"ملف metrics.py واحد يعني كل عضو يحسب النتائج بنفس الطريقة.",pit:"الدقة لحالها تخبي الفئات الضعيفة، اعرضوا أرقام كل فئة.",done:"تم دمج ml/metrics.py، والفريق متفق على مقياس أساسي لكل مودل.",demo:"قل ليش اخترت كل مقياس في جملة وحدة."},
+code:`import numpy as np
+from sklearn.metrics import f1_score, mean_absolute_error
+
+def macro_f1(y_true, y_pred):
+    return f1_score(y_true, y_pred, average="macro")
+
+def missed_feature_rate(y_true, y_pred):
+    # share of real feature changes the model called cosmetic
+    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    feat = y_true == "feature"
+    return (y_pred[feat] == "cosmetic").mean()
+
+def mae_vs_median(y_train, y_true, y_pred):
+    base = np.full(len(y_true), np.median(y_train))
+    return {"model": mean_absolute_error(y_true, y_pred),
+            "median_baseline": mean_absolute_error(y_true, base)}`},
+
+/* P2 */
+{id:"2.1",ph:"P2",own:"m3",sup:[],dep:["0.1"],
+en:{t:"Download and explore the UI datasets (CLAY, RICO, VINS)",why:"The detector is your main computer vision model. You need to know the classes, their balance and the image quality first.",
+steps:["Download the CLAY labels and RICO screenshots (and VINS if time allows)","Count boxes per class and plot the imbalance","Map the dataset labels to our ~12 classes: Button, TextInput, Image, Icon, Text, AppBar, BottomNav, TabBar, ListItem, Card, Toggle, SearchBar","Convert to YOLO format; split by app, not by screen"],
+tip:"Screens from the same app look alike. Splitting by app is what keeps the test honest.",pit:"RICO is 2017 Android. Don't expect it to look like modern iOS apps.",done:"notebooks/ui_eda.ipynb with class counts, and the dataset ready in YOLO format.",demo:"One slide: a screenshot with its boxes, plus the class counts."},
+ar:{t:"تحميل واستكشاف بيانات الواجهات (CLAY و RICO و VINS)",why:"كاشف الواجهة هو مودل الرؤية الحاسوبية الأساسي. لازم تعرف الفئات وتوازنها وجودة الصور أول.",
+steps:["حمّل تصنيفات CLAY وصور RICO (و VINS لو فيه وقت)","احسب عدد الصناديق لكل فئة وارسم عدم التوازن","اربط تصنيفات الداتا بفئاتنا الـ 12 تقريبًا: Button و TextInput و Image و Icon و Text و AppBar و BottomNav و TabBar و ListItem و Card و Toggle و SearchBar","حوّلها لصيغة YOLO، وقسّم حسب التطبيق مو حسب الشاشة"],
+tip:"شاشات نفس التطبيق تتشابه، والتقسيم حسب التطبيق هو اللي يخلي الاختبار صادق.",pit:"RICO من أندرويد 2017، لا تتوقع يشبه تطبيقات iOS الحديثة.",done:"notebooks/ui_eda.ipynb فيه عدد الفئات، والداتا جاهزة بصيغة YOLO.",demo:"شريحة وحدة: لقطة شاشة مع صناديقها، وعدد الفئات."}},
+
+{id:"2.2",ph:"P2",own:"m4",sup:[],dep:["0.1"],
+en:{t:"Explore the text datasets (PROMISE_exp, Deep-SE, TAWOS)",why:"You need to see what story points really look like before promising cost estimates.",
+steps:["PROMISE_exp: class balance of the 969 requirements and text length","Deep-SE and TAWOS: story point distribution per project, and outliers","Check how differently projects use points (a 5 in one team is not a 5 in another)","Write 3 findings in plain words"],
+tip:"A box plot of points per project shows instantly why cross-project estimation is hard.",pit:"Story points are not hours or SAR. Never present them as cost.",done:"notebooks/text_eda.ipynb with charts and 3 written findings.",demo:"Use the box plot to explain why estimates are shown as ranges."},
+ar:{t:"استكشاف بيانات النصوص (PROMISE_exp و Deep-SE و TAWOS)",why:"لازم تشوف شكل الـ Story Points الحقيقي قبل ما توعد بتقدير تكلفة.",
+steps:["PROMISE_exp: توازن الفئات في الـ 969 متطلب وطول النصوص","Deep-SE و TAWOS: توزيع الـ Story Points لكل مشروع والقيم الشاذة","شوف كيف كل مشروع يستخدم النقاط (5 عند فريق مو نفس 5 عند فريق ثاني)","اكتب 3 استنتاجات بكلام بسيط"],
+tip:"Box Plot للنقاط لكل مشروع يوضح فورًا ليش التقدير بين المشاريع صعب.",pit:"الـ Story Points مو ساعات ولا ريالات، لا تعرضها كأنها تكلفة.",done:"notebooks/text_eda.ipynb فيه رسوم و3 استنتاجات مكتوبة.",demo:"استخدم الـ Box Plot عشان تشرح ليش التقديرات تظهر كنطاق."}},
+
+{id:"2.3",ph:"P2",own:"m4",sup:["m1","m2","m3"],dep:["0.3"],
+en:{t:"Build the change-request dataset",why:"No public dataset exists for this, and this model carries the product's main promise.",
+steps:["Write a one-page label guide: cosmetic, content, structural, feature, vague, question, with 5 examples each","Each member writes about 150 messages in Arabic, English and mixed (about 600 in total)","Paraphrase with an LLM up to about 1,500; a human checks every synthetic row","Keep a test set of 300 human-written messages only","Two people label the same 200 messages; compute Cohen's kappa"],
+tip:"Write messages the way Saudi clients really talk: «ابي الزر اصغر شوي» is a better example than formal Arabic.",pit:"Synthetic rows in the test set inflate your score. Keep the test set 100% human.",done:"data/change_requests.csv with a split column, the label guide, and kappa of at least 0.7.",demo:"'We built our own Arabic dataset' is a strong line. Say how and why."},
+ar:{t:"بناء بيانات طلبات التعديل",why:"ما فيه داتا عامة لهذا، وهذا المودل يحمل الوعد الأساسي للمنتج.",
+steps:["اكتب دليل تصنيف من صفحة: شكلي، محتوى، هيكلي، ميزة، غير واضح، سؤال، مع 5 أمثلة لكل وحدة","كل عضو يكتب حوالي 150 رسالة بالعربي والإنجليزي والمخلوط (تقريبًا 600 كلها)","سوّ Paraphrase بالـ LLM لين توصل حوالي 1,500، وإنسان يراجع كل صف مولّد","خلّ مجموعة اختبار من 300 رسالة مكتوبة بيد بشر بس","شخصين يصنفون نفس الـ 200 رسالة وتحسبون Cohen's Kappa"],
+tip:"اكتبوا الرسائل زي ما يتكلم العميل السعودي فعلًا: «ابي الزر اصغر شوي» أفضل من الفصحى الرسمية.",pit:"الصفوف المولّدة في الاختبار تنفخ النتيجة. خلوا الاختبار بشري 100%.",done:"data/change_requests.csv فيه عمود التقسيم، ودليل التصنيف، و Kappa ما تقل عن 0.7.",demo:"«بنينا داتا عربية خاصة فينا» جملة قوية، قولوا كيف وليش."},
+code:`import pandas as pd
+from sklearn.metrics import cohen_kappa_score
+
+df = pd.read_csv("data/agreement_200.csv")  # columns: text, label_a, label_b
+print("kappa:", cohen_kappa_score(df.label_a, df.label_b))`},
+
+{id:"2.4",ph:"P2",own:"m2",sup:["m1"],dep:["0.3"],
+en:{t:"Write the gold scenarios",why:"40 scripted client sessions let you test the whole system the same way every time.",
+steps:["30 clear briefs and 10 vague ones across the 3 categories","For each: the client's messages, the expected features, budget and deadline","Include 5 over-budget cases and 5 with a feature the company doesn't offer","Store them as JSON so tests can replay them"],
+tip:"Write them before the system works, so you can't bend them to fit the results.",pit:"Don't use these scenarios as training examples. They're your exam.",done:"data/gold_scenarios.json with 40 entries, reviewed by the lead.",demo:"Pick the best one as the live demo script."},
+ar:{t:"كتابة السيناريوهات الذهبية",why:"40 جلسة عميل مكتوبة مسبقًا تخليكم تختبرون النظام كامل بنفس الطريقة كل مرة.",
+steps:["30 طلب واضح و10 غامضة على الفئات الثلاث","لكل وحدة: رسائل العميل، الميزات المتوقعة، الميزانية والموعد","حطوا 5 فوق الميزانية و5 فيها ميزة الشركة ما تقدمها","احفظوها JSON عشان الاختبارات تعيد تشغيلها"],
+tip:"اكتبوها قبل ما يشتغل النظام، عشان ما تفصّلونها على النتائج.",pit:"لا تستخدمون هالسيناريوهات في التدريب، هي اختباركم.",done:"data/gold_scenarios.json فيه 40 سيناريو راجعها القائد.",demo:"اختاروا أفضل واحد كنص للديمو المباشر."}},
+
+{id:"2.5",ph:"P2",own:"m3",sup:["m2"],dep:["2.1"],
+en:{t:"Label about 150 modern app screenshots",why:"This is the real test of your detector: the screenshots clients will actually upload.",
+steps:["Collect screenshots from modern iOS and Android apps in the 3 categories","Label boxes in CVAT or Roboflow with the same 12 classes","Keep about 100 for testing and about 50 for fine-tuning","Note the source of each image"],
+tip:"Split the labeling: 75 screenshots each takes about one evening.",pit:"Inconsistent boxes (sometimes the icon, sometimes icon plus text) ruin mAP. Agree on the rules first.",done:"The modern test set is exported in YOLO format.",demo:"Show the RICO score next to the modern score: the honest gap makes a good slide."},
+ar:{t:"تصنيف حوالي 150 لقطة شاشة لتطبيقات حديثة",why:"هذا الاختبار الحقيقي للكاشف: اللقطات اللي العملاء فعلًا بيرفعونها.",
+steps:["اجمع لقطات من تطبيقات iOS وأندرويد حديثة في الفئات الثلاث","صنّف الصناديق في CVAT أو Roboflow بنفس الـ 12 فئة","خلّ حوالي 100 للاختبار وحوالي 50 للـ Fine-tuning","سجّل مصدر كل صورة"],
+tip:"قسموا التصنيف: 75 لقطة لكل واحد تاخذ تقريبًا سهرة وحدة.",pit:"الصناديق غير المتناسقة (مرة الأيقونة ومرة الأيقونة مع النص) تخرب الـ mAP. اتفقوا على القواعد أول.",done:"مجموعة الاختبار الحديثة مصدّرة بصيغة YOLO.",demo:"اعرض النتيجة على RICO جنب النتيجة على الحديثة: الفرق الصادق شريحة ممتازة."}},
+
+/* P3 */
+{id:"3.1",ph:"P3",own:"m1",sup:[],dep:["0.3"],
+en:{t:"FastAPI backend and the session state machine",why:"The orchestrator decides every step. If it's plain code, the system is predictable and testable.",
+steps:["States: intake, clarifying, generating, editing, impact_confirm, diagnosing, ready, submitted, in_review, approved, changes_requested, declined, withdrawn","A transitions table: which state may move to which","Endpoints: POST /sessions, POST /sessions/{id}/messages, GET /sessions/{id}/spec","Postgres tables: sessions, messages, spec_versions"],
+tip:"Write unit tests for illegal moves (for example, editing a submitted session must fail).",pit:"Never let the LLM change the state. It suggests; the orchestrator decides.",done:"uvicorn runs, and /docs creates a session and returns its spec.",demo:"Show the state diagram for 15 seconds. It answers 'how do you control the AI?'"},
+ar:{t:"الـ Backend بـ FastAPI والـ State Machine للجلسة",why:"الـ Orchestrator يقرر كل خطوة. لو كان كود عادي، النظام يصير متوقع وقابل للاختبار.",
+steps:["الحالات: intake و clarifying و generating و editing و impact_confirm و diagnosing و ready و submitted و in_review و approved و changes_requested و declined و withdrawn","جدول انتقالات: أي حالة تقدر تروح لأي حالة","الـ Endpoints: POST /sessions و POST /sessions/{id}/messages و GET /sessions/{id}/spec","جداول Postgres: sessions و messages و spec_versions"],
+tip:"اكتب Unit Tests للانتقالات الممنوعة (مثلًا تعديل جلسة مُرسلة لازم يفشل).",pit:"لا تخلي الـ LLM يغير الحالة أبد. هو يقترح، والـ Orchestrator يقرر.",done:"uvicorn يشتغل، و ‎/docs ينشئ جلسة ويرجّع الـ Spec حقها.",demo:"اعرض رسم الحالات 15 ثانية: يجاوب على سؤال «كيف تتحكمون في الذكاء الاصطناعي؟»"},
+code:`from enum import Enum
+
+class S(str, Enum):
+    INTAKE = "intake"; EDITING = "editing"; IMPACT = "impact_confirm"
+    READY = "ready"; SUBMITTED = "submitted"; IN_REVIEW = "in_review"
+    APPROVED = "approved"; CHANGES = "changes_requested"
+    DECLINED = "declined"; WITHDRAWN = "withdrawn"
+
+ALLOWED = {
+    S.INTAKE: {S.EDITING},
+    S.EDITING: {S.IMPACT, S.READY},
+    S.IMPACT: {S.EDITING},
+    S.READY: {S.SUBMITTED, S.EDITING},
+    S.SUBMITTED: {S.IN_REVIEW, S.WITHDRAWN},
+    S.WITHDRAWN: {S.EDITING},
+    S.IN_REVIEW: {S.APPROVED, S.CHANGES, S.DECLINED},
+    S.CHANGES: {S.EDITING},
+}
+
+def move(current: S, new: S) -> S:
+    if new not in ALLOWED.get(current, set()):
+        raise ValueError(f"{current} cannot go to {new}")
+    return new`},
+
+{id:"3.2",ph:"P3",own:"m2",sup:[],dep:["0.3"],
+en:{t:"Component library and spec renderer",why:"This is what clients see. A fixed library is also what separates Mudrik from prompt-to-app generators.",
+steps:["A phone frame inside an iframe","First 10 components: AppBar, BottomTabs, SearchBar, ProductGrid, ProductCard, ListItem, PrimaryButton, TextField, Banner, Toast","A renderer that maps spec.screens[].components[] to React components","Arabic first: dir=rtl, logical CSS properties, an Arabic font, plus an English toggle","Theme tokens (colors, radius, mode) read from spec.theme"],
+tip:"Build each component once with props. Never special-case a single app.",pit:"Pixel-perfect polish eats weeks. Clear and consistent beats beautiful.",done:"example_spec.json renders as a clickable 3-screen app.",demo:"Change a value in the JSON live and let them watch the app change."},
+ar:{t:"مكتبة المكونات وراسم الـ Spec",why:"هذا اللي يشوفه العميل. والمكتبة الثابتة هي اللي تفرّق مدرك عن مولّدات التطبيقات من البرومبت.",
+steps:["إطار جوال داخل iframe","أول 10 مكونات: AppBar و BottomTabs و SearchBar و ProductGrid و ProductCard و ListItem و PrimaryButton و TextField و Banner و Toast","Renderer يحوّل spec.screens[].components[] إلى مكونات React","العربي أول: dir=rtl و CSS منطقي وخط عربي، مع مفتاح للإنجليزي","الألوان والزوايا والوضع تنقرأ من spec.theme"],
+tip:"ابنِ كل مكون مرة وحدة بـ Props، ولا تسوي حالة خاصة لتطبيق واحد.",pit:"التلميع لين يصير مثالي ياكل أسابيع. الوضوح والتناسق أهم من الجمال.",done:"example_spec.json يترسم كتطبيق تفاعلي من 3 شاشات.",demo:"غيّر قيمة في الـ JSON مباشرة وخلهم يشوفون التطبيق يتغير."}},
+
+{id:"3.3",ph:"P3",own:"m1",sup:["m4"],dep:["3.1"],
+en:{t:"Chat to spec: LLM extraction with validation",why:"Turns the client's words into a structured spec that every other part can read.",
+steps:["Prompt the LLM to return JSON that matches the App Spec schema, nothing else","Validate with Pydantic; on failure, retry once with the error message","Map extracted features to catalog rows; unknown ones become needs_review","Anything unknown becomes an explicit assumption, not a silent guess"],
+tip:"Put the LLM behind one class (LLMService) so switching providers is a one-file change.",pit:"Test with Saudi dialect from day one, not only clean English.",done:"10 gold scenarios produce valid specs.",demo:"Type a messy Arabic request live and show the clean feature list it becomes."},
+ar:{t:"من المحادثة إلى الـ Spec: استخراج بالـ LLM مع التحقق",why:"يحوّل كلام العميل إلى Spec منظم تقدر كل الأجزاء الثانية تقراه.",
+steps:["اطلب من الـ LLM يرجّع JSON مطابق لمخطط الـ App Spec وبس","تحقق بـ Pydantic، ولو فشل أعد المحاولة مرة وحدة مع رسالة الخطأ","اربط الميزات المستخرجة بصفوف الكتالوج، واللي ما تنعرف تصير needs_review","أي شي مو معروف يصير افتراض واضح، مو تخمين صامت"],
+tip:"حط الـ LLM خلف كلاس واحد (LLMService) عشان تغيير المزود يكون في ملف واحد.",pit:"اختبروا باللهجة السعودية من أول يوم، مو بالإنجليزي النظيف بس.",done:"10 سيناريوهات ذهبية تطلع Spec صحيح.",demo:"اكتب طلب عربي عشوائي مباشرة، واعرض قائمة الميزات النظيفة اللي طلعت منه."}},
+
+{id:"3.4",ph:"P3",own:"m2",sup:["m1"],dep:["3.2"],
+en:{t:"Small edits: JSON Patch, select-to-edit, versions, undo",why:"'Make the button smaller' must work instantly and correctly, or nobody trusts the rest.",
+steps:["In edit mode, tapping a component highlights it and sends its id with the next message","The LLM returns a JSON Patch (RFC 6902) for that id only","Validate the patched spec, save it as a new version, re-render","An Undo button restores the previous version"],
+tip:"Selection removes the hardest part of small edits: guessing which button the client means.",pit:"Never overwrite versions. Restoring v4 creates v8 as a copy of it.",done:"20 scripted cosmetic edits apply correctly, each in under 3 seconds.",demo:"Tap the button, say 'smaller', watch it change. Then press Undo."},
+ar:{t:"التعديلات الصغيرة: JSON Patch والتحديد للتعديل والإصدارات والتراجع",why:"«صغّر الزر» لازم يشتغل فورًا وصح، وإلا ما أحد بيثق بالباقي.",
+steps:["في وضع التعديل، الضغط على مكون يظلله ويرسل الـ id حقه مع الرسالة الجاية","الـ LLM يرجّع JSON Patch (RFC 6902) لهذا الـ id بس","تحقق من الـ Spec بعد التعديل، احفظه كإصدار جديد، وأعد الرسم","زر التراجع يرجّع الإصدار السابق"],
+tip:"التحديد يشيل أصعب جزء في التعديلات الصغيرة: تخمين أي زر يقصد العميل.",pit:"لا تمسحون الإصدارات أبد. استرجاع v4 ينشئ v8 كنسخة منه.",done:"20 تعديل شكلي مكتوب ينطبق صح، كل واحد في أقل من 3 ثواني.",demo:"اضغط الزر، قل «أصغر»، يتغير. بعدين اضغط تراجع."},
+code:`import jsonpatch
+from schemas import AppSpec
+
+def apply_edit(spec: dict, patch: list) -> dict:
+    new = jsonpatch.apply_patch(spec, patch)
+    AppSpec.model_validate(new)          # raises if the edit broke the spec
+    new["spec_version"] = spec["spec_version"] + 1
+    return new`},
+
+{id:"3.5",ph:"P3",own:"m2",sup:[],dep:["3.2"],
+en:{t:"Mock runtime: login, cart, navigation",why:"The client must feel the app working without any real backend.",
+steps:["Login: any phone number works; the OTP is always 1234","Cart and orders in an in-memory store (Zustand): add, remove, totals","Spec actions: navigate, back, open modal, show toast","A payment sheet that always succeeds, labeled demo, and a static map image for tracking","Mock data packs per category (menu items, services, listings)"],
+tip:"Put a banner on every prototype: 'Prototype. Buttons and data are simulated.' It sets expectations.",pit:"Don't build real login or payments here. That's out of scope by design.",done:"A full order flow (login, add to cart, checkout, order status) works with no server data.",demo:"Hand the laptop to a judge and let them order a coffee."},
+ar:{t:"التشغيل الوهمي: الدخول والسلة والتنقل",why:"العميل لازم يحس إن التطبيق شغال بدون أي Backend حقيقي.",
+steps:["الدخول: أي رقم جوال يمشي، والـ OTP دايمًا 1234","السلة والطلبات في Store بالذاكرة (Zustand): إضافة وحذف ومجموع","أفعال الـ Spec: انتقال، رجوع، فتح نافذة، إظهار تنبيه","صفحة دفع تنجح دايمًا ومكتوب عليها تجريبي، وصورة خريطة ثابتة للتتبع","بيانات وهمية لكل فئة (قائمة منتجات، خدمات، إعلانات)"],
+tip:"حط شريط في كل نموذج: «نموذج تجريبي. الأزرار والبيانات محاكاة.» يضبط التوقعات.",pit:"لا تبنون تسجيل دخول أو دفع حقيقي هنا، هذا خارج النطاق عن قصد.",done:"رحلة طلب كاملة (دخول، إضافة للسلة، دفع، حالة الطلب) تشتغل بدون بيانات سيرفر.",demo:"أعط اللابتوب لمحكّم وخلّه يطلب قهوة."}},
+
+/* P4 */
+{id:"4.1",ph:"P4",own:"m3",sup:[],dep:["2.1","2.5"],
+en:{t:"Train the UI component detector (YOLO)",why:"Your main deep learning and computer vision model, with a clear metric.",
+steps:["Fine-tune a small YOLO model on CLAY (or VINS) with the 12 classes","Evaluate on the RICO test split and on the modern test set","Fine-tune again with the ~50 modern screenshots, then re-evaluate","Report mAP@0.5 and recall per class"],
+tip:"Start with the nano model on Colab. Only go bigger if the gain is worth it.",pit:"A detection that doesn't change the spec is a demo, not a feature. Plan how the output feeds the theme (task 5.5).",done:"models/ui_detector.pt and a results table (RICO test vs modern test).",demo:"Upload a screenshot live: boxes appear, and the prototype adopts the style."},
+ar:{t:"تدريب كاشف عناصر الواجهة (YOLO)",why:"مودل التعلم العميق والرؤية الحاسوبية الأساسي عندكم، وبمقياس واضح.",
+steps:["سوّ Fine-tune لمودل YOLO صغير على CLAY (أو VINS) بالـ 12 فئة","قيّم على اختبار RICO وعلى الاختبار الحديث","أعد الـ Fine-tune بالـ 50 لقطة الحديثة تقريبًا وقيّم مرة ثانية","اعرض mAP@0.5 و Recall لكل فئة"],
+tip:"ابدأ بنسخة nano على Colab، وكبّر بس لو الفرق يستاهل.",pit:"الكشف اللي ما يغير الـ Spec ديمو مو ميزة. خطط كيف المخرجات تغذي التصميم (المهمة 5.5).",done:"models/ui_detector.pt وجدول النتائج (اختبار RICO مقابل الحديث).",demo:"ارفع لقطة مباشرة: تطلع الصناديق، والنموذج ياخذ نفس الستايل."},
+code:`from ultralytics import YOLO
+
+model = YOLO("yolov8n.pt")
+model.train(data="ui12.yaml", epochs=50, imgsz=640, batch=16)
+metrics = model.val(data="ui12_modern.yaml")   # the honest test
+print(metrics.box.map50)`},
+
+{id:"4.2",ph:"P4",own:"m3",sup:[],dep:["2.1"],
+en:{t:"Palette extraction and style clustering",why:"Turns reference screenshots into a theme, and powers the '3 visual directions' for unhappy clients.",
+steps:["Palette: K-Means (k=5) on pixels gives the main colors and dark or light mode","Embed RICO screens with a pretrained CLIP or ViT","Reduce with PCA, then cluster with K-Means or HDBSCAN; inspect clusters by eye","Check clusters against Enrico topics (purity) and keep 6 to 8 named styles"],
+tip:"Name a cluster only after looking at 20 screens from it. Numbers alone mean nothing.",pit:"Don't assume a cluster is a business category. Validate it.",done:"palette.py, style_clusters.pkl and a grid image per cluster.",demo:"Say 'I don't like it' live and three style directions appear."},
+ar:{t:"استخراج الألوان وتجميع الأنماط",why:"يحوّل لقطات المراجع إلى تصميم، ويشغّل «3 اتجاهات بصرية» للعميل اللي ما عجبه.",
+steps:["الألوان: K-Means (k=5) على البكسلات يعطي الألوان الأساسية والوضع فاتح أو داكن","حوّل شاشات RICO إلى Embeddings بمودل CLIP أو ViT جاهز","خفّض الأبعاد بـ PCA وبعدين جمّع بـ K-Means أو HDBSCAN، وافحص المجموعات بعينك","قارن المجموعات بمواضيع Enrico (Purity)، وخلّ 6 إلى 8 أنماط بأسماء"],
+tip:"سمّ المجموعة بس بعد ما تشوف 20 شاشة منها، الأرقام لحالها ما تعني شي.",pit:"لا تفترض إن المجموعة فئة تجارية، تحقق منها.",done:"palette.py و style_clusters.pkl وصورة شبكة لكل مجموعة.",demo:"قل «ما عجبني» مباشرة، وتطلع 3 اتجاهات بصرية."},
+code:`import numpy as np
+from PIL import Image
+from sklearn.cluster import KMeans
+
+def palette(path, k=5):
+    img = np.asarray(Image.open(path).convert("RGB").resize((200, 400)))
+    px = img.reshape(-1, 3)
+    km = KMeans(n_clusters=k, n_init=5, random_state=42).fit(px)
+    share = np.bincount(km.labels_) / len(px)
+    order = share.argsort()[::-1]
+    return km.cluster_centers_[order].astype(int), share[order]`},
+
+{id:"4.3",ph:"P4",own:"m4",sup:[],dep:["2.2","1.3"],
+en:{t:"Requirement classifier",why:"Tags each requirement (functional, non-functional, visual, constraint) so the spec builder knows where it goes.",
+steps:["Baseline: TF-IDF plus Logistic Regression on PROMISE_exp","Then fine-tune a multilingual encoder (XLM-R or multilingual-E5)","Add at least 300 labeled Arabic requirements and test on Arabic separately","Compare in one table: model, macro F1 in English, macro F1 in Arabic"],
+tip:"If the baseline is close to the transformer, say so. Simpler is a valid choice.",pit:"PROMISE_exp is small and English. A high English score says little about Arabic clients.",done:"models/req_clf and its row in results.csv.",demo:"One line: 'trained on a known English benchmark, tested on our own Arabic set'."},
+ar:{t:"مصنف المتطلبات",why:"يصنّف كل متطلب (وظيفي، غير وظيفي، شكلي، قيد) عشان بناء الـ Spec يعرف وين يحطه.",
+steps:["المودل الأساسي: TF-IDF مع Logistic Regression على PROMISE_exp","بعدين Fine-tune لـ Encoder متعدد اللغات (XLM-R أو multilingual-E5)","أضف 300 متطلب عربي مصنف على الأقل، واختبر العربي لحاله","قارن في جدول واحد: المودل، Macro F1 إنجليزي، Macro F1 عربي"],
+tip:"لو المودل الأساسي قريب من الـ Transformer قولوها، الأبسط اختيار صحيح.",pit:"PROMISE_exp صغير وإنجليزي، والنتيجة العالية بالإنجليزي ما تقول شي كثير عن العملاء العرب.",done:"models/req_clf وصفّه في results.csv.",demo:"جملة وحدة: «تدرب على بيانات إنجليزية معروفة، واختبرناه على داتا عربية من عندنا»."}},
+
+{id:"4.4",ph:"P4",own:"m4",sup:[],dep:["2.3"],
+en:{t:"Change-request classifier",why:"Decides whether an edit is applied silently or shown with its cost. This is the product's core model.",
+steps:["Baseline: TF-IDF (word and character n-grams) plus Logistic Regression","Then a fine-tuned multilingual encoder","Evaluate on the 300 human-written test messages only","Report macro F1, the confusion matrix, and the feature-called-cosmetic rate","Set a confidence threshold (start at 0.6); below it, Mudrik asks one question"],
+tip:"Character n-grams handle Arabic spelling variation (ابي / أبي) better than words alone.",pit:"The diff guard is your safety net, but report the model's errors before the guard too.",done:"models/change_clf, its results, and the chosen threshold documented.",demo:"Type three messages live and show the predicted type and confidence for each."},
+ar:{t:"مصنف طلبات التعديل",why:"يقرر هل التعديل ينطبق بصمت أو ينعرض مع تكلفته. هذا المودل الأساسي للمنتج.",
+steps:["المودل الأساسي: TF-IDF (كلمات وحروف) مع Logistic Regression","بعدين Encoder متعدد اللغات مع Fine-tune","قيّم على الـ 300 رسالة البشرية بس","اعرض Macro F1 والـ Confusion Matrix ونسبة الميزات اللي انصنفت شكلية","حدد حد ثقة (ابدأ بـ 0.6)، وتحته مدرك يسأل سؤال واحد"],
+tip:"الـ Character n-grams تتعامل مع اختلاف الإملاء بالعربي (ابي / أبي) أفضل من الكلمات لحالها.",pit:"الـ Diff Guard شبكة الأمان، بس اعرضوا أخطاء المودل قبل الـ Guard كمان.",done:"models/change_clf ونتائجه والحد المختار موثق.",demo:"اكتب 3 رسائل مباشرة، واعرض النوع المتوقع والثقة لكل وحدة."},
+code:`from sklearn.pipeline import make_pipeline, make_union
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+baseline = make_pipeline(
+    make_union(
+        TfidfVectorizer(analyzer="word", ngram_range=(1, 2)),
+        TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5)),
+    ),
+    LogisticRegression(max_iter=2000, class_weight="balanced"),
+)
+baseline.fit(train.text, train.label)`},
+
+{id:"4.5",ph:"P4",own:"m4",sup:["m1"],dep:["2.2","1.3"],
+en:{t:"Effort estimator: regression vs ensembles",why:"Covers supervised learning and ensembles, and feeds the budget check. It must beat a simple baseline to be used.",
+steps:["Features: TF-IDF or embeddings of the task text, plus simple counts","Models: median baseline, Linear Regression, Random Forest, XGBoost, stacking","Evaluate within-project and cross-project; report MAE for each","Calibrate: points to hours with the company's ratio, then hours × rate as a SAR range","Fallback: if it doesn't beat the catalog ranges, use catalog numbers and show only a complexity level"],
+tip:"Published replications found deep models rarely beat a median baseline on this task. Showing that honestly is a strong result in itself.",pit:"A random split mixes tasks from the same project and inflates scores. Split by project or by time.",done:"results.csv with every model, plus a written decision: use the model or the fallback.",demo:"Show ranges, never a single SAR number, and say why."},
+ar:{t:"مقدّر الجهد: الانحدار مقابل الـ Ensembles",why:"يغطي التعلم الموجّه والـ Ensembles، ويغذي فحص الميزانية. لازم يتفوق على مودل بسيط عشان نستخدمه.",
+steps:["الخصائص: TF-IDF أو Embeddings لنص المهمة، مع أعداد بسيطة","المودلات: الوسيط كأساس، Linear Regression، Random Forest، XGBoost، Stacking","قيّم داخل المشروع وبين المشاريع، واعرض MAE لكل وحدة","المعايرة: النقاط إلى ساعات بنسبة الشركة، وبعدين الساعات × السعر كنطاق بالريال","الخطة البديلة: لو ما تفوق على نطاقات الكتالوج، استخدم أرقام الكتالوج واعرض مستوى التعقيد بس"],
+tip:"دراسات منشورة لقت إن المودلات العميقة نادرًا تتفوق على الوسيط في هالمهمة. إنكم تعرضون هذا بصدق نتيجة قوية بحد ذاتها.",pit:"التقسيم العشوائي يخلط مهام نفس المشروع وينفخ النتائج. قسّم حسب المشروع أو الوقت.",done:"results.csv فيه كل المودلات، وقرار مكتوب: نستخدم المودل أو البديل.",demo:"اعرض نطاقات، لا رقم واحد بالريال، وقل ليش."},
+code:`import numpy as np
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error
+from xgboost import XGBRegressor
+
+base = np.full(len(y_test), np.median(y_train))
+print("median baseline MAE:", mean_absolute_error(y_test, base))
+
+models = {"rf": RandomForestRegressor(n_estimators=300, random_state=42),
+          "xgb": XGBRegressor(n_estimators=400, max_depth=6)}
+for name, m in models.items():
+    m.fit(X_train, y_train)
+    print(name, mean_absolute_error(y_test, m.predict(X_test)))`},
+
+{id:"4.6",ph:"P4",own:"m3",sup:["m4"],dep:["0.4"],
+en:{t:"Starter feature recommender",why:"Serves clients who don't know what they want, by suggesting what similar apps usually have.",
+steps:["Write feature lists for about 50 reference apps across the 3 categories (from public store pages)","Association rules (Apriori) for 'apps with X usually have Y'","kNN over past projects for 'apps like yours had...'","Rank the suggestions and attach one plain reason to each","Evaluate with Precision@5 on held-out apps"],
+tip:"Suggestions are tagged 'suggested' and only count after the client ticks them.",pit:"50 apps is small. Treat it as a cold start that the company's own projects replace over time.",done:"recommender.py and its Precision@5 result.",demo:"Say 'I don't know, I sell coffee' and Mudrik proposes a starter app."},
+ar:{t:"مقترح الميزات الأساسية",why:"يخدم العملاء اللي ما يعرفون وش يبون، ويقترح الميزات اللي عادة تكون في التطبيقات المشابهة.",
+steps:["اكتبوا قوائم الميزات لحوالي 50 تطبيق مرجعي في الفئات الثلاث (من صفحات المتاجر)","Association Rules (Apriori) لـ «التطبيقات اللي فيها X عادة فيها Y»","kNN على المشاريع السابقة لـ «تطبيقات زي تطبيقك كان فيها...»","رتّب الاقتراحات وحط سبب بسيط لكل وحدة","قيّم بـ Precision@5 على تطبيقات مخفية عن التدريب"],
+tip:"الاقتراحات مكتوب عليها «مقترح» وما تنحسب إلا بعد ما العميل يأشر عليها.",pit:"50 تطبيق قليل، اعتبرها بداية وبعدين مشاريع الشركة نفسها تحل محلها.",done:"recommender.py ونتيجة Precision@5.",demo:"قل «ما أدري، أبيع قهوة»، ومدرك يقترح تطبيق أساسي."}},
+
+/* P5 */
+{id:"5.1",ph:"P5",own:"m1",sup:["m4"],dep:["3.3","4.3"],
+en:{t:"Slot checker, clarifying questions and discovery mode",why:"Asks only what's missing, in the right order, and handles the client who doesn't know what they want.",
+steps:["Required slots: purpose, users, platforms, core features, login, payments, budget, deadline, languages","Conditional slots from the dependency graph (payments: which methods?)","At most 3 questions per round, highest cost impact first; at most 2 rounds; then explicit assumptions","Discovery starts when there are fewer than 3 concrete features or the client says 'I don't know'"],
+tip:"Answer chips (Yes, No, Not sure) cut typing and make answers easier to parse.",pit:"Long questionnaires are exactly what the client hated in meetings. Keep rounds short.",done:"Gold scenarios reach a first prototype in 2 rounds or fewer.",demo:"Show that Mudrik asked 3 questions where a meeting would take an hour."},
+ar:{t:"فاحص الخانات والأسئلة التوضيحية ووضع الاستكشاف",why:"يسأل بس عن الناقص وبالترتيب الصح، ويتعامل مع العميل اللي ما يعرف وش يبي.",
+steps:["الخانات المطلوبة: الهدف، المستخدمين، المنصات، الميزات الأساسية، الدخول، الدفع، الميزانية، الموعد، اللغات","خانات مشروطة من رسم الاعتماديات (الدفع: أي طرق؟)","3 أسئلة بالكثير في كل جولة، الأعلى أثرًا على التكلفة أول، وجولتين بالكثير، وبعدها افتراضات واضحة","الاستكشاف يبدأ لما تكون الميزات الواضحة أقل من 3 أو العميل يقول «ما أدري»"],
+tip:"أزرار الإجابة (إيه، لا، مو متأكد) تقلل الكتابة وتسهّل فهم الإجابة.",pit:"الاستبيانات الطويلة هي بالضبط اللي كان يكرهه العميل في الاجتماعات. خلوا الجولات قصيرة.",done:"السيناريوهات الذهبية توصل لأول نموذج في جولتين أو أقل.",demo:"اعرض إن مدرك سأل 3 أسئلة بدل اجتماع ساعة."}},
+
+{id:"5.2",ph:"P5",own:"m4",sup:["m1"],dep:["0.4"],
+en:{t:"Dependency graph and feasibility checker",why:"Known facts must be checked by code, not guessed by the LLM.",
+steps:["Build a directed graph from the catalog's requires[] with NetworkX","Adding a feature pulls in everything it requires","Feasibility per feature: Supported, Needs provider setup, Not offered, Unknown","Each label cites its source: a catalog row or a past project"],
+tip:"Check for cycles once at load time. A cycle in the catalog is a data bug.",pit:"RAG text can explain a decision but never sets the yes or no.",done:"rules/dependencies.py and rules/feasibility.py with unit tests.",demo:"Add 'live tracking' and watch the driver app and maps appear automatically."},
+ar:{t:"رسم الاعتماديات وفاحص الجدوى",why:"الحقائق المعروفة لازم يتحقق منها الكود، مو يخمنها الـ LLM.",
+steps:["ابنِ رسم موجّه من requires[] في الكتالوج بـ NetworkX","إضافة ميزة تسحب معها كل اللي تحتاجه","الجدوى لكل ميزة: مدعومة، تحتاج إعداد مزود، غير متوفرة، غير معروف","كل تصنيف يذكر مصدره: صف في الكتالوج أو مشروع سابق"],
+tip:"افحص الدوائر مرة وحدة وقت التحميل، الدائرة في الكتالوج خطأ في البيانات.",pit:"نص الـ RAG يشرح القرار، بس ما يحدد نعم أو لا أبد.",done:"rules/dependencies.py و rules/feasibility.py مع Unit Tests.",demo:"أضف «تتبع مباشر» وشوف تطبيق السائق والخرائط يطلعون تلقائيًا."},
+code:`import networkx as nx
+
+G = nx.DiGraph()
+for row in catalog:                       # each row: id, requires[]
+    for dep in row["requires"]:
+        G.add_edge(row["id"], dep)
+assert nx.is_directed_acyclic_graph(G), "cycle in catalog"
+
+def with_dependencies(feature_id):
+    return {feature_id} | nx.descendants(G, feature_id)`},
+
+{id:"5.3",ph:"P5",own:"m4",sup:["m2"],dep:["4.4","5.2","3.4"],
+en:{t:"Change router, diff guard and impact card",why:"This is the routing table from the overview, working for real.",
+steps:["The classifier's output picks the path: patch, impact card, diagnosis, or answer","Diff guard: after any patch, if features, screens or the estimate changed, escalate","Impact card: new features, new screens, effort change, budget fit; buttons Confirm, Cancel, Cheaper option","Vague path: diagnosis chips, then 3 directions from the style clusters"],
+tip:"Log every routing decision with the model version. It becomes your evaluation data.",pit:"Nothing is saved until the client confirms a big change.",done:"The 300 test messages route correctly at the agreed rate.",demo:"Run the same messages from the overview table, live."},
+ar:{t:"موجّه التعديلات والـ Diff Guard وبطاقة الأثر",why:"هذا جدول التوجيه اللي في النظرة العامة، يشتغل فعلًا.",
+steps:["مخرج المصنف يحدد المسار: تعديل مباشر، بطاقة أثر، تشخيص، أو إجابة","الـ Diff Guard: بعد أي تعديل، لو تغيرت الميزات أو الشاشات أو التقدير، يتصعّد","بطاقة الأثر: ميزات جديدة، شاشات جديدة، تغير الجهد، الميزانية، مع أزرار تأكيد وإلغاء وخيار أرخص","المسار الغامض: أزرار تشخيص، وبعدين 3 اتجاهات من تجميع الأنماط"],
+tip:"سجّل كل قرار توجيه مع نسخة المودل، يصير هو بيانات التقييم.",pit:"ما ينحفظ شي لين العميل يأكد التعديل الكبير.",done:"الـ 300 رسالة اختبار تتوجه صح بالنسبة المتفق عليها.",demo:"شغّل نفس رسائل جدول النظرة العامة، مباشرة."}},
+
+{id:"5.4",ph:"P5",own:"m3",sup:["m4"],dep:["4.5","5.2"],
+en:{t:"Scope optimizer (ILP) and 3 alternatives",why:"When the client is over budget, Mudrik proposes fixes instead of just saying no.",
+steps:["Variables: each feature included or not (0 or 1)","Maximize priority value; the budget is a hard limit; must-haves are fixed to 1","If A requires B then x_A ≤ x_B; at most one variant per group","Return three options: Original, Best within budget, Leanest MVP"],
+tip:"Use the upper end of each estimate range so 'within budget' stays true.",pit:"Test that no option ever breaks a dependency. That's the constraint judges will poke.",done:"30 over-budget scenarios with zero constraint violations.",demo:"Over budget? Show the three option cards side by side."},
+ar:{t:"محسّن النطاق (ILP) و3 بدائل",why:"لما العميل يتعدى الميزانية، مدرك يقترح حلول بدل ما يقول «لا» وبس.",
+steps:["المتغيرات: كل ميزة داخلة أو لا (0 أو 1)","عظّم قيمة الأولويات، والميزانية حد ثابت، والضرورية ثابتة على 1","لو A تحتاج B فإن x_A ≤ x_B، ومتغير واحد بالكثير لكل مجموعة","رجّع 3 خيارات: الأصلي، الأفضل ضمن الميزانية، أبسط MVP"],
+tip:"استخدم الحد الأعلى من نطاق التقدير عشان «ضمن الميزانية» تظل صحيحة.",pit:"اختبر إن ولا خيار يكسر اعتمادية، هذا القيد اللي بيختبره المحكّمين.",done:"30 سيناريو فوق الميزانية بصفر مخالفات للقيود.",demo:"فوق الميزانية؟ اعرض البطاقات الثلاث جنب بعض."},
+code:`import pulp
+
+prob = pulp.LpProblem("scope", pulp.LpMaximize)
+x = {f: pulp.LpVariable(f, cat="Binary") for f in features}
+prob += pulp.lpSum(value[f] * x[f] for f in features)
+prob += pulp.lpSum(cost_max[f] * x[f] for f in features) <= budget
+for f in must:
+    prob += x[f] == 1
+for a, b in requires:          # a needs b
+    prob += x[a] <= x[b]
+for group in variant_groups:
+    prob += pulp.lpSum(x[f] for f in group) <= 1
+prob.solve()
+chosen = [f for f in features if x[f].value() == 1]`},
+
+{id:"5.5",ph:"P5",own:"m3",sup:["m2"],dep:["4.1","4.2","3.2"],
+en:{t:"Reference screenshots to theme",why:"This is where computer vision stops being a demo: the client's screenshots change their prototype.",
+steps:["The upload endpoint runs the detector and the palette extractor","Rules map the results to spec.theme: navigation type, cards or list, density, colors, mode","Show the client what was detected and let them confirm","Save it as a normal spec version"],
+tip:"Confirmation matters: inferred preferences can be wrong.",pit:"The goal is not to copy another app's exact look. Extract the style, not the branding.",done:"Uploading 3 screenshots changes the prototype's theme correctly.",demo:"Upload two screenshots of apps the client likes and watch the prototype restyle."},
+ar:{t:"من لقطات المراجع إلى تصميم النموذج",why:"هنا الرؤية الحاسوبية توقف تكون ديمو: لقطات العميل تغير النموذج حقه.",
+steps:["Endpoint الرفع يشغّل الكاشف واستخراج الألوان","قواعد تحوّل النتائج إلى spec.theme: نوع التنقل، بطاقات أو قائمة، الكثافة، الألوان، الوضع","اعرض للعميل وش انكشف وخلّه يأكد","احفظه كإصدار Spec عادي"],
+tip:"التأكيد مهم: التفضيلات المستنتجة ممكن تكون غلط.",pit:"الهدف مو نسخ شكل تطبيق ثاني بالضبط، استخرجوا الأسلوب مو الهوية.",done:"رفع 3 لقطات يغير تصميم النموذج صح.",demo:"ارفع لقطتين لتطبيقات يحبها العميل وشوف النموذج يتغير ستايله."}},
+
+/* P6 */
+{id:"6.1",ph:"P6",own:"m2",sup:["m1"],dep:["3.4","5.3"],
+en:{t:"Proposal page, lock warning, submit and withdraw",why:"The client approves a whole proposal, not just a design, and the lock ends the endless edits.",
+steps:["Proposal page: features (included, not included, needs review), screens, out-of-scope list, assumptions, budget fit","Checkbox: 'I reviewed the features and screens'","Warning modal: you can't edit until the company responds; you can withdraw before review starts","On send: freeze the version as an unchangeable submission and email the company"],
+tip:"The out-of-scope list prevents more disputes than any other element.",pit:"The lock must be enforced in the backend, not just by hiding buttons.",done:"Editing a submitted session returns an error from the API.",demo:"Click Send, show the warning, then try to edit: locked."},
+ar:{t:"صفحة العرض وتحذير القفل والإرسال والسحب",why:"العميل يوافق على عرض كامل مو تصميم بس، والقفل ينهي التعديلات اللي ما تخلص.",
+steps:["صفحة العرض: الميزات (داخلة، مو داخلة، تحتاج مراجعة)، الشاشات، قائمة «خارج النطاق»، الافتراضات، الميزانية","مربع: «راجعت الميزات والشاشات»","نافذة تحذير: ما تقدر تعدّل لين ترد الشركة، وتقدر تسحب الطلب قبل ما تبدأ المراجعة","عند الإرسال: الإصدار يتجمد كطلب ما يتعدل، وينرسل إيميل للشركة"],
+tip:"قائمة «خارج النطاق» تمنع خلافات أكثر من أي عنصر ثاني.",pit:"القفل لازم ينفرض في الـ Backend، مو بس بإخفاء الأزرار.",done:"تعديل جلسة مرسلة يرجّع خطأ من الـ API.",demo:"اضغط إرسال، اعرض التحذير، وبعدين جرّب تعدّل: مقفل."}},
+
+{id:"6.2",ph:"P6",own:"m2",sup:["m1","m4"],dep:["6.1","5.2"],
+en:{t:"Company onboarding and review dashboard",why:"The company is the paying customer. Its review screen is where 'argue now, not after building' actually happens.",
+steps:["Onboarding: catalog table with CSV import, rates, past projects, settings","Inbox: submissions with budget fit, risk flags and days waiting","Review page: read-only prototype, feasibility report, estimate ranges, similar past projects, change history","Decisions: Approve, Request changes (comments pinned to features or screens), Decline with a reason"],
+tip:"Store every reviewer override of an estimate. It's future training data.",pit:"Each company must only see its own data. Enforce it in the API, not the UI.",done:"A reviewer can request changes and the client sees the pinned comments.",demo:"Switch screens: now you're the company. Request a change, then switch back."},
+ar:{t:"تسجيل الشركة ولوحة المراجعة",why:"الشركة هي العميل اللي يدفع، وشاشة المراجعة هي المكان اللي يصير فيه «نتفاهم الحين مو بعد البناء».",
+steps:["التسجيل: جدول الكتالوج مع استيراد CSV، الأسعار، المشاريع السابقة، الإعدادات","صندوق الوارد: الطلبات مع مؤشر الميزانية وعلامات الخطر وأيام الانتظار","صفحة المراجعة: النموذج للقراءة فقط، تقرير الجدوى، نطاقات التقدير، مشاريع سابقة مشابهة، سجل التعديلات","القرارات: موافقة، طلب تعديل (تعليقات مثبتة على الميزات أو الشاشات)، رفض مع السبب"],
+tip:"احفظ كل تعديل يسويه المراجع على التقدير، هذي بيانات تدريب مستقبلية.",pit:"كل شركة لازم تشوف بياناتها بس، تحقق من هذا في الـ API مو في الواجهة.",done:"المراجع يقدر يطلب تعديل، والعميل يشوف التعليقات المثبتة.",demo:"بدّل الشاشة: الحين أنت الشركة. اطلب تعديل وارجع للعميل."}},
+
+{id:"6.3",ph:"P6",own:"m1",sup:["m2","m3","m4"],dep:["6.2"],
+en:{t:"Deploy, export and run instructions",why:"A project that only runs on one laptop fails the 'usable solution' requirement.",
+steps:["Deploy the frontend (Vercel) and the backend (Render, Railway or Hugging Face Spaces)","Proposal export: PDF plus the spec JSON","Basic platform security: login, each company's data isolated, HTTPS","Fresh clone to running app in 5 commands or fewer, written in the README","Record a backup video of the full demo"],
+tip:"Ask a teammate to run it from the README without your help. That's the real test.",pit:"A library version mismatch between training and serving breaks model loading. Pin versions.",done:"The public URL works and a teammate ran it locally from the README.",demo:"Keep the backup video on the desktop. Wi-Fi is never guaranteed."},
+ar:{t:"النشر والتصدير وطريقة التشغيل",why:"المشروع اللي يشتغل على لابتوب واحد بس يفشل في شرط «حل قابل للاستخدام».",
+steps:["انشر الـ Frontend (Vercel) والـ Backend (Render أو Railway أو Hugging Face Spaces)","تصدير العرض: PDF مع JSON الـ Spec","أمان المنصة الأساسي: تسجيل دخول، عزل بيانات كل شركة، HTTPS","من Clone جديد لين يشتغل التطبيق بـ 5 أوامر أو أقل، مكتوبة في الـ README","سجّلوا فيديو احتياطي للديمو كامل"],
+tip:"خلّ زميل يشغّله من الـ README بدون مساعدتك، هذا الاختبار الحقيقي.",pit:"اختلاف نسخ المكتبات بين التدريب والتشغيل يخرب تحميل المودلات، ثبّتوا النسخ.",done:"الرابط العام يشتغل، وزميل شغّله محليًا من الـ README.",demo:"خلّ الفيديو الاحتياطي على سطح المكتب، الواي فاي ما ينضمن."}},
+
+/* P7 */
+{id:"7.1",ph:"P7",own:"m2",sup:["m1"],dep:["6.1","5.3"],
+en:{t:"End-to-end tests and the user study",why:"Proves the whole loop works, and that it beats the meeting-based way.",
+steps:["Replay the 40 gold scenarios: spec F1, must-haves captured, time to first prototype","100 scripted edits: applied correctly, and how fast","User study: 6 to 8 people; half use Mudrik, half use a form plus a 20-minute call","Measure time to first proposal, missing requirements, revision rounds, and the SUS score"],
+tip:"Automate the gold scenario replay so you can rerun it after every change.",pit:"Friends testing your app are polite. Measure time and errors, not only opinions.",done:"eval_report.md with all end-to-end numbers and the study results.",demo:"One chart: time to first proposal, Mudrik vs a meeting."},
+ar:{t:"الاختبار الشامل ودراسة المستخدمين",why:"يثبت إن الحلقة كاملة تشتغل، وإنها أفضل من طريقة الاجتماعات.",
+steps:["أعد تشغيل الـ 40 سيناريو ذهبي: F1 للـ Spec، الميزات الضرورية اللي انمسكت، الوقت لأول نموذج","100 تعديل مكتوب: انطبق صح؟ وكم أخذ وقت؟","دراسة المستخدمين: 6 إلى 8 أشخاص، نصهم مدرك ونصهم نموذج مع مكالمة 20 دقيقة","قيسوا الوقت لأول عرض، المتطلبات الناقصة، جولات التعديل، ودرجة SUS"],
+tip:"خلّ إعادة تشغيل السيناريوهات تلقائية عشان تعيدونها بعد كل تعديل.",pit:"الأصحاب يجاملون، قيسوا الوقت والأخطاء مو الآراء بس.",done:"eval_report.md فيه كل أرقام الاختبار الشامل ونتائج الدراسة.",demo:"رسم واحد: الوقت لأول عرض، مدرك مقابل الاجتماع."}},
+
+{id:"7.2",ph:"P7",own:"m3",sup:["m4"],dep:["4.1","4.4","4.5"],
+en:{t:"Model results table and error analysis",why:"Understanding why a model fails shows real mastery, and judges will ask.",
+steps:["One table: every model, its baseline, and its metric","Confusion matrices for both classifiers","3 failure cases per model, explained in plain words","Clearly separate the models you trained from pretrained tools"],
+tip:"'We expected X, got Y, because Z' is the best sentence in any ML talk.",pit:"Hiding a weak model backfires in Q&A. Own it and show the fallback.",done:"results.md merged with the table, the matrices and the failure cases.",demo:"Show one honest mistake and why it happened."},
+ar:{t:"جدول نتائج المودلات وتحليل الأخطاء",why:"فهم ليش المودل يغلط يبين إتقان حقيقي، والمحكّمين بيسألون.",
+steps:["جدول واحد: كل مودل، ومودله الأساسي، ومقياسه","Confusion Matrix للمصنفين","3 حالات خطأ لكل مودل مشروحة بكلام بسيط","افصلوا بوضوح بين المودلات اللي دربتوها والأدوات الجاهزة"],
+tip:"«توقعنا X، طلع Y، بسبب Z» أفضل جملة في أي عرض ML.",pit:"إخفاء المودل الضعيف ينقلب عليكم في الأسئلة، اعترفوا فيه واعرضوا البديل.",done:"results.md مدموج فيه الجدول والمصفوفات وحالات الخطأ.",demo:"اعرض غلطة وحدة بصراحة وليش صارت."}},
+
+{id:"7.3",ph:"P7",own:"m1",sup:["m2","m3","m4"],dep:["7.1","7.2"],
+en:{t:"Build the presentation and the demo script",why:"Demo day is judged on problem, solution, results and demo. Structure the talk the same way.",
+steps:["Problem (1.5 min): one client's wasted week, plus an interview quote","Solution (2 min): spec first, the 5 stages, the routing table","Results (1.5 min): the model table, end-to-end numbers, one honest mistake","Live demo (3 min): the coffee app from chat to company approval","Close (0.5 min): the next sector, real estate"],
+tip:"Each member presents what they built. It proves contribution naturally.",pit:"Walls of text and architecture jargon. One idea per slide.",done:"Slides are final and each section has a speaker.",demo:"Close with the one-sentence pitch from task 1.1."},
+ar:{t:"بناء العرض ونص الديمو",why:"يوم العرض يتقيّم على المشكلة والحل والنتائج والديمو، فرتّبوا العرض بنفس الطريقة.",
+steps:["المشكلة (دقيقة ونص): أسبوع ضايع لعميل واحد، مع اقتباس من مقابلة","الحل (دقيقتين): الـ Spec أولًا، المراحل الخمس، جدول التوجيه","النتائج (دقيقة ونص): جدول المودلات، أرقام الاختبار الشامل، غلطة وحدة بصراحة","الديمو المباشر (3 دقائق): تطبيق القهوة من المحادثة لين موافقة الشركة","الختام (نص دقيقة): القطاع الجاي، العقار"],
+tip:"كل عضو يعرض اللي بناه، كذا تثبت المساهمة بشكل طبيعي.",pit:"نصوص كثيرة ومصطلحات معمارية. فكرة وحدة لكل شريحة.",done:"الشرائح نهائية، وكل قسم له متحدث.",demo:"اختموا بجملة الفكرة من المهمة 1.1."}},
+
+{id:"7.4",ph:"P7",own:"m1",sup:["m2","m3","m4"],dep:["7.3","6.3"],
+en:{t:"Rehearse twice and prepare Q&A",why:"Execution decides, and rehearsal is where execution becomes visible.",
+steps:["Two full timed run-throughs, including the live demo","Prepare answers: How is this different from Lovable? Why not let the LLM do everything? Where's your data from? Are the estimates reliable? Why would a studio pay?","Every member explains the whole system in 1 minute","Final check: laptop charged, app running, backup video ready"],
+tip:"The Lovable question will come. Answer: 'they generate code; we generate an agreement, checked against what the company can actually build.'",pit:"Going over time. Cut slides, never cut the demo.",done:"Two rehearsals within the time limit.",demo:"Slow down during the demo so the audience sees each change land."},
+ar:{t:"بروفة مرتين وتجهيز الأسئلة",why:"التنفيذ هو اللي يحسم، والبروفة هي اللي تبين التنفيذ.",
+steps:["بروفتين كاملة بالوقت، مع الديمو المباشر","جهزوا إجابات: وش الفرق عن Lovable؟ ليش ما تخلون الـ LLM يسوي كل شي؟ من وين الداتا؟ هل التقديرات موثوقة؟ ليش الاستوديو بيدفع؟","كل عضو يشرح النظام كامل في دقيقة","فحص أخير: اللابتوب مشحون، التطبيق شغال، الفيديو الاحتياطي جاهز"],
+tip:"سؤال Lovable بيجي أكيد. الجواب: «هم يولّدون كود، واحنا نولّد اتفاق متحقق منه مقابل اللي تقدر الشركة تبنيه فعلًا.»",pit:"تعدّي الوقت. احذفوا شرائح، لا تحذفون الديمو.",done:"بروفتين ضمن الوقت المحدد.",demo:"خففوا السرعة في الديمو، خلوا الحضور يشوفون كل تعديل وهو يصير."}}
+];
+
+const RULES={en:[
+"10-minute daily check-in: done, next, blocked.",
+"The App Spec schema is the contract. Any change goes through a pull request the lead approves.",
+"Every model gets a baseline and a written result, even when it loses.",
+"Test sets are human-written and untouched until final evaluation. Report the share of synthetic data in every training set.",
+"No app-specific logic in the core. It has to work for real estate next.",
+"Everyone can explain the whole system, not only their part.",
+"Blocked for a day? Raise it immediately and the lead reshuffles."],
+ar:[
+"متابعة يومية 10 دقائق: وش خلصت، وش التالي، وش موقفني.",
+"مخطط الـ App Spec هو العقد. أي تعديل يمر بـ Pull Request يوافق عليه القائد.",
+"كل مودل له مودل أساسي ونتيجة مكتوبة، حتى لو خسر.",
+"مجموعات الاختبار مكتوبة بيد بشر وما تنلمس لين التقييم النهائي. واذكروا نسبة البيانات المولّدة في كل مجموعة تدريب.",
+"لا منطق خاص بالتطبيقات داخل الـ Core، لازم يشتغل للعقار بعدين.",
+"كل عضو يقدر يشرح النظام كامل، مو بس جزئه.",
+"مهمة وقفت يوم كامل؟ بلّغوا فورًا والقائد يعيد التوزيع."]};
+
+/* ---------- state ---------- */
+let lang=store.get("mudrik_plan_lang","en");
+let filter="all";
+let doneMap=store.get("mudrik_done",{});
+let names=store.get("mudrik_names",{});
+let start=store.get("mudrik_start","2026-12-06");
+let end=store.get("mudrik_end","2027-01-31");
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const memberById=id=>MEMBERS.find(m=>m.id===id);
+const mName=id=>names[id+"_"+lang]||memberById(id).name[lang];
+const fmt=d=>d.toLocaleDateString(lang==="ar"?"ar-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"short"});
+
+function applyStatic(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(el=>{el.innerHTML=UI[lang][el.dataset.t]});
+  $("#brand").innerHTML=UI[lang].brand;
+  $("#langBtn").textContent=lang==="ar"?"English":"العربية";
+}
+function renderOverview(){
+  $("#loop").innerHTML=LOOP.map((s,i)=>`<div class="st ${s.lock?"lock":""}"><div class="k">${i+1}</div><div class="h">${esc(s[lang][0])}</div><div class="d">${esc(s[lang][1])}</div></div>`).join("");
+  $("#stats").innerHTML=STATS.map(s=>`<div class="card stat"><div class="n">${esc(s.n)}</div><div class="l">${esc(s[lang])}</div></div>`).join("");
+  $("#routeHead").innerHTML=ROUTE.head[lang].map(h=>`<th>${esc(h)}</th>`).join("");
+  $("#routeBody").innerHTML=ROUTE.rows.map(r=>`<tr><td>${esc(r[lang][0])}</td><td><span class="tag ${r.c}">${esc(r[lang][1])}</span></td><td>${esc(r[lang][2])}</td></tr>`).join("");
+}
+function phaseRanges(){
+  const s=new Date(start+"T00:00:00"),e=new Date(end+"T00:00:00");
+  const total=Math.max(1,(e-s)/864e5);
+  const out={};
+  PHASES.forEach(p=>{out[p.id]={a:p.a,b:p.b,from:new Date(s.getTime()+p.a*total*864e5),to:new Date(s.getTime()+p.b*total*864e5)}});
+  return {out,s,e,total};
+}
+function renderGantt(){
+  const {out,s,e,total}=phaseRanges();
+  const now=new Date();const tpos=(now-s)/(total*864e5);
+  const left=Math.ceil((e-now)/864e5);
+  $("#daysLeft").textContent=left>=0?`${left} ${UI[lang].daysLeft}`:"";
+  $("#gantt").innerHTML=PHASES.map(p=>{const r=out[p.id];
+    return `<div class="grow"><div class="glabel">${esc(p[lang])}<small>${fmt(r.from)} - ${fmt(r.to)}</small></div>
+    <div class="track"><div class="bar" style="inset-inline-start:${(r.a*100).toFixed(1)}%;width:${((r.b-r.a)*100).toFixed(1)}%;background:${p.c}"></div>
+    ${tpos>=0&&tpos<=1?`<div class="today" style="inset-inline-start:${(tpos*100).toFixed(1)}%"></div>`:""}</div></div>`}).join("");
+}
+function renderMembers(){
+  $("#members").innerHTML=MEMBERS.map(m=>{
+    const mine=TASKS.filter(t=>t.own===m.id);const d=mine.filter(t=>doneMap[t.id]).length;const pct=mine.length?Math.round(d/mine.length*100):0;
+    return `<div class="card member ${filter===m.id?"active":""}" style="--mc:${m.color}" data-m="${m.id}" tabindex="0">
+      <input type="text" value="${esc(mName(m.id))}" data-name="${m.id}" aria-label="name">
+      <div class="role">${esc(m.role[lang])}</div>
+      <div class="focus">${esc(m.focus[lang])}</div>
+      <div class="pbar"><i style="width:${pct}%"></i></div>
+      <div class="pct">${d}/${mine.length} ${UI[lang].tasksDone} (${pct}%)</div></div>`}).join("");
+  document.querySelectorAll(".member").forEach(c=>{
+    const act=()=>{filter=filter===c.dataset.m?"all":c.dataset.m;renderMembers();renderFilters();renderWBS();document.getElementById("wbs").scrollIntoView({behavior:"smooth"})};
+    c.addEventListener("click",e=>{if(e.target.tagName==="INPUT")return;act()});
+    c.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="Enter"){act()}});
+  });
+  document.querySelectorAll("[data-name]").forEach(inp=>inp.addEventListener("change",()=>{const v=inp.value.trim();if(v){names[inp.dataset.name+"_"+lang]=v}else{delete names[inp.dataset.name+"_"+lang]}store.set("mudrik_names",names);renderFilters();renderWBS()}));
+}
+function renderFilters(){
+  const total=TASKS.length,d=TASKS.filter(t=>doneMap[t.id]).length;
+  $("#filters").innerHTML=`<button class="chip ${filter==="all"?"on":""}" data-f="all">${UI[lang].all} (${d}/${total})</button>`+
+   MEMBERS.map(m=>`<button class="chip ${filter===m.id?"on":""}" data-f="${m.id}" style="${filter===m.id?"":"border-color:"+m.color}">${esc(mName(m.id))}</button>`).join("");
+  document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;renderFilters();renderMembers();renderWBS()}));
+}
+function ownerChip(id){const m=memberById(id);return `<span class="owner" style="--mc:${m.color}">${esc(mName(id))}</span>`}
+function renderWBS(){
+  const {out}=phaseRanges();
+  $("#wbsTree").innerHTML=PHASES.map((p,i)=>{
+    const ts=TASKS.filter(t=>t.ph===p.id&&(filter==="all"||t.own===filter||t.sup.includes(filter)));
+    if(!ts.length)return"";
+    const r=out[p.id];
+    return `<div class="phase"><div class="ph"><span><span class="num">${i}</span>${esc(p[lang])}</span><small>${fmt(r.from)} - ${fmt(r.to)}</small></div><div class="tasks">${
+      ts.map(t=>`<div class="task ${doneMap[t.id]?"done":""}" data-id="${t.id}" tabindex="0">
+        <input type="checkbox" ${doneMap[t.id]?"checked":""} data-chk="${t.id}" aria-label="done">
+        <span class="id">${t.id}</span><span class="tt">${esc(t[lang].t)}</span>
+        ${filter!=="all"&&t.own!==filter?`<span class="support">${UI[lang].support}</span>`:""}
+        ${ownerChip(t.own)}</div>`).join("")}</div></div>`}).join("");
+  document.querySelectorAll("[data-chk]").forEach(c=>c.addEventListener("click",e=>{e.stopPropagation();doneMap[c.dataset.chk]=c.checked;store.set("mudrik_done",doneMap);renderWBS();renderMembers();renderFilters()}));
+  document.querySelectorAll(".task").forEach(el=>{
+    el.addEventListener("click",()=>openTask(el.dataset.id));
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target===el)openTask(el.dataset.id)});
+  });
+}
+function openTask(id){
+  const t=TASKS.find(x=>x.id===id);const L=UI[lang];const c=t[lang];
+  $("#dTitle").textContent=`${t.id}  ${c.t}`;
+  const sup=t.sup.length?`<span class="support">${L.support}:</span> ${t.sup.map(ownerChip).join(" ")}`:"";
+  const dep=t.dep.length?`<span class="support">${L.dependsOn}: ${t.dep.join(", ")}</span>`:"";
+  $("#dBody").innerHTML=`<div class="meta"><span class="support">${L.owner}:</span> ${ownerChip(t.own)} ${sup} ${dep}</div>
+   <div class="blk"><h4>${L.why}</h4><div>${esc(c.why)}</div></div>
+   <div class="blk"><h4>${L.steps}</h4><ol>${c.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
+   <div class="blk"><h4>${L.tip}</h4><div class="box tip">${esc(c.tip)}</div></div>
+   <div class="blk"><h4>${L.pitfall}</h4><div class="box pit">${esc(c.pit)}</div></div>
+   <div class="blk"><h4>${L.done}</h4><div class="box done">${esc(c.done)}</div></div>
+   <div class="blk"><h4>${L.demo}</h4><div class="box demo">${esc(c.demo)}</div></div>
+   ${t.code?`<div class="blk"><h4>${L.code}</h4><pre><code>${esc(t.code)}</code></pre></div>`:""}`;
+  $("#drawer").classList.add("on");$("#overlay").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
+  $("#dClose").focus();
+}
+function closeTask(){$("#drawer").classList.remove("on");$("#overlay").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true")}
+function renderRules(){$("#rulesList").innerHTML=RULES[lang].map(r=>`<li>${esc(r)}</li>`).join("")}
+function renderAll(){applyStatic();renderOverview();renderGantt();renderMembers();renderFilters();renderWBS();renderRules()}
+
+$("#langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";store.set("mudrik_plan_lang",lang);closeTask();renderAll()});
+$("#dClose").addEventListener("click",closeTask);
+$("#overlay").addEventListener("click",closeTask);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTask()});
+$("#startDate").value=start;$("#endDate").value=end;
+$("#startDate").addEventListener("change",e=>{start=e.target.value||start;store.set("mudrik_start",start);renderGantt();renderWBS()});
+$("#endDate").addEventListener("change",e=>{end=e.target.value||end;store.set("mudrik_end",end);renderGantt();renderWBS()});
+renderAll();
+</script>
+</body>
+</html>

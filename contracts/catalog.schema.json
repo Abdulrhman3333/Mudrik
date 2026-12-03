@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "platforms": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Platforms",
+      "type": "array"
+    },
+    "effort_hours_min": {
+      "minimum": 0,
+      "title": "Effort Hours Min",
+      "type": "number"
+    },
+    "effort_hours_max": {
+      "minimum": 0,
+      "title": "Effort Hours Max",
+      "type": "number"
+    },
+    "requires": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Requires",
+      "type": "array"
+    },
+    "variant_group": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variant Group"
+    },
+    "status": {
+      "enum": [
+        "supported",
+        "needs_provider_setup",
+        "not_offered",
+        "unknown"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "category",
+    "platforms",
+    "effort_hours_min",
+    "effort_hours_max",
+    "status"
+  ],
+  "title": "CatalogRow",
+  "type": "object"
+}

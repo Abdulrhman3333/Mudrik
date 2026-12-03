@@ -1,0 +1,2 @@
+# M2 · 7.1
+Add browser tests for 3-screen fixture, 20 cosmetic edits <3s, 100 scripted edits, proposal lock, company review and RTL. Use live backend for final tests. Replay 40 gold scenarios via scripts/replay_gold.py; report spec F1, must-haves, latency, correctness. Study 6–8 consented participants in two groups (Mudrik vs form + 20-minute call); time, missing requirements, revisions and SUS. Do not claim results until measured.
