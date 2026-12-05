@@ -7,6 +7,7 @@ Timing: problem 1.5 min, solution 2 min, results 1.5 min, demo 3 min, close 0.5 
 - Title: *"A week of building, then: this isn't what I meant."*
 - Left: a WhatsApp chat with screenshots and notes. Right: an app screen with a red "rejected" stamp. One arrow between them labelled "1 week of development".
 - Bottom line: *Small app studios find out what the client wanted after they've built it.*
+- Evidence line: *"Nearly half of failed projects fail mainly because of inaccurate requirements." PMI Pulse of the Profession, 2014 (2,000+ practitioners)*. Global data, not Saudi studios: say so if asked.
 - Space for one real interview quote (task 1.2). Leave it out if we have none; never invent one.
 
 **Speaker script (about 45 seconds)**
