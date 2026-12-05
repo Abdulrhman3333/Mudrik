@@ -316,13 +316,13 @@ const PHASES=[
 
 /* ---------- members ---------- */
 const MEMBERS=[
-{id:"m1",color:"var(--m1)",name:{en:"Me",ar:"أنا"},role:{en:"Team lead: product, backend, orchestrator",ar:"قائد الفريق: المنتج والـ Backend والـ Orchestrator"},
+{id:"m1",color:"var(--m1)",name:{en:"Reham",ar:"ريهام"},role:{en:"Team lead: product, backend, orchestrator",ar:"قائد الفريق: المنتج والـ Backend والـ Orchestrator"},
  focus:{en:"You own the App Spec contract, the state machine and the story. Keep everyone unblocked.",ar:"أنت مسؤول عن عقد الـ App Spec والـ State Machine وقصة العرض، وتتأكد إن ما أحد واقف."}},
-{id:"m2",color:"var(--m2)",name:{en:"Member 2",ar:"العضو 2"},role:{en:"Frontend: prototype renderer and dashboards",ar:"Frontend: راسم النموذج واللوحات"},
+{id:"m2",color:"var(--m2)",name:{en:"Rawan",ar:"روان"},role:{en:"Frontend: prototype renderer and dashboards",ar:"Frontend: راسم النموذج واللوحات"},
  focus:{en:"What people see: the phone prototype, the chat, the proposal page and the company dashboard.",ar:"الشي اللي الناس تشوفه: نموذج الجوال، المحادثة، صفحة العرض، ولوحة الشركة."}},
-{id:"m3",color:"var(--m3)",name:{en:"Member 3",ar:"العضو 3"},role:{en:"Computer vision and optimization",ar:"الرؤية الحاسوبية والتحسين"},
+{id:"m3",color:"var(--m3)",name:{en:"Omar",ar:"عمر"},role:{en:"Computer vision and optimization",ar:"الرؤية الحاسوبية والتحسين"},
  focus:{en:"UI detector, style clustering, starter feature recommender and the budget optimizer.",ar:"كاشف عناصر الواجهة، تجميع الأنماط، مقترح الميزات، ومحسّن الميزانية."}},
-{id:"m4",color:"var(--m4)",name:{en:"Member 4",ar:"العضو 4"},role:{en:"NLP and ML: classifiers and estimation",ar:"NLP و ML: المصنفات والتقدير"},
+{id:"m4",color:"var(--m4)",name:{en:"Abdulrhman",ar:"عبدالرحمن"},role:{en:"NLP and ML: classifiers and estimation",ar:"NLP و ML: المصنفات والتقدير"},
  focus:{en:"The change and requirement classifiers, the effort estimator, and the datasets behind them.",ar:"مصنف التعديلات ومصنف المتطلبات ومقدّر الجهد، والبيانات اللي وراها."}}
 ];
 
@@ -787,10 +787,12 @@ ar:[
 /* ---------- state ---------- */
 let lang=store.get("mudrik_plan_lang","en");
 let filter="all";
-let doneMap=store.get("mudrik_done",{});
+// Tasks merged into main with acceptance evidence. A tick or untick in the browser overrides these.
+const REPO_DONE={"0.1":true,"0.2":true,"2.1":true,"2.2":true};
+let doneMap=Object.assign({},REPO_DONE,store.get("mudrik_done",{}));
 let names=store.get("mudrik_names",{});
-let start=store.get("mudrik_start","2026-12-06");
-let end=store.get("mudrik_end","2027-01-31");
+let start=store.get("mudrik_start","2026-12-05");
+let end=store.get("mudrik_end","2026-12-09");
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

@@ -96,4 +96,4 @@ You are implementing one member's assigned tasks in the shared Mudrik repository
 - Blocked for a day? Raise it immediately and the lead reshuffles.
 
 ## Decisions
-Deadline, team names, scope cuts, check-in and storage are decided in `docs/kickoff.md` (5 Dec 2026). Still open there: LLM provider, gold-scenario owner.
+Deadline (9 Dec 2026), team names, full 35-task scope, data decisions, check-in and storage are decided in `docs/kickoff.md` (5 Dec 2026). Still open there: LLM provider, 2.3 double labellers.
