@@ -21,7 +21,7 @@ def test_trains_and_writes_manifest_with_both_test_slices(trained):
     out, result = trained
     m = json.loads((out / 'manifest.json').read_text())
     assert m['test_rows'] == 240 and m['cv_rows'] == 177 and m['test'] is not None
-    assert set(m['test_by_source']) == {'llm_holdout', 'human_review_cv5'}
+    assert set(m['test_by_source']) == {'holdout', 'human_review_cv5'}
     assert 0 < m['synthetic_share_of_train'] < 1  # real reviews join the final training set
     assert m['model'] in {'tfidf_logreg', 'tfidf_svm'} and 0 < m['threshold'] < 1
     assert result['validation']['tfidf_logreg']['macro_f1'] > result['validation']['majority']['macro_f1']
@@ -64,7 +64,7 @@ def test_generated_rows_never_enter_test():
 def test_test_slices_stay_out_of_train_and_near_duplicates_are_dropped():
     data = cd.add_test_slice(pd.DataFrame(columns=cd.COLUMNS),
                              pd.DataFrame({'text': ['make the order button green please'], 'label': ['cosmetic'], 'language': ['en']}),
-                             'llm_holdout', 't')
+                             'holdout', 't')
     gen = pd.DataFrame({'text': ['make the order button green please!!', 'add apple pay at checkout'],
                         'label': ['cosmetic', 'feature'], 'language': ['en', 'en']})
     data = cd.add_generated(data, gen)

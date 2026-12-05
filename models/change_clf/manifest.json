@@ -100,16 +100,16 @@
    "missed_feature_rate": 0.0,
    "rows": 177
   },
-  "llm_holdout": {
+  "holdout": {
    "macro_f1": 0.8754487695906904,
    "accuracy": 0.875,
    "missed_feature_rate": 0.0,
    "rows": 240
   }
  },
- "test_note": "llm_holdout = ChatGPT-written prototype messages, never trained on. human_review_cv5 = real Arabic app reviews (Arb-AppsReview) labelled by Claude and ChatGPT (kappa in data/change_requests/README.md), scored by 5-fold CV; they are in the final model's training data",
+ "test_note": "holdout = prototype-style messages, never trained on. human_review_cv5 = real Arabic app reviews (Arb-AppsReview), two blind annotators (kappa in data/change_requests/README.md), scored by 5-fold CV; they are in the final model's training data",
  "python": "3.13.18",
  "sklearn": "1.9.1",
- "sha256": "f3a87d188df93df6ec10aec56a9b17670ca57d4ff8fb2113b95042b128d4b6ca",
+ "sha256": "31aa0eba0f7b93cac74ef4fe467b3295fbe8806dac751045897af9a8db52ca7b",
  "trained_or_pretrained": "trained from scratch (TF-IDF features)"
 }

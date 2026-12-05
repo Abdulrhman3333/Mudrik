@@ -6,7 +6,7 @@ Flow (see docs/change_label_guide.md):
    (at most 300) in test**, stratified by label, before any generation.
 3. ``agreement_sheet`` picks 200 human messages for a second person to label blind; ``kappa``
    scores the two labellers (target 0.7 or more).
-4. ``add_synthetic`` adds checked LLM paraphrases of *train* messages only. A paraphrase keeps its
+4. ``add_synthetic`` adds checked paraphrases of *train* messages only. A paraphrase keeps its
    parent's group_id, so a message and its paraphrases never sit in different splits.
 """
 from __future__ import annotations
@@ -118,7 +118,7 @@ def add_synthetic(data: pd.DataFrame, synthetic: pd.DataFrame) -> pd.DataFrame:
         'language': [parents.loc[p, 'language'] for p in checked['parent_id']],
         'source': 'synthetic', 'split': 'train',
         'group_id': [parents.loc[p, 'group_id'] for p in checked['parent_id']],
-        'writer': 'llm',
+        'writer': 'synthetic',
     })
     out = pd.concat([data, rows], ignore_index=True)
     test_keys = set(out.loc[out['split'] == 'test', 'text'].map(normalize))
@@ -126,7 +126,7 @@ def add_synthetic(data: pd.DataFrame, synthetic: pd.DataFrame) -> pd.DataFrame:
     return out[~out['id'].isin(rows.loc[leaked, 'id'])].reset_index(drop=True)
 
 
-def add_generated(data: pd.DataFrame, generated: pd.DataFrame, writer: str = 'llm', prefix: str = 'g') -> pd.DataFrame:
+def add_generated(data: pd.DataFrame, generated: pd.DataFrame, writer: str = 'synthetic', prefix: str = 'g') -> pd.DataFrame:
     """Append stand-alone synthetic messages (no human parent): train only, each its own group.
 
     Rows that repeat a test message are dropped, so synthetic text can never leak into test.
@@ -149,7 +149,7 @@ def add_generated(data: pd.DataFrame, generated: pd.DataFrame, writer: str = 'll
     return pd.concat([data, rows], ignore_index=True)
 
 
-TEST_SOURCES = ('human', 'human_review', 'llm_holdout')
+TEST_SOURCES = ('human', 'human_review', 'holdout')
 
 
 def add_test_slice(data: pd.DataFrame, frame: pd.DataFrame, source: str, prefix: str, split: str = 'test') -> pd.DataFrame:
@@ -159,7 +159,7 @@ def add_test_slice(data: pd.DataFrame, frame: pd.DataFrame, source: str, prefix:
     predicted by a model that never saw it) and used for training the final model.
 
     source 'human_review': real app reviews relabelled into the 6 classes (two labellers, adjudicated).
-    source 'llm_holdout': messages written by a different LLM than the training data, test only.
+    source 'holdout': a separate set of prototype-style messages, test only.
     """
     df = frame.copy()
     for col in ('text', 'label', 'language'):

@@ -176,862 +176,862 @@ r0173,تطبيق ممتاز ولكن أرجوا تطويره بحيث يكون �
 r0174,رائع جدا واتمنى ان تضاف له خاصية التنقل بين المدن,feature,ar,human_review,cv,r0174,app_review
 r0175,يحتاج إضافة سجلي الصحي من خلاله يستطيع المستخدم مراجعة كامل سجلة الصحي في جميع المستشفيات مثل الحالات المرضيه حتى إذا زار اي عياده يقدر يفيده بالسجل الصحي له,feature,ar,human_review,cv,r0175,app_review
 r0176,اذا عندي اكثر من بيت للإقامة،، كيف احدد موقع المنزل؟؟,question,ar,human_review,cv,r0176,app_review
-t0000,جدول المقاسات أبيه بنفس صفحة المنتج مو بصفحة ثانية,structural,ar,llm_holdout,test,t0000,chatgpt
-t0001,يصير العميل يحجز موعد معاينة من داخل التطبيق؟,feature,ar,llm_holdout,test,t0001,chatgpt
-t0002,خريطة العقار ألوانها غامقة شوي خففوها,cosmetic,ar,llm_holdout,test,t0002,chatgpt
-t0003,أحسه ناقص بس ما أعرف وش,vague,ar,llm_holdout,test,t0003,chatgpt
-t0004,كم مدة الـ free trial؟,question,mixed,llm_holdout,test,t0004,chatgpt
-t0005,Too many screens just to order. Put the order summary and address together,structural,en,llm_holdout,test,t0005,chatgpt
-t0006,فيه توصيل خارج المملكة؟,question,ar,llm_holdout,test,t0006,chatgpt
-t0007,ماني مرتاح له,vague,ar,llm_holdout,test,t0007,chatgpt
-t0008,More space between appointment cards please,cosmetic,en,llm_holdout,test,t0008,chatgpt
-t0009,في عرض العقارات خل الـ list قبل الـ map,structural,mixed,llm_holdout,test,t0009,chatgpt
-t0010,هل الـ checkout يحتاج تسجيل دخول؟,question,mixed,llm_holdout,test,t0010,chatgpt
-t0011,قسم الحصص فوق الاشتراكات,structural,ar,llm_holdout,test,t0011,chatgpt
-t0012,بصراحة ما حسيت انه متعوب عليه,vague,ar,llm_holdout,test,t0012,chatgpt
-t0013,Why is insurance on a separate page? Put the existing options with the rental details,structural,en,llm_holdout,test,t0013,chatgpt
-t0014,Notify buyers when a matching property gets listed,feature,en,llm_holdout,test,t0014,chatgpt
-t0015,الحجز يحتاج حساب؟,question,ar,llm_holdout,test,t0015,chatgpt
-t0016,صراحة الـ demo مو مقنعني,vague,mixed,llm_holdout,test,t0016,chatgpt
-t0017,إذا عندي تأمين هل أدفع مبلغ الكشف؟,question,ar,llm_holdout,test,t0017,chatgpt
-t0018,How does membership renewal work?,question,en,llm_holdout,test,t0018,chatgpt
-t0019,خلوا الملخص قبل الدفع,structural,ar,llm_holdout,test,t0019,chatgpt
-t0020,نقدر نخلي الواحد يحدد وقت استلام قهوته؟,feature,ar,llm_holdout,test,t0020,chatgpt
-t0021,أبي الـ theme داكن,cosmetic,mixed,llm_holdout,test,t0021,chatgpt
-t0022,احس مو مضبوط,vague,ar,llm_holdout,test,t0022,chatgpt
-t0023,خلو الـ app يحسب رسوم التأخير تلقائي,feature,mixed,llm_holdout,test,t0023,chatgpt
-t0024,العضوية تشمل كل الفروع؟,question,ar,llm_holdout,test,t0024,chatgpt
-t0025,سعر الفلات وايت مو صح. المفروض ١٦ ريال,content,ar,llm_holdout,test,t0025,chatgpt
-t0026,Are all the products in stock?,question,en,llm_holdout,test,t0026,chatgpt
-t0027,بيانات الـ profile تبان للطبيب؟,question,mixed,llm_holdout,test,t0027,chatgpt
-t0028,Needs a rethink,vague,en,llm_holdout,test,t0028,chatgpt
-t0029,بصفحة الـ home قسمين لنفس السيارات. ادمجوهم,structural,mixed,llm_holdout,test,t0029,chatgpt
-t0030,الوصف يقول قماش صيفي وهو شتوي. غيروا هالمعلومة بس,content,ar,llm_holdout,test,t0030,chatgpt
-t0031,Make the membership badge less flashy,cosmetic,en,llm_holdout,test,t0031,chatgpt
-t0032,Something feels off. I just can't put my finger on it,vague,en,llm_holdout,test,t0032,chatgpt
-t0033,كذا ما ينفع الصراحة,vague,ar,llm_holdout,test,t0033,chatgpt
-t0034,اذا المطعم مقفل الحين اقدر اطلب ولا لا؟,question,ar,llm_holdout,test,t0034,chatgpt
-t0035,شيلوا تبويب المفضلة المكرر,structural,ar,llm_holdout,test,t0035,chatgpt
-t0036,المواعيد الماضية والقادمة بصفحات منفصلة ليه؟ اجمعوها بصفحة المواعيد,structural,ar,llm_holdout,test,t0036,chatgpt
-t0037,ما اقتنعت فيه,vague,ar,llm_holdout,test,t0037,chatgpt
-t0038,غير اسم وجبة العايلة,content,ar,llm_holdout,test,t0038,chatgpt
-t0039,قدموا قسم المقبلات,structural,ar,llm_holdout,test,t0039,chatgpt
-t0040,The listing cards look cramped. Give them more breathing room,cosmetic,en,llm_holdout,test,t0040,chatgpt
-t0041,أضيفوا تفصيل حسب الطلب,feature,ar,llm_holdout,test,t0041,chatgpt
-t0042,وسعوا المسافة بين المواعيد,cosmetic,ar,llm_holdout,test,t0042,chatgpt
-t0043,يبغاله إعادة نظر,vague,ar,llm_holdout,test,t0043,chatgpt
-t0044,Use softer corners on doctor cards,cosmetic,en,llm_holdout,test,t0044,chatgpt
-t0045,إذا الحلاق تأخر أبي تنبيه يروح للعميل,feature,ar,llm_holdout,test,t0045,chatgpt
-t0046,سعر العقار أبيه يلفت النظر أكثر. خلوه بخط أثقل,cosmetic,ar,llm_holdout,test,t0046,chatgpt
-t0047,نبي تجميد الاشتراك,feature,ar,llm_holdout,test,t0047,chatgpt
-t0048,ليش العنوان في صفحة مستقلة؟ خلوه مع بيانات التوصيل,structural,ar,llm_holdout,test,t0048,chatgpt
-t0049,بخانة الـ size اكتب عادي وكبير بدل الأرقام,content,mixed,llm_holdout,test,t0049,chatgpt
-t0050,ودي المشروبات الباردة تكون قبل الحارة في المنيو,structural,ar,llm_holdout,test,t0050,chatgpt
-t0051,Could the price be a little bolder?,cosmetic,en,llm_holdout,test,t0051,chatgpt
-t0052,Put the appointment history under the profile instead of the home screen,structural,en,llm_holdout,test,t0052,chatgpt
-t0053,وسعوا صور العقارات,cosmetic,ar,llm_holdout,test,t0053,chatgpt
-t0054,مدري ليش ما دخل مزاجي التطبيق,vague,ar,llm_holdout,test,t0054,chatgpt
-t0055,حط اختيار الفرع قبل الدكتور وسموه الموقع,structural,ar,llm_holdout,test,t0055,chatgpt
-t0056,غيروا اسم الباقة لاشتراك شهري,content,ar,llm_holdout,test,t0056,chatgpt
-t0057,"Who receives the order first, the kitchen or the driver?",question,en,llm_holdout,test,t0057,chatgpt
-t0058,How is the security deposit returned?,question,en,llm_holdout,test,t0058,chatgpt
-t0059,للأمانة الـ app مو ذاك الزود. توقعته أحسن,vague,mixed,llm_holdout,test,t0059,chatgpt
-t0060,Can customers split the bill? We'd like that built in,feature,en,llm_holdout,test,t0060,chatgpt
-t0061,انقل الـ search فوق قائمة الأقسام,structural,mixed,llm_holdout,test,t0061,chatgpt
-t0062,ترجمة عيادة الجلدية غلط هنا,content,ar,llm_holdout,test,t0062,chatgpt
-t0063,لو قفلت التطبيق وفتحته ثاني وش يصير؟ ودي أعرف بس,question,ar,llm_holdout,test,t0063,chatgpt
-t0064,Use a real photo of the iced latte. That one looks like a milkshake,content,en,llm_holdout,test,t0064,chatgpt
-t0065,شيل شاشة الـ welcome. خلنا نخش على الحجز على طول,structural,mixed,llm_holdout,test,t0065,chatgpt
-t0066,أبي الـ calendar يتزامن مع تقويم الحلاق,feature,mixed,llm_holdout,test,t0066,chatgpt
-t0067,بعض الزباين يطلبون نفس القهوة كل يوم. أبيهم يقدرون يعيدون طلبهم السابق بضغطة,feature,ar,llm_holdout,test,t0067,chatgpt
-t0068,Are the time slots shown in local time?,question,en,llm_holdout,test,t0068,chatgpt
-t0069,Add scheduled pickup orders,feature,en,llm_holdout,test,t0069,chatgpt
-t0070,توقعت quality أحسن من كذا,vague,mixed,llm_holdout,test,t0070,chatgpt
-t0071,I thought we'd be further along. Hard to say what's missing though,vague,en,llm_holdout,test,t0071,chatgpt
-t0072,لو طلبت عباية وطلع المقاس غلط هل أقدر أرجعها؟ أسأل عن السياسة الحالية,question,ar,llm_holdout,test,t0072,chatgpt
-t0073,غمقوا لون الشريط,cosmetic,ar,llm_holdout,test,t0073,chatgpt
-t0074,صور الوجبات هذي قديمة استخدموا الصور الجديدة,content,ar,llm_holdout,test,t0074,chatgpt
-t0075,كيف اطلب قهوتي؟,question,ar,llm_holdout,test,t0075,chatgpt
-t0076,عندنا دخول للنادي بالبطاقة حاليا. أبغى العميل يدخل عن طريق رمز من التطبيق,feature,ar,llm_holdout,test,t0076,chatgpt
-t0077,Replace that product photo with the back view,content,en,llm_holdout,test,t0077,chatgpt
-t0078,وسط الشريط حط الـ workout tab,structural,mixed,llm_holdout,test,t0078,chatgpt
-t0079,Remove the walk-in option,feature,en,llm_holdout,test,t0079,chatgpt
-t0080,أرقام مدة الاشتراك مره صغيرة كأنها ملاحظة,cosmetic,ar,llm_holdout,test,t0080,chatgpt
-t0081,الاستبدال الحين يتم يدوي عندنا. نبي العميلة ترفع طلب استبدال من حسابها,feature,ar,llm_holdout,test,t0081,chatgpt
-t0082,اللون الرمادي للنص باهت ارفعوا التباين,cosmetic,ar,llm_holdout,test,t0082,chatgpt
-t0083,ضيفوا حاسبة تمويل عقاري,feature,ar,llm_holdout,test,t0083,chatgpt
-t0084,نهائيا ما جاز لي مدري ليه,vague,ar,llm_holdout,test,t0084,chatgpt
-t0085,لون زر الحجز نفس الخلفية تقريبا. خلوا التباين أعلى,cosmetic,ar,llm_holdout,test,t0085,chatgpt
-t0086,صور السيارات بحجم كبير زيادة خلوها أصغر,cosmetic,ar,llm_holdout,test,t0086,chatgpt
-t0087,للأسف ما عجبني,vague,ar,llm_holdout,test,t0087,chatgpt
-t0088,That red is too harsh. Can we use a softer shade instead?,cosmetic,en,llm_holdout,test,t0088,chatgpt
-t0089,Add installment payments to checkout,feature,en,llm_holdout,test,t0089,chatgpt
-t0090,غيروا الـ label من Daily إلى Per day,content,mixed,llm_holdout,test,t0090,chatgpt
-t0091,بالـ cards ما ابغى shadow,cosmetic,mixed,llm_holdout,test,t0091,chatgpt
-t0092,مكتوب استلام المركبة أبيها استلام السيارة,content,ar,llm_holdout,test,t0092,chatgpt
-t0093,ما أحس الـ prototype جاهز. فيه شي مو راكب,vague,mixed,llm_holdout,test,t0093,chatgpt
-t0094,الأيقونة حق المقص شكلها ثقيل مرة صغروها,cosmetic,ar,llm_holdout,test,t0094,chatgpt
-t0095,مو كل واحد يقدر يجي للعيادة. نبي خيار زيارة منزلية,feature,ar,llm_holdout,test,t0095,chatgpt
-t0096,Do I need an account to book?,question,en,llm_holdout,test,t0096,chatgpt
-t0097,مكتوب تكفي شخصين وهي تكفي أربعة. عدلوا الوصف,content,ar,llm_holdout,test,t0097,chatgpt
-t0098,خففوا سماكة الحدود,cosmetic,ar,llm_holdout,test,t0098,chatgpt
-t0099,أحس الـ icons مره نحيفة. خلها أوضح شوي,cosmetic,mixed,llm_holdout,test,t0099,chatgpt
-t0100,اختيار الفرع بعد اختيار الباقة مو مناسب. عكسوا الترتيب,structural,ar,llm_holdout,test,t0100,chatgpt
-t0101,مشوار الـ booking طويل. ادمج اختيار التاريخ والوقت مع بعض,structural,mixed,llm_holdout,test,t0101,chatgpt
-t0102,Is pickup available at all branches?,question,en,llm_holdout,test,t0102,chatgpt
-t0103,خلوا الخط أنعم,cosmetic,ar,llm_holdout,test,t0103,chatgpt
-t0104,Is this just a demo? I want to know if the displayed slots are actual appointments,question,en,llm_holdout,test,t0104,chatgpt
-t0105,كبروا صور العبايات,cosmetic,ar,llm_holdout,test,t0105,chatgpt
-t0106,نبي حجز لأكثر من شخص,feature,ar,llm_holdout,test,t0106,chatgpt
-t0107,نقاط الـ loyalty تنتهي ولا تبقى؟,question,mixed,llm_holdout,test,t0107,chatgpt
-t0108,مدة الـ rental تنحسب باليوم ولا بالساعة؟,question,mixed,llm_holdout,test,t0108,chatgpt
-t0109,بالنسبة لي الـ prototype عادي جدا,vague,mixed,llm_holdout,test,t0109,chatgpt
-t0110,اكتب حلاقة ذقن بدل لحية,content,ar,llm_holdout,test,t0110,chatgpt
-t0111,الحجز هذا يعتبر نهائي؟ ولا ينتظر موافقة المكتب؟,question,ar,llm_holdout,test,t0111,chatgpt
-t0112,أحاول أتقبله بس مو قادر. مادري وش أقول غير كذا,vague,ar,llm_holdout,test,t0112,chatgpt
-t0113,النموذج ما أقنعني الصراحة. ما عندي ملاحظات محددة للحين,vague,ar,llm_holdout,test,t0113,chatgpt
-t0114,خل وصف الـ beans بالعربي,content,mixed,llm_holdout,test,t0114,chatgpt
-t0115,عدل الـ FAQ بالعربي. الترجمة الحالية حرفية,content,mixed,llm_holdout,test,t0115,chatgpt
-t0116,هذا مب المستوى اللي توقعته. خلونا نعيد التفكير فيه كله,vague,ar,llm_holdout,test,t0116,chatgpt
-t0117,كبروا صورة الكوب شوي,cosmetic,ar,llm_holdout,test,t0117,chatgpt
-t0118,الـ demo أقل من توقعاتي. ما عندي شي معين أقوله,vague,mixed,llm_holdout,test,t0118,chatgpt
-t0119,Make the swatches a bit larger,cosmetic,en,llm_holdout,test,t0119,chatgpt
-t0120,Change sides to add-ons,content,en,llm_holdout,test,t0120,chatgpt
-t0121,Move the return date above the car list,structural,en,llm_holdout,test,t0121,chatgpt
-t0122,حسيت فيه شي ناقص. بس ماني عارف وش بالضبط,vague,ar,llm_holdout,test,t0122,chatgpt
-t0123,اسم تخصص الدكتور مكتوب جراحة عامة. المفروض طب أسرة,content,ar,llm_holdout,test,t0123,chatgpt
-t0124,زر الرجوع مكانه مو مريح. انقلوه فوق وصغروه شوي,structural,ar,llm_holdout,test,t0124,chatgpt
-t0125,Put saved listings before the account tab,structural,en,llm_holdout,test,t0125,chatgpt
-t0126,Move the pickup tab to the first spot,structural,en,llm_holdout,test,t0126,chatgpt
-t0127,Can we do better overall?,vague,en,llm_holdout,test,t0127,chatgpt
-t0128,نبغى virtual tours للعقارات. مو بس الصور الحالية,feature,mixed,llm_holdout,test,t0128,chatgpt
-t0129,خل الـ offers tab آخر شي,structural,mixed,llm_holdout,test,t0129,chatgpt
-t0130,نحتاج ربط مع نظام العقود عندنا. ما نبي الموظف يدخل البيانات مرتين,feature,ar,llm_holdout,test,t0130,chatgpt
-t0131,أحيانًا العميل يطلب لوقت الغدا وهو الصبح. خلوا فيه إمكانية يجدول التوصيل,feature,ar,llm_holdout,test,t0131,chatgpt
-t0132,ممكن نسوي تنبيه للعميلة إذا رجع مقاسها متوفر؟,feature,ar,llm_holdout,test,t0132,chatgpt
-t0133,لون الـ book now مو واضح أبيه أغمق,cosmetic,mixed,llm_holdout,test,t0133,chatgpt
-t0134,قسم التخفيضات آخر شي بالقائمة حاليا. قدموه فوق الأقسام الثانية,structural,ar,llm_holdout,test,t0134,chatgpt
-t0135,I can barely see the selected date. Make the highlight darker,cosmetic,en,llm_holdout,test,t0135,chatgpt
-t0136,خففوا ظل الكروت,cosmetic,ar,llm_holdout,test,t0136,chatgpt
-t0137,سموه قهوة اليوم بس,content,ar,llm_holdout,test,t0137,chatgpt
-t0138,بدل أسود اكتبوا فحمي,content,ar,llm_holdout,test,t0138,chatgpt
-t0139,Replace the stock gym photos,content,en,llm_holdout,test,t0139,chatgpt
-t0140,Is the trial free? I'm just checking before I show this to anyone,question,en,llm_holdout,test,t0140,chatgpt
-t0141,أقدر أستأجر وعمري أقل من خمسة وعشرين؟,question,ar,llm_holdout,test,t0141,chatgpt
-t0142,زر الـ checkout مكانه غلط. خله تحت ملخص الطلب,structural,mixed,llm_holdout,test,t0142,chatgpt
-t0143,أيقونة الـ wishlist خلوها قلب مفرغ مو معبي,cosmetic,mixed,llm_holdout,test,t0143,chatgpt
-t0144,من وين تجي أسعار العقارات الموجودة؟,question,ar,llm_holdout,test,t0144,chatgpt
-t0145,العقارات هذي تجريبية؟,question,ar,llm_holdout,test,t0145,chatgpt
-t0146,Could we add deposits for long salon sessions? Just call it a booking fee on screen,feature,en,llm_holdout,test,t0146,chatgpt
-t0147,I expected a bit more,vague,en,llm_holdout,test,t0147,chatgpt
-t0148,لازم نضيف رفع صورة الرخصة,feature,ar,llm_holdout,test,t0148,chatgpt
-t0149,Finding the map takes too long. Give the existing map its own tab,structural,en,llm_holdout,test,t0149,chatgpt
-t0150,توقعت شي مختلف تماما. ما أعرف كيف أوصفه لكم,vague,ar,llm_holdout,test,t0150,chatgpt
-t0151,الخلفية ودي تكون بيج. الأسود مخلي المقهى كأنه محل ثاني,cosmetic,ar,llm_holdout,test,t0151,chatgpt
-t0152,نحتاج login بالهوية الرقمية. شيلوا تسجيل الدخول بكلمة المرور,feature,mixed,llm_holdout,test,t0152,chatgpt
-t0153,صفحة تأكيد بعد كل فلتر مالها داعي. جمعوها بمكان واحد,structural,ar,llm_holdout,test,t0153,chatgpt
-t0154,خلفية عرض المنتجات ودي تكون أفتح. لونها الحالي يغطي على تفاصيل العباية,cosmetic,ar,llm_holdout,test,t0154,chatgpt
-t0155,لون زر الطلب فاقع مره خلوه أهدى,cosmetic,ar,llm_holdout,test,t0155,chatgpt
-t0156,انقلوا الفلاتر فوق,structural,ar,llm_holdout,test,t0156,chatgpt
-t0157,كم يوم تستغرق الشحنة عادة؟,question,ar,llm_holdout,test,t0157,chatgpt
-t0158,هل الـ listing له مدة صلاحية؟,question,mixed,llm_holdout,test,t0158,chatgpt
-t0159,وش الفرق بين الحجز المؤكد والمعلق؟,question,ar,llm_holdout,test,t0159,chatgpt
-t0160,This needs more work,vague,en,llm_holdout,test,t0160,chatgpt
-t0161,إذا انتهى اشتراكي هل يظل حسابي موجود؟,question,ar,llm_holdout,test,t0161,chatgpt
-t0162,بدل ما صفحة لكل حلاق حطوهم كلهم بقائمة وحدة,structural,ar,llm_holdout,test,t0162,chatgpt
-t0163,خل المريض يقدر يحجز لأمه من حسابه,feature,ar,llm_holdout,test,t0163,chatgpt
-t0164,Not what I had in mind,vague,en,llm_holdout,test,t0164,chatgpt
-t0165,Rename stylists to barbers,content,en,llm_holdout,test,t0165,chatgpt
-t0166,أسماء الـ services كلها خلها بالعربي. حتى أسماء القصات,content,mixed,llm_holdout,test,t0166,chatgpt
-t0167,Show actual interior photos. Those are renderings,content,en,llm_holdout,test,t0167,chatgpt
-t0168,فيه عملاء يبون يرجعون السيارة بمدينة ثانية. أبي الخيار هذا موجود بالحجز,feature,ar,llm_holdout,test,t0168,chatgpt
-t0169,حواف البطاقات حادة شوي. ودي تكون دائرية أكثر,cosmetic,ar,llm_holdout,test,t0169,chatgpt
-t0170,صححوا سعر التأمين,content,ar,llm_holdout,test,t0170,chatgpt
-t0171,يربط مع الساعة الذكية عشان يحسب نشاط المشترك,feature,ar,llm_holdout,test,t0171,chatgpt
-t0172,خط المنيو صغير مرة. كبر الـ font درجتين,cosmetic,mixed,llm_holdout,test,t0172,chatgpt
-t0173,الصراحة مو مقتنع بالـ concept. أحسه ما وصل للي ببالي,vague,mixed,llm_holdout,test,t0173,chatgpt
-t0174,Haircuts take forty minutes not thirty. Correct the duration shown,content,en,llm_holdout,test,t0174,chatgpt
-t0175,بعد الـ booking يطلع الموعد للموظف مباشرة؟,question,mixed,llm_holdout,test,t0175,chatgpt
-t0176,السيارة هذي سبعة ركاب مو خمسة. صححوا العدد المكتوب,content,ar,llm_holdout,test,t0176,chatgpt
-t0177,بالتصنيف اكتب فيلا مو منزل,content,ar,llm_holdout,test,t0177,chatgpt
-t0178,Show the consultation price as SAR 150,content,en,llm_holdout,test,t0178,chatgpt
-t0179,Move the existing renew button into the membership page,structural,en,llm_holdout,test,t0179,chatgpt
-t0180,وين الـ wow اللي توقعته؟ يمكن المشكلة مني بس,vague,mixed,llm_holdout,test,t0180,chatgpt
-t0181,التأمين إجباري ولا اختياري؟,question,ar,llm_holdout,test,t0181,chatgpt
-t0182,بالـ filter حق نوع العقار خلو الخيارات شقة وفيلا ودوبلكس,content,mixed,llm_holdout,test,t0182,chatgpt
-t0183,Let members share a guest pass,feature,en,llm_holdout,test,t0183,chatgpt
-t0184,خلفية الـ app أبيها أبيض مو سكري,cosmetic,mixed,llm_holdout,test,t0184,chatgpt
-t0185,الحي الظاهر هنا غلط. المفروض مكتوب شمال المدينة,content,ar,llm_holdout,test,t0185,chatgpt
-t0186,فيه شي مب مريحني فيه مدري وش,vague,ar,llm_holdout,test,t0186,chatgpt
-t0187,Support hourly rentals too,feature,en,llm_holdout,test,t0187,chatgpt
-t0188,لو الحلاق ما حضر وش يصير بالحجز؟ هذا اللي ودي أفهمه,question,ar,llm_holdout,test,t0188,chatgpt
-t0189,المسافات بين صور الأكل كبيرة شوي قللوها,cosmetic,ar,llm_holdout,test,t0189,chatgpt
-t0190,الخط العربي مو حلو على هالتصميم غيروا نوعه,cosmetic,ar,llm_holdout,test,t0190,chatgpt
-t0191,Are these prices negotiable?,question,en,llm_holdout,test,t0191,chatgpt
-t0192,Can you make the mileage text easier to read?,cosmetic,en,llm_holdout,test,t0192,chatgpt
-t0193,المواعيد تتأكد تلقائي؟,question,ar,llm_holdout,test,t0193,chatgpt
-t0194,اكتب المساحة بالمتر المربع,content,ar,llm_holdout,test,t0194,chatgpt
-t0195,Make the delivery fee text bigger,cosmetic,en,llm_holdout,test,t0195,chatgpt
-t0196,Use photos of the actual rental fleet,content,en,llm_holdout,test,t0196,chatgpt
-t0197,عندي زرين يفتحون نفس المنيو. شيلوا اللي فوق وغيروا لون الثاني,structural,ar,llm_holdout,test,t0197,chatgpt
-t0198,كلمة patient استبدلوها بالمراجع. أحسها أنسب عندنا,content,mixed,llm_holdout,test,t0198,chatgpt
-t0199,محتاج تطوير واجد,vague,ar,llm_holdout,test,t0199,chatgpt
-t0200,It doesn't feel ready yet,vague,en,llm_holdout,test,t0200,chatgpt
-t0201,سموه الملف الصحي,content,ar,llm_holdout,test,t0201,chatgpt
-t0202,Please remove cash payments. We only accept card payments at the counter,feature,en,llm_holdout,test,t0202,chatgpt
-t0203,Put the contact button in the footer,structural,en,llm_holdout,test,t0203,chatgpt
-t0204,ودي بشي أفضل من كذا بكثير,vague,ar,llm_holdout,test,t0204,chatgpt
-t0205,الطلب بعد ما ينقبل اقدر ألغيه؟ بس أبي أفهم النظام,question,ar,llm_holdout,test,t0205,chatgpt
-t0206,ودي أضيف auto renewal للباقات. العميل يقدر يطفيه متى ما بغى,feature,mixed,llm_holdout,test,t0206,chatgpt
-t0207,مو زي اللي تخيلته,vague,ar,llm_holdout,test,t0207,chatgpt
-t0208,Allow patients to upload their lab results before the appointment,feature,en,llm_holdout,test,t0208,chatgpt
-t0209,ابغى نقاط ولاء,feature,ar,llm_holdout,test,t0209,chatgpt
-t0210,Pretty underwhelming overall,vague,en,llm_holdout,test,t0210,chatgpt
-t0211,مو هذا اللي طلبناه,vague,ar,llm_holdout,test,t0211,chatgpt
-t0212,Annual plan says 2400. It should say 2100,content,en,llm_holdout,test,t0212,chatgpt
-t0213,نبي الـ app يوصي بالمقاس بناء على قياسات العميلة,feature,mixed,llm_holdout,test,t0213,chatgpt
-t0214,بدل مشروب بارد اكتبوا قهوة باردة,content,ar,llm_holdout,test,t0214,chatgpt
-t0215,كنت متحمس له قبل أشوفه. الحين ما أدري وش أقول,vague,ar,llm_holdout,test,t0215,chatgpt
-t0216,حط السلة تحت,structural,ar,llm_holdout,test,t0216,chatgpt
-t0217,حطوا صور الكراسي الحقيقية بدال الصور اللي موجودة,content,ar,llm_holdout,test,t0217,chatgpt
-t0218,Keep the existing size selector next to the add-to-cart button,structural,en,llm_holdout,test,t0218,chatgpt
-t0219,ترتيب القائمة ملخبط قدموا صفحة العضوية على الملف الشخصي,structural,ar,llm_holdout,test,t0219,chatgpt
-t0220,This isn't quite it,vague,en,llm_holdout,test,t0220,chatgpt
-t0221,احس يبغاله شغل اكثر بكثير,vague,ar,llm_holdout,test,t0221,chatgpt
-t0222,نحتاج mobile wallet payments. مو كل الناس معها البطاقة وقت الطلب,feature,mixed,llm_holdout,test,t0222,chatgpt
-t0223,العقار إذا انباع هل يظل ظاهر؟ أبي أعرف كيف النظام يتعامل معه,question,ar,llm_holdout,test,t0223,chatgpt
-t0224,أضيفوا استشارة عن بعد,feature,ar,llm_holdout,test,t0224,chatgpt
-t0225,صغروا الـ map pins شوي,cosmetic,mixed,llm_holdout,test,t0225,chatgpt
-t0226,المواعيد تكون أول تبويب,structural,ar,llm_holdout,test,t0226,chatgpt
-t0227,نقلوا التقويم فوق,structural,ar,llm_holdout,test,t0227,chatgpt
-t0228,اكتب الـ shipping policy بالعربي. وخلو صياغتها أبسط,content,mixed,llm_holdout,test,t0228,chatgpt
-t0229,ما نبغى الدفع عند الاستلام شيلوا هالخيار,feature,ar,llm_holdout,test,t0229,chatgpt
-t0230,شاشة بيانات المستأجر طويلة. وزعوا الخانات الحالية على صفحتين,structural,ar,llm_holdout,test,t0230,chatgpt
-t0231,أبي الـ order يروح للمطبخ تلقائي بعد الدفع,feature,mixed,llm_holdout,test,t0231,chatgpt
-t0232,أسماء الأطباء طالعة بخط صغير. خلوا حجمها أكبر,cosmetic,ar,llm_holdout,test,t0232,chatgpt
-t0233,رسوم الـ delivery ثابتة؟,question,mixed,llm_holdout,test,t0233,chatgpt
-t0234,اكتبوا أيام عمل النادي بشكل كامل,content,ar,llm_holdout,test,t0234,chatgpt
-t0235,كم رسوم التوصيل؟,question,ar,llm_holdout,test,t0235,chatgpt
-t0236,هل سعر القهوة شامل الضريبة؟,question,ar,llm_holdout,test,t0236,chatgpt
-t0237,المقاسات لازم تعرضونها بالأرقام بدل الحروف,content,ar,llm_holdout,test,t0237,chatgpt
-t0238,صفحة اختيار الحجم لحالها مالها داعي. خلو الاختيار بنفس صفحة المشروب,structural,ar,llm_holdout,test,t0238,chatgpt
-t0239,ضيفوا تتبع للمندوب,feature,ar,llm_holdout,test,t0239,chatgpt
-gc00000,اللون البني مو حلو غيره لأزرق غامق,cosmetic,ar,synthetic,train,gc00000,claude
-gc00001,خل الخط أعرض شوي في العناوين,cosmetic,ar,synthetic,train,gc00001,claude
-gc00002,الأزرار مدورة زيادة خلها حادة شوي,cosmetic,ar,synthetic,train,gc00002,claude
-gc00003,ابي الخلفية بيضاء بدل الرمادي,cosmetic,ar,synthetic,train,gc00003,claude
-gc00004,كبر أيقونات الشريط اللي تحت,cosmetic,ar,synthetic,train,gc00004,claude
-gc00005,المسافات بين الكروت كبيرة صغرها,cosmetic,ar,synthetic,train,gc00005,claude
-gc00006,خل لون السعر أحمر عشان يبان,cosmetic,ar,synthetic,train,gc00006,claude
-gc00007,الصور صغيرة مرة كبرها,cosmetic,ar,synthetic,train,gc00007,claude
-gc00008,ابي ثيم داكن للتطبيق كله,cosmetic,ar,synthetic,train,gc00008,claude
-gc00009,الخط صغير ما أقدر أقراه,cosmetic,ar,synthetic,train,gc00009,claude
-gc00010,زر الحجز خله أعرض ياخذ الشاشة كلها,cosmetic,ar,synthetic,train,gc00010,claude
-gc00011,غير الفونت لشي أنعم,cosmetic,ar,synthetic,train,gc00011,claude
-gc00012,خلي حواف الصور دائرية,cosmetic,ar,synthetic,train,gc00012,claude
-gc00013,اللون الذهبي فاقع شوي خففه,cosmetic,ar,synthetic,train,gc00013,claude
-gc00014,make the header green like our logo,cosmetic,en,synthetic,train,gc00014,claude
-gc00015,the buttons look too thin make them bolder,cosmetic,en,synthetic,train,gc00015,claude
-gc00016,can the cards have a soft shadow,cosmetic,en,synthetic,train,gc00016,claude
-gc00017,reduce the padding on the home screen,cosmetic,en,synthetic,train,gc00017,claude
-gc00018,use a rounded font please,cosmetic,en,synthetic,train,gc00018,claude
-gc00019,the price text is too small,cosmetic,en,synthetic,train,gc00019,claude
-gc00020,make the search box a bit taller,cosmetic,en,synthetic,train,gc00020,claude
-gc00021,switch the accent color to orange,cosmetic,en,synthetic,train,gc00021,claude
-gc00022,icons in the tab bar are tiny,cosmetic,en,synthetic,train,gc00022,claude
-gc00023,i want the background darker,cosmetic,en,synthetic,train,gc00023,claude
-gc00024,the corners on the images should be sharper,cosmetic,en,synthetic,train,gc00024,claude
-gc00025,make the book button purple,cosmetic,en,synthetic,train,gc00025,claude
-gc00026,lighter grey for the borders,cosmetic,en,synthetic,train,gc00026,claude
-gc00027,خل الـ button لونه navy,cosmetic,mixed,synthetic,train,gc00027,claude
-gc00028,ابي dark theme للتطبيق,cosmetic,mixed,synthetic,train,gc00028,claude
-gc00029,الـ font size في المنيو صغير,cosmetic,mixed,synthetic,train,gc00029,claude
-gc00030,كبر الـ icons شوي,cosmetic,mixed,synthetic,train,gc00030,claude
-gc00031,الـ cards ابيها rounded أكثر,cosmetic,mixed,synthetic,train,gc00031,claude
-gc00032,غير الـ primary color لأخضر زيتي,cosmetic,mixed,synthetic,train,gc00032,claude
-gc00033,الـ spacing بين العناصر كثير,cosmetic,mixed,synthetic,train,gc00033,claude
-gc00034,خل الـ header شفاف,cosmetic,mixed,synthetic,train,gc00034,claude
-gc00035,الـ shadow تحت الكرت قوي خففه,cosmetic,mixed,synthetic,train,gc00035,claude
-gc00036,ابي الـ images أكبر في صفحة الشقة,cosmetic,mixed,synthetic,train,gc00036,claude
-gc00037,الـ text لونه باهت خله أغمق,cosmetic,mixed,synthetic,train,gc00037,claude
-gc00038,خل زر add to cart بارز أكثر باللون,cosmetic,mixed,synthetic,train,gc00038,claude
-gc00039,الـ bottom bar ابيه أبيض,cosmetic,mixed,synthetic,train,gc00039,claude
-gc00040,اكتب اسم الفرع حي النرجس بدل العليا,content,ar,synthetic,train,gc00040,claude
-gc00041,السعر غلط الكابتشينو بـ17,content,ar,synthetic,train,gc00041,claude
-gc00042,غير صورة الغلاف لصورة المحل من برا,content,ar,synthetic,train,gc00042,claude
-gc00043,بدل كلمة سلة خلها عربة,content,ar,synthetic,train,gc00043,claude
-gc00044,اكتب ساعات الدوام من 6 الصبح,content,ar,synthetic,train,gc00044,claude
-gc00045,حط وصف للشقة إنها مفروشة,content,ar,synthetic,train,gc00045,claude
-gc00046,اسم الحلاق محمد مو أحمد,content,ar,synthetic,train,gc00046,claude
-gc00047,غير العنوان فوق لـ أهلا فيك,content,ar,synthetic,train,gc00047,claude
-gc00048,خل رسالة الترحيب أقصر,content,ar,synthetic,train,gc00048,claude
-gc00049,حط رقم التواصل تحت في الصفحة,content,ar,synthetic,train,gc00049,claude
-gc00050,الصورة اللي في البانر قديمة غيرها,content,ar,synthetic,train,gc00050,claude
-gc00051,اكتب إن التوصيل مجاني فوق 50 ريال,content,ar,synthetic,train,gc00051,claude
-gc00052,غير كلمة احجز لـ احجز موعدك,content,ar,synthetic,train,gc00052,claude
-gc00053,عدل وصف الخدمة صبغة كاملة مع غسيل,content,ar,synthetic,train,gc00053,claude
-gc00054,change the title to Fresh Brews,content,en,synthetic,train,gc00054,claude
-gc00055,the flat white is 19 not 15,content,en,synthetic,train,gc00055,claude
-gc00056,replace the banner photo with our new cup,content,en,synthetic,train,gc00056,claude
-gc00057,the button should say Order now not Buy,content,en,synthetic,train,gc00057,claude
-gc00058,add the address King Fahd Road under the name,content,en,synthetic,train,gc00058,claude
-gc00059,rename Services to Treatments,content,en,synthetic,train,gc00059,claude
-gc00060,put our opening hours on the profile page,content,en,synthetic,train,gc00060,claude
-gc00061,the description of the villa is wrong it has 5 rooms,content,en,synthetic,train,gc00061,claude
-gc00062,change the welcome text to Hi there,content,en,synthetic,train,gc00062,claude
-gc00063,swap the second photo for the pool picture,content,en,synthetic,train,gc00063,claude
-gc00064,the doctor name should be Dr Sara,content,en,synthetic,train,gc00064,claude
-gc00065,write free parking in the listing details,content,en,synthetic,train,gc00065,claude
-gc00066,use our real menu items not placeholder ones,content,en,synthetic,train,gc00066,claude
-gc00067,غير الـ title لـ مقهى السحاب,content,mixed,synthetic,train,gc00067,claude
-gc00068,الـ price حق اللاتيه 18,content,mixed,synthetic,train,gc00068,claude
-gc00069,حط الـ logo الجديد بدل القديم,content,mixed,synthetic,train,gc00069,claude
-gc00070,الـ label حق الزر خله تأكيد الحجز,content,mixed,synthetic,train,gc00070,claude
-gc00071,اكتب في الـ description إنها قريبة من المترو,content,mixed,synthetic,train,gc00071,claude
-gc00072,غير الـ banner text لـ عرض الويكند,content,mixed,synthetic,train,gc00072,claude
-gc00073,اسم الـ tab الثاني خله طلباتي,content,mixed,synthetic,train,gc00073,claude
-gc00074,حط الـ photos الحقيقية للشاليه,content,mixed,synthetic,train,gc00074,claude
-gc00075,الـ placeholder في البحث خله وش تبي تشرب,content,mixed,synthetic,train,gc00075,claude
-gc00076,الـ phone number غلط في صفحة التواصل,content,mixed,synthetic,train,gc00076,claude
-gc00077,اكتب الـ working hours كاملة,content,mixed,synthetic,train,gc00077,claude
-gc00078,انقل البحث تحت البانر,structural,ar,synthetic,train,gc00078,claude
-gc00079,ابي القائمة تطلع كشبكة مو قائمة,structural,ar,synthetic,train,gc00079,claude
-gc00080,شيل صفحة العروض ما نحتاجها,structural,ar,synthetic,train,gc00080,claude
-gc00081,خل التبويبات تحت بدل ما تكون فوق,structural,ar,synthetic,train,gc00081,claude
-gc00082,ابي صفحة المفضلة تكون تبويب لحالها,structural,ar,synthetic,train,gc00082,claude
-gc00083,رتب الأقسام القهوة أول بعدين الحلا,structural,ar,synthetic,train,gc00083,claude
-gc00084,خل زر السلة يطلع في كل الصفحات,structural,ar,synthetic,train,gc00084,claude
-gc00085,افصل التفاصيل والصور في صفحتين,structural,ar,synthetic,train,gc00085,claude
-gc00086,حط الفلاتر فوق القائمة مو في صفحة ثانية,structural,ar,synthetic,train,gc00086,claude
-gc00087,شيل البانر الثاني من الرئيسية,structural,ar,synthetic,train,gc00087,claude
-gc00088,ابي صفحة الحساب تكون آخر تبويب,structural,ar,synthetic,train,gc00088,claude
-gc00089,بعد ما يحجز يرجع للرئيسية مو لصفحة الحجوزات,structural,ar,synthetic,train,gc00089,claude
-gc00090,خل الصور قبل السعر في صفحة السيارة,structural,ar,synthetic,train,gc00090,claude
-gc00091,ادمج صفحة الملف الشخصي مع الإعدادات,structural,ar,synthetic,train,gc00091,claude
-gc00092,move the cart icon to the top right,structural,en,synthetic,train,gc00092,claude
-gc00093,show listings in two columns,structural,en,synthetic,train,gc00093,claude
-gc00094,remove the onboarding screens,structural,en,synthetic,train,gc00094,claude
-gc00095,put the reviews section above the description,structural,en,synthetic,train,gc00095,claude
-gc00096,i want the search on its own tab,structural,en,synthetic,train,gc00096,claude
-gc00097,after checkout go back to the menu,structural,en,synthetic,train,gc00097,claude
-gc00098,make categories a horizontal row at the top,structural,en,synthetic,train,gc00098,claude
-gc00099,merge the orders and history tabs,structural,en,synthetic,train,gc00099,claude
-gc00100,swap the order of the bottom tabs,structural,en,synthetic,train,gc00100,claude
-gc00101,the map should be on the listing page not separate,structural,en,synthetic,train,gc00101,claude
-gc00102,add a second button for call next to whatsapp,structural,en,synthetic,train,gc00102,claude
-gc00103,drop the splash screen,structural,en,synthetic,train,gc00103,claude
-gc00104,put the time slots right under the calendar,structural,en,synthetic,train,gc00104,claude
-gc00105,خل الـ search bar فوق الـ banner,structural,mixed,synthetic,train,gc00105,claude
-gc00106,الـ menu ابيه grid مو list,structural,mixed,synthetic,train,gc00106,claude
-gc00107,شيل الـ onboarding,structural,mixed,synthetic,train,gc00107,claude
-gc00108,انقل الـ cart للـ tab bar,structural,mixed,synthetic,train,gc00108,claude
-gc00109,الـ profile خله آخر tab,structural,mixed,synthetic,train,gc00109,claude
-gc00110,ابي الـ filters في نفس الصفحة,structural,mixed,synthetic,train,gc00110,claude
-gc00111,رتب الـ tabs الرئيسية ثم طلباتي ثم حسابي,structural,mixed,synthetic,train,gc00111,claude
-gc00112,الـ reviews تكون قبل الـ details,structural,mixed,synthetic,train,gc00112,claude
-gc00113,بعد الـ payment يروح لصفحة الـ status,structural,mixed,synthetic,train,gc00113,claude
-gc00114,شيل الـ banner الثاني,structural,mixed,synthetic,train,gc00114,claude
-gc00115,خل الـ gallery فوق في صفحة الشقة,structural,mixed,synthetic,train,gc00115,claude
-gc00116,ضيف الدفع بمدى,feature,ar,synthetic,train,gc00116,claude
-gc00117,ابي توصيل للبيت مو بس استلام,feature,ar,synthetic,train,gc00117,claude
-gc00118,نبي نظام نقاط للعملاء,feature,ar,synthetic,train,gc00118,claude
-gc00119,العميل يقدر يحجز لأكثر من شخص,feature,ar,synthetic,train,gc00119,claude
-gc00120,ابي تذكير قبل الموعد بيوم,feature,ar,synthetic,train,gc00120,claude
-gc00121,ضيف شات بين المشتري والبائع,feature,ar,synthetic,train,gc00121,claude
-gc00122,نبي الدخول بالإيميل كمان,feature,ar,synthetic,train,gc00122,claude
-gc00123,خل العميل يتتبع السواق على الخريطة,feature,ar,synthetic,train,gc00123,claude
-gc00124,ابي كوبونات خصم,feature,ar,synthetic,train,gc00124,claude
-gc00125,شيلوا الدفع كاش خلوه أونلاين بس,feature,ar,synthetic,train,gc00125,claude
-gc00126,نبي لوحة تحكم نشوف فيها الطلبات,feature,ar,synthetic,train,gc00126,claude
-gc00127,ابي المالك يقدر ينزل إعلانه بنفسه,feature,ar,synthetic,train,gc00127,claude
-gc00128,نبي تنبيه إذا نزل سعر الشقة,feature,ar,synthetic,train,gc00128,claude
-gc00129,ضيف تقييم بالنجوم بعد الطلب,feature,ar,synthetic,train,gc00129,claude
-gc00130,add stc pay as a payment option,feature,en,synthetic,train,gc00130,claude
-gc00131,customers should be able to schedule orders for later,feature,en,synthetic,train,gc00131,claude
-gc00132,we need a waitlist when slots are full,feature,en,synthetic,train,gc00132,claude
-gc00133,let users save their favorite listings,feature,en,synthetic,train,gc00133,claude
-gc00134,add push notifications when the order is ready,feature,en,synthetic,train,gc00134,claude
-gc00135,can we have a loyalty stamp card,feature,en,synthetic,train,gc00135,claude
-gc00136,we want a web dashboard for the staff,feature,en,synthetic,train,gc00136,claude
-gc00137,add google login,feature,en,synthetic,train,gc00137,claude
-gc00138,remove the delivery option we only do pickup now,feature,en,synthetic,train,gc00138,claude
-gc00139,users should get alerts for new listings in their area,feature,en,synthetic,train,gc00139,claude
-gc00140,add a deposit payment when booking,feature,en,synthetic,train,gc00140,claude
-gc00141,let clients pick a specific barber,feature,en,synthetic,train,gc00141,claude
-gc00142,we need in app chat with support,feature,en,synthetic,train,gc00142,claude
-gc00143,ضيف apple pay,feature,mixed,synthetic,train,gc00143,claude
-gc00144,ابي feature الـ reorder بضغطة,feature,mixed,synthetic,train,gc00144,claude
-gc00145,نبي push notifications لما يجهز الطلب,feature,mixed,synthetic,train,gc00145,claude
-gc00146,ضيف login بالجوال,feature,mixed,synthetic,train,gc00146,claude
-gc00147,ابي الـ booking يكون فيه deposit,feature,mixed,synthetic,train,gc00147,claude
-gc00148,نبي loyalty points,feature,mixed,synthetic,train,gc00148,claude
-gc00149,ضيف live tracking للسواق,feature,mixed,synthetic,train,gc00149,claude
-gc00150,ابي admin dashboard للفروع,feature,mixed,synthetic,train,gc00150,claude
-gc00151,نبي saved searches مع تنبيهات,feature,mixed,synthetic,train,gc00151,claude
-gc00152,شيلوا الـ delivery وخلوه pickup بس,feature,mixed,synthetic,train,gc00152,claude
-gc00153,ضيف promo codes في الـ checkout,feature,mixed,synthetic,train,gc00153,claude
-gc00154,ابي recurring booking كل أسبوع,feature,mixed,synthetic,train,gc00154,claude
-gc00155,مدري شكله مو مثل ما تخيلت,vague,ar,synthetic,train,gc00155,claude
-gc00156,حسيته عادي مرة,vague,ar,synthetic,train,gc00156,claude
-gc00157,فيه شي غلط بس ما أعرف وشو,vague,ar,synthetic,train,gc00157,claude
-gc00158,ما عجبني الإحساس العام,vague,ar,synthetic,train,gc00158,claude
-gc00159,ابيه يكون أحلى,vague,ar,synthetic,train,gc00159,claude
-gc00160,كأنه ناقص روح,vague,ar,synthetic,train,gc00160,claude
-gc00161,مو مقتنع فيه,vague,ar,synthetic,train,gc00161,claude
-gc00162,ابيه يشبه البراند حقنا أكثر,vague,ar,synthetic,train,gc00162,claude
-gc00163,الشكل ممل شوي,vague,ar,synthetic,train,gc00163,claude
-gc00164,ما أدري حاس فيه شي ناقص,vague,ar,synthetic,train,gc00164,claude
-gc00165,مو هذا الستايل اللي أبيه,vague,ar,synthetic,train,gc00165,claude
-gc00166,ابيه فخم أكثر,vague,ar,synthetic,train,gc00166,claude
-gc00167,حسه مزحوم,vague,ar,synthetic,train,gc00167,claude
-gc00168,it just feels off,vague,en,synthetic,train,gc00168,claude
-gc00169,not really what i had in mind,vague,en,synthetic,train,gc00169,claude
-gc00170,make it better somehow,vague,en,synthetic,train,gc00170,claude
-gc00171,it looks too basic,vague,en,synthetic,train,gc00171,claude
-gc00172,something is missing,vague,en,synthetic,train,gc00172,claude
-gc00173,i dont love it,vague,en,synthetic,train,gc00173,claude
-gc00174,can it feel more modern,vague,en,synthetic,train,gc00174,claude
-gc00175,it doesnt feel like us,vague,en,synthetic,train,gc00175,claude
-gc00176,hmm not convinced,vague,en,synthetic,train,gc00176,claude
-gc00177,it looks cheap,vague,en,synthetic,train,gc00177,claude
-gc00178,feels cluttered but not sure why,vague,en,synthetic,train,gc00178,claude
-gc00179,needs more personality,vague,en,synthetic,train,gc00179,claude
-gc00180,the vibe is wrong,vague,en,synthetic,train,gc00180,claude
-gc00181,مو عاجبني الـ design بشكل عام,vague,mixed,synthetic,train,gc00181,claude
-gc00182,حسيت الـ app مو professional,vague,mixed,synthetic,train,gc00182,claude
-gc00183,ابيه modern أكثر,vague,mixed,synthetic,train,gc00183,claude
-gc00184,الـ vibe مو مثل البراند,vague,mixed,synthetic,train,gc00184,claude
-gc00185,فيه شي مو راكب في الـ UI,vague,mixed,synthetic,train,gc00185,claude
-gc00186,مدري ابيه يكون wow,vague,mixed,synthetic,train,gc00186,claude
-gc00187,الشكل basic مرة,vague,mixed,synthetic,train,gc00187,claude
-gc00188,مو feeling it,vague,mixed,synthetic,train,gc00188,claude
-gc00189,حسه old style,vague,mixed,synthetic,train,gc00189,claude
-gc00190,ابيه premium أكثر,vague,mixed,synthetic,train,gc00190,claude
-gc00191,الـ experience مو مريحة بس مدري ليش,vague,mixed,synthetic,train,gc00191,claude
-gc00192,كم مدة التنفيذ تقريبا؟,question,ar,synthetic,train,gc00192,claude
-gc00193,هل التطبيق يشتغل على الآيباد؟,question,ar,synthetic,train,gc00193,claude
-gc00194,وش يصير لو العميل ما دفع؟,question,ar,synthetic,train,gc00194,claude
-gc00195,كم بتزيد التكلفة لو ضفنا التوصيل؟,question,ar,synthetic,train,gc00195,claude
-gc00196,هل نقدر نعدل الأسعار بنفسنا بعدين؟,question,ar,synthetic,train,gc00196,claude
-gc00197,التطبيق يدعم الإنجليزي؟,question,ar,synthetic,train,gc00197,claude
-gc00198,مين يستضيف السيرفر؟,question,ar,synthetic,train,gc00198,claude
-gc00199,هل فيه صيانة بعد التسليم؟,question,ar,synthetic,train,gc00199,claude
-gc00200,كم عدد الصفحات بالضبط؟,question,ar,synthetic,train,gc00200,claude
-gc00201,هل الدفع آمن؟,question,ar,synthetic,train,gc00201,claude
-gc00202,وش الفرق بين الخطتين؟,question,ar,synthetic,train,gc00202,claude
-gc00203,متى أقدر أشوف النسخة الأولى؟,question,ar,synthetic,train,gc00203,claude
-gc00204,هل يوصل إشعار للعميل لما يتأكد الحجز؟,question,ar,synthetic,train,gc00204,claude
-gc00205,how much will this cost in total,question,en,synthetic,train,gc00205,claude
-gc00206,does it work offline,question,en,synthetic,train,gc00206,claude
-gc00207,can we update the menu ourselves later,question,en,synthetic,train,gc00207,claude
-gc00208,how long until launch,question,en,synthetic,train,gc00208,claude
-gc00209,is the payment real or just a demo,question,en,synthetic,train,gc00209,claude
-gc00210,what happens if a customer cancels,question,en,synthetic,train,gc00210,claude
-gc00211,do you publish it on the app store for us,question,en,synthetic,train,gc00211,claude
-gc00212,how many users can it handle,question,en,synthetic,train,gc00212,claude
-gc00213,is arabic the default language,question,en,synthetic,train,gc00213,claude
-gc00214,will i own the source code,question,en,synthetic,train,gc00214,claude
-gc00215,what does needs review mean on this feature,question,en,synthetic,train,gc00215,claude
-gc00216,can i see this on my phone,question,en,synthetic,train,gc00216,claude
-gc00217,do you offer support after launch,question,en,synthetic,train,gc00217,claude
-gc00218,كم الـ price النهائي؟,question,mixed,synthetic,train,gc00218,claude
-gc00219,هل الـ app يشتغل على android و ios؟,question,mixed,synthetic,train,gc00219,claude
-gc00220,مين يسوي الـ hosting؟,question,mixed,synthetic,train,gc00220,claude
-gc00221,الـ payment هنا حقيقي ولا demo؟,question,mixed,synthetic,train,gc00221,claude
-gc00222,هل نقدر نغير الـ menu بنفسنا؟,question,mixed,synthetic,train,gc00222,claude
-gc00223,كم الـ timeline تقريبا؟,question,mixed,synthetic,train,gc00223,claude
-gc00224,هل فيه support بعد الـ launch؟,question,mixed,synthetic,train,gc00224,claude
-gc00225,الـ source code يكون لي؟,question,mixed,synthetic,train,gc00225,claude
-gc00226,الـ estimate هذا نهائي؟,question,mixed,synthetic,train,gc00226,claude
-gc00227,هل الـ data محفوظة؟,question,mixed,synthetic,train,gc00227,claude
-gc00228,وش معنى الـ needs review؟,question,mixed,synthetic,train,gc00228,claude
-gc00229,غير لون الهيدر للأسود وضيفوا الدفع بمدى,feature,ar,synthetic,train,gc00229,claude
-gc00230,خل الخط أكبر شوي وحطوا تسجيل دخول بنفاذ,feature,ar,synthetic,train,gc00230,claude
-gc00231,ابي الأزرار مدورة وكمان نبي خدمة التوصيل,feature,ar,synthetic,train,gc00231,claude
-gc00232,عدلوا اسم القسم لـ مشروباتنا وأضيفوا نقاط ولاء,feature,ar,synthetic,train,gc00232,claude
-gc00233,انقلوا السلة فوق وفعلوا الدفع بتمارا,feature,ar,synthetic,train,gc00233,claude
-gc00234,الخلفية خلوها بيج وضيفوا تتبع الطلب على الخريطة,feature,ar,synthetic,train,gc00234,claude
-gc00235,صغروا الصور وحطوا خيار الحجز لأكثر من شخص,feature,ar,synthetic,train,gc00235,claude
-gc00236,make the cards rounder and add a referral program,feature,en,synthetic,train,gc00236,claude
-gc00237,change the title font and let users pay with stc pay,feature,en,synthetic,train,gc00237,claude
-gc00238,move the search bar up and add push notifications for offers,feature,en,synthetic,train,gc00238,claude
-gc00239,rename the tab to Bookings and add a waitlist,feature,en,synthetic,train,gc00239,claude
-gc00240,use a darker green and support gift cards,feature,en,synthetic,train,gc00240,claude
-gc00241,swap the banner photo and add live chat with the barber,feature,en,synthetic,train,gc00241,claude
-gc00242,bigger buttons please also customers need to schedule orders,feature,en,synthetic,train,gc00242,claude
-gc00243,لون الزر خله ذهبي و add apple pay at checkout,feature,mixed,synthetic,train,gc00243,claude
-gc00244,الـ cards أبيها بدون ظل وكمان نبي subscription شهري,feature,mixed,synthetic,train,gc00244,claude
-gc00245,change the logo color وضيفوا تقييم بعد الطلب,feature,mixed,synthetic,train,gc00245,claude
-gc00246,خلوا الـ font أعرض و add login with google,feature,mixed,synthetic,train,gc00246,claude
-gc00247,بدلوا صورة الغلاف وفعلوا كوبونات الخصم,feature,ar,synthetic,train,gc00247,claude
-gc00248,حطوا الأسعار تحت الصورة وأضيفوا دفع عند الاستلام,feature,ar,synthetic,train,gc00248,claude
-gc00249,the price text looks small and we also want split payments,feature,en,synthetic,train,gc00249,claude
-gc00250,put the map first and add delivery zones with fees,feature,en,synthetic,train,gc00250,claude
-gc00251,غيروا كلمة احجز الحين إلى احجز وضيفوا تذكير قبل الموعد,feature,ar,synthetic,train,gc00251,claude
-gc00252,خففوا لون الخلفية وأبي العميل يقدر يلغي الطلب بنفسه,feature,ar,synthetic,train,gc00252,claude
-gc00253,move profile to the last tab and add saved addresses,feature,en,synthetic,train,gc00253,claude
-gc00254,make it dark mode and add an order history screen with reorder,feature,en,synthetic,train,gc00254,claude
-gc00255,اللون البنفسجي مو حلو وكمان نبغى برنامج إحالة,feature,ar,synthetic,train,gc00255,claude
-gc00256,عدلوا وصف الباقة واربطوا الاشتراك بالدفع التلقائي,feature,ar,synthetic,train,gc00256,claude
-gc00257,the header looks cramped and please add wallet top up,feature,en,synthetic,train,gc00257,claude
-gc00258,ودي الأيقونات أنحف وفيه شي ثاني نبي رسائل واتساب للتأكيد,feature,ar,synthetic,train,gc00258,claude
-gg00000,شرح كل باقة بصفحة منفصلة يصعب المقارنة. اعرضوا تفاصيل الباقات الموجودة جنب بعض,structural,ar,synthetic,train,gg00000,chatgpt
-gg00001,الزر اللي اخترته ما يبين إنه محدد. أبي حوله إطار بلون نحاسي,cosmetic,ar,synthetic,train,gg00001,chatgpt
-gg00002,Put cutlery options beside order notes,structural,en,synthetic,train,gg00002,chatgpt
-gg00003,A bit of a letdown,vague,en,synthetic,train,gg00003,chatgpt
-gg00004,Who pays for parking fines incurred during a rental? I'm checking our usual policy,question,en,synthetic,train,gg00004,chatgpt
-gg00005,Product details are spread across three tabs. Keep them in one scrolling page,structural,en,synthetic,train,gg00005,chatgpt
-gg00006,وصف الصبغة يقول بدون أمونيا وهي مب كذا. احذفوا الادعاء من الوصف,content,ar,synthetic,train,gg00006,chatgpt
-gg00007,Use square footage in the English description,content,en,synthetic,train,gg00007,chatgpt
-gg00008,Put attendance under membership details,structural,en,synthetic,train,gg00008,chatgpt
-gg00009,القماش اللي بالصورة اسمه ندى. لا تكتبونه حرير بالوصف,content,ar,synthetic,train,gg00009,chatgpt
-gg00010,صعب أعتمده الحين,vague,ar,synthetic,train,gg00010,chatgpt
-gg00011,الطلبات اللي فيها أكثر من قطعة أبي العميلة تختار تشحنها على دفعتين. مو لازم تنتظر اكتمالها كلها,feature,ar,synthetic,train,gg00011,chatgpt
-gg00012,ما أحس الـ direction هذا بيوصلنا لشي زين بس ما عندي بديل واضح,vague,mixed,synthetic,train,gg00012,chatgpt
-gg00013,What happens to unused personal training sessions? Do they expire at the end of the month?,question,en,synthetic,train,gg00013,chatgpt
-gg00014,تفاصيل الخامة بعيدة عن صورها. قربوا القسم الموجود وخلوه قبل وصف التصميم,structural,ar,synthetic,train,gg00014,chatgpt
-gg00015,قسم الحلى بعد الوجبات,structural,ar,synthetic,train,gg00015,chatgpt
-gg00016,اكتبوا تشذيب الحواجب بدل تنظيف,content,ar,synthetic,train,gg00016,chatgpt
-gg00017,Keep symptoms and patient details on one form. There's no need for a separate review screen,structural,en,synthetic,train,gg00017,chatgpt
-gg00018,الصوص يجي بعلبة لحاله؟,question,ar,synthetic,train,gg00018,chatgpt
-gg00019,خدمة التصليح عندنا نبيها بالـ app مع حساب رسومها حسب العيب,feature,mixed,synthetic,train,gg00019,chatgpt
-gg00020,Let stylists manage shift availability,feature,en,synthetic,train,gg00020,chatgpt
-gg00021,أقدر شغلكم بس ما جاز لي. ودي لو أعرف السبب عشان أساعدكم,vague,ar,synthetic,train,gg00021,chatgpt
-gg00022,اسم التركيز مكتوب عشرة مل وهو عشرة ملغ صححوا الوحدة,content,ar,synthetic,train,gg00022,chatgpt
-gg00023,كلمة OTC في الـ category ترجموها أدوية بدون وصفة,content,mixed,synthetic,train,gg00023,chatgpt
-gg00024,البيع على الخارطة وش معناه؟,question,ar,synthetic,train,gg00024,chatgpt
-gg00025,الموقع قبل تفاصيل الجلسة,structural,ar,synthetic,train,gg00025,chatgpt
-gg00026,بصراحة الـ whole thing ما يمثل اللي كنت متصوره,vague,mixed,synthetic,train,gg00026,chatgpt
-gg00027,Let buyers compare actual mortgage offers from banks. We need those pulled from partners,feature,en,synthetic,train,gg00027,chatgpt
-gg00028,عند البوابة نبي الـ app يقرا التذاكر بدون نت ويزامنها أول ما يرجع الاتصال,feature,mixed,synthetic,train,gg00028,chatgpt
-gg00029,I'm on the fence,vague,en,synthetic,train,gg00029,chatgpt
-gg00030,الصوص اسمه extra sauce بالانجليزي وبالعربي اكتبوا صوص إضافي مب خلطة,content,mixed,synthetic,train,gg00030,chatgpt
-gg00031,خلونا ما نستعجل نعتمده. عندي إحساس عام إنه ما وصلنا,vague,ar,synthetic,train,gg00031,chatgpt
-gg00032,Square off the membership tiles,cosmetic,en,synthetic,train,gg00032,chatgpt
-gg00033,صغروا علامة الحبوب المحمصة,cosmetic,ar,synthetic,train,gg00033,chatgpt
-gg00034,إطار التذكرة خلوه مثقب,cosmetic,ar,synthetic,train,gg00034,chatgpt
-gg00035,للعائلات أبي الـ booking يختار مقاعد متجاورة تلقائيا,feature,mixed,synthetic,train,gg00035,chatgpt
-gg00036,بالـ review ما عندي إلا إني متردد مرة في اعتماد هالشي,vague,mixed,synthetic,train,gg00036,chatgpt
-gg00037,كنت أحسب إني بعرف إنه المطلوب أول ما أشوفه. للأسف ما جاني هالإحساس,vague,ar,synthetic,train,gg00037,chatgpt
-gg00038,بدل عناية كاملة سموها عناية بالشعر,content,ar,synthetic,train,gg00038,chatgpt
-gg00039,الصيدلي لازم يوافق على الطلب قبل الدفع إذا فيه دواء يتطلب موافقة,feature,ar,synthetic,train,gg00039,chatgpt
-gg00040,أشوف تفاصيل المطعم بآخر صفحة بعد ما أطلب. قدموها لصفحة المنيو,structural,ar,synthetic,train,gg00040,chatgpt
-gg00041,أبغى قائمة هدايا قابلة للمشاركة,feature,ar,synthetic,train,gg00041,chatgpt
-gg00042,Enable sealed offers on properties,feature,en,synthetic,train,gg00042,chatgpt
-gg00043,الفروع قبل قائمة البن,structural,ar,synthetic,train,gg00043,chatgpt
-gg00044,نتيجة الأشعة يستلمها المريض من وين بعد الموعد؟,question,ar,synthetic,train,gg00044,chatgpt
-gg00045,Change the collection title to Linen Edit,content,en,synthetic,train,gg00045,chatgpt
-gg00046,ساتر توقعت غير كذا,vague,ar,synthetic,train,gg00046,chatgpt
-gg00047,Give seat numbers equal font weight,cosmetic,en,synthetic,train,gg00047,chatgpt
-gg00048,حطوا رقم الملف اللي موجود بالبروفايل في أعلى تفاصيل الموعد,structural,ar,synthetic,train,gg00048,chatgpt
-gg00049,لون الرغوة بالرسمة أفتح,cosmetic,ar,synthetic,train,gg00049,chatgpt
-gg00050,مدري أحس ما ضبطت,vague,ar,synthetic,train,gg00050,chatgpt
-gg00051,خط أسماء القصات ودي يكون مستقيم مب مائل. يصير مرتب أكثر,cosmetic,ar,synthetic,train,gg00051,chatgpt
-gg00052,عرض الفروع قبل العروض,structural,ar,synthetic,train,gg00052,chatgpt
-gg00053,من المسؤول عن تحديد توفر البن كل صباح؟ هل الفرع نفسه يسويها؟,question,ar,synthetic,train,gg00053,chatgpt
-gg00054,شفت النموذج كله وسكت. للحين ما عرفت أعبر عن اللي مضايقني,vague,ar,synthetic,train,gg00054,chatgpt
-gg00055,التجربة ككل ما ارتحت لها,vague,ar,synthetic,train,gg00055,chatgpt
-gg00056,Still not feeling it,vague,en,synthetic,train,gg00056,chatgpt
-gg00057,راسي للحين مو معه,vague,ar,synthetic,train,gg00057,chatgpt
-gg00058,List calories per serving,content,en,synthetic,train,gg00058,chatgpt
-gg00059,Locker illustration feels flat. Give it a subtle gradient,cosmetic,en,synthetic,train,gg00059,chatgpt
-gg00060,ليت نعطيه فرصة ثانية,vague,ar,synthetic,train,gg00060,chatgpt
-gg00061,وصف القهوة يقول نكهة توت. بالنوع ذا عندنا نكهة بندق,content,ar,synthetic,train,gg00061,chatgpt
-gg00062,الله يعيننا عليه. توقعت يوم أشوفه أعرف وش أبي بس زادت حيرتي,vague,ar,synthetic,train,gg00062,chatgpt
-gg00063,رقم الـ batch number الظاهر على الدواء يخص العلبة اللي بتوصلني؟,question,mixed,synthetic,train,gg00063,chatgpt
-gg00064,ياخي أحس ضايعين,vague,ar,synthetic,train,gg00064,chatgpt
-gg00065,ضروري توقيع اتفاقية الوساطة إلكترونيا,feature,ar,synthetic,train,gg00065,chatgpt
-gg00066,ودي الـ thumbnails تكون بالأبيض والأسود لين أحدد الصورة,cosmetic,mixed,synthetic,train,gg00066,chatgpt
-gg00067,خففوا الـ glow على أيقونة التمرين مب لازم تنور كذا,cosmetic,mixed,synthetic,train,gg00067,chatgpt
-gg00068,I don't feel confident signing this off. Nothing specific comes to mind,vague,en,synthetic,train,gg00068,chatgpt
-gg00069,غريبة كنت متفائل أكثر قبل أشوفه. ما عندي نقد معين بس حاس بتردد,vague,ar,synthetic,train,gg00069,chatgpt
-gg00070,Getting behind this is proving difficult. There is no one thing I can blame,vague,en,synthetic,train,gg00070,chatgpt
-gg00071,الأيقونة حق الجرعة تشبه قطرة مو حبة غيروا شكلها,cosmetic,ar,synthetic,train,gg00071,chatgpt
-gg00072,علامة الـ pill badge عند المنتج خل أطرافها مربعة,cosmetic,mixed,synthetic,train,gg00072,chatgpt
-gg00073,عرضته على نفسي أكثر من مرة وكل مرة أتردد. ما قدرت أكون رأي أوضح من كذا,vague,ar,synthetic,train,gg00073,chatgpt
-gg00074,ألوان الـ banner حق المهرجان مرة مشبعة خففوها شوي,cosmetic,mixed,synthetic,train,gg00074,chatgpt
-gg00075,يمكن لو أشوفه بكرة يتغير رأيي. الحين صعب أقول إنه مناسب,vague,ar,synthetic,train,gg00075,chatgpt
-gg00076,Hard pass for now,vague,en,synthetic,train,gg00076,chatgpt
-gg00077,ليتنا نجرب شي ثاني. هالنسخة ما قدرت أتعلق فيها,vague,ar,synthetic,train,gg00077,chatgpt
-gg00078,سعر الصبغة المعروض يشمل الشعر الطويل؟ ولا يحسبونه بالصالون حسب الطول؟,question,ar,synthetic,train,gg00078,chatgpt
-gg00079,أشرطة فئات السيارات كلها ألوانها قوية. نبي درجات مطفية,cosmetic,ar,synthetic,train,gg00079,chatgpt
-gg00080,إطار صورة المودل خلوه بدون زوايا حادة,cosmetic,ar,synthetic,train,gg00080,chatgpt
-gg00081,الخلفية ورا صور العلب فيها نقشة. خلوها سادة عشان العين ترتاح,cosmetic,ar,synthetic,train,gg00081,chatgpt
-gg00082,هذا قسم السيدات ومكتوب للرجال فقط. صححوا المعلومة,content,ar,synthetic,train,gg00082,chatgpt
-gg00083,Place the existing coupon field above the total,structural,en,synthetic,train,gg00083,chatgpt
-gg00084,قدموا مواصفات العقار على الوصف,structural,ar,synthetic,train,gg00084,chatgpt
-gg00085,حركة الـ animation عند الضغط سريعة ومزعجة خلوها أبطأ,cosmetic,mixed,synthetic,train,gg00085,chatgpt
-gg00086,أحيانا سعر الوحدة يتغير بأكثر من موقع. أبي التعديل ينعكس عندنا تلقائي من نظام المالك,feature,ar,synthetic,train,gg00086,chatgpt
-gg00087,مفتاح الألوان حق الـ seat map حطوه جنب الخريطة بدال الصفحة المنفصلة,structural,mixed,synthetic,train,gg00087,chatgpt
-gg00088,لا تكتبون كشف مجاني,content,ar,synthetic,train,gg00088,chatgpt
-gg00089,قبل ما يبدأ المطبخ التجهيز خل العميل يعدل الأصناف. بعدها يتقفل التعديل,feature,ar,synthetic,train,gg00089,chatgpt
-gg00090,حاولت أتخيل الناس تستخدمه وحسيت بشعور غريب. ما قدرت أحدد السبب,vague,ar,synthetic,train,gg00090,chatgpt
-gg00091,النشرة المعروضة نسخة قديمة. استبدلوا النص بالنسخة المحدثة المعتمدة,content,ar,synthetic,train,gg00091,chatgpt
-gg00092,الدائرة حق نسبة الإنجاز سميكة. خلوها بخط رفيع شوي,cosmetic,ar,synthetic,train,gg00092,chatgpt
-gg00093,والله مو قادر أشوف نفسي أتحمس له. للحين ما عرفت وش السبب,vague,ar,synthetic,train,gg00093,chatgpt
-gg00094,مخطط الـ floor plan معتمد من المكتب ولا مجرد رسم للتوضيح؟,question,mixed,synthetic,train,gg00094,chatgpt
-gg00095,Change the barber bio wording,content,en,synthetic,train,gg00095,chatgpt
-gg00096,رقم الدور لونه يشبه رابط وهو نص عادي. خل لونه مثل بقية المواصفات,cosmetic,ar,synthetic,train,gg00096,chatgpt
-gg00097,Group hair and beard services together,structural,en,synthetic,train,gg00097,chatgpt
-gg00098,الرضيع يحتاج تذكرة مستقلة للحفلة؟,question,ar,synthetic,train,gg00098,chatgpt
-gg00099,ابغى الـ app يتحقق من رخصة الإعلان عن طريق الربط مع الجهة المختصة,feature,mixed,synthetic,train,gg00099,chatgpt
-gg00100,Move driver details before payment method selection,structural,en,synthetic,train,gg00100,chatgpt
-gg00101,رتبوا الحفلات القادمة قبل المنتهية,structural,ar,synthetic,train,gg00101,chatgpt
-gg00102,سموا التحميصة وسط فاتح,content,ar,synthetic,train,gg00102,chatgpt
-gg00103,المساحة المسجلة للشقة تشمل المواقف؟ ولا بس المساحة داخل الشقة؟,question,ar,synthetic,train,gg00103,chatgpt
-gg00104,مندوب الصيدلية يستلم الأدوية المبردة من الفرع مباشرة؟,question,ar,synthetic,train,gg00104,chatgpt
-gg00105,بفرض الحصة بدأت وأنا ما وصلت هل ينحسب علي غياب؟ وش المتبع بالنادي؟,question,ar,synthetic,train,gg00105,chatgpt
-gg00106,صور الشوربة هذي للطبق القديم,content,ar,synthetic,train,gg00106,chatgpt
-gg00107,عداد الحضور خلي رقمه عريض,cosmetic,ar,synthetic,train,gg00107,chatgpt
-gg00108,الفاصل أو الـ divider بين مواصفات البيت خلوه منقط وخفيف,cosmetic,mixed,synthetic,train,gg00108,chatgpt
-gg00109,عطوا المالك صلاحية رفع إعلانه وإرساله للمراجعة,feature,ar,synthetic,train,gg00109,chatgpt
-gg00110,Does decaf cost extra?,question,en,synthetic,train,gg00110,chatgpt
-gg00111,نبغى قائمة انتظار للحجوزات,feature,ar,synthetic,train,gg00111,chatgpt
-gg00112,حط تفاصيل التحميص بجنب الوصف,structural,ar,synthetic,train,gg00112,chatgpt
-gg00113,صعب أصيغ الـ feedback عندي لأنه عام مرة,vague,mixed,synthetic,train,gg00113,chatgpt
-gg00114,Car silhouettes feel too cartoonish. Simplify the drawings,cosmetic,en,synthetic,train,gg00114,chatgpt
-gg00115,مهم يكون فيه خيار لطحن البن,feature,ar,synthetic,train,gg00115,chatgpt
-gg00116,Feels half-baked to me,vague,en,synthetic,train,gg00116,chatgpt
-gg00117,كلمة treatment تحت الخدمة خلوها جلسة ترطيب,content,mixed,synthetic,train,gg00117,chatgpt
-gg00118,صرف الوصفة الإلكترونية لازم يتوفر,feature,ar,synthetic,train,gg00118,chatgpt
-gg00119,دخول مبكر وش يعني؟,question,ar,synthetic,train,gg00119,chatgpt
-gg00120,بطانة الـ lining بوصف القطعة كاملة ولا للنص؟,question,mixed,synthetic,train,gg00120,chatgpt
-gg00121,متردد أقول تمام,vague,ar,synthetic,train,gg00121,chatgpt
-gg00122,زيدوا متابعة السكري بوصف التخصص,content,ar,synthetic,train,gg00122,chatgpt
-gg00123,رمز الـ QR بالتذكرة حجمه مناسب بس الخلفية اللي وراه ناصعة. خلوها أوف وايت,cosmetic,mixed,synthetic,train,gg00123,chatgpt
-gg00124,Which party verifies these listings?,question,en,synthetic,train,gg00124,chatgpt
-gg00125,Not buying into this yet,vague,en,synthetic,train,gg00125,chatgpt
-gg00126,هالمودل ينكمش بالغسيل؟ أبي أعرف تعليمات العناية بالقماش,question,ar,synthetic,train,gg00126,chatgpt
-gg00127,Unlimited kilometers is wrong in the rate description. The package includes 200,content,en,synthetic,train,gg00127,chatgpt
-gg00128,أول شي الخدمة بعدين الموظف,structural,ar,synthetic,train,gg00128,chatgpt
-gg00129,رسوم الـ service fee اللي هنا للمطعم أو لمنصة التوصيل؟,question,mixed,synthetic,train,gg00129,chatgpt
-gg00130,ربط الـ app بمخزون المستودعات ضروري عشان يختار أقرب مستودع عند الطلب,feature,mixed,synthetic,train,gg00130,chatgpt
-gg00131,Are prescription uploads encrypted?,question,en,synthetic,train,gg00131,chatgpt
-gg00132,Crossed-out prices are almost invisible. Increase their contrast,cosmetic,en,synthetic,train,gg00132,chatgpt
-gg00133,Make the fabric icons monochrome,cosmetic,en,synthetic,train,gg00133,chatgpt
-gg00134,Nest the agency details under the listing,structural,en,synthetic,train,gg00134,chatgpt
-gg00135,دليل القماش خلو لونه وردي فاتح,cosmetic,ar,synthetic,train,gg00135,chatgpt
-gg00136,عشان أوصل لتحضير الموعد أفتح ثلاث قوائم. خلي الرابط الموجود مباشرة بتفاصيل الحجز,structural,ar,synthetic,train,gg00136,chatgpt
-gg00137,I keep looking at it hoping something clicks. It hasn't so far,vague,en,synthetic,train,gg00137,chatgpt
-gg00138,بلد منشأ البن غلط حاطين أفريقيا. البن هذا من أمريكا الجنوبية عدلوا المعلومة,content,ar,synthetic,train,gg00138,chatgpt
-gg00139,ترجمة الـ deductible خلها مبلغ التحمل في النص,content,mixed,synthetic,train,gg00139,chatgpt
-gg00140,نفاد نوع البن لازم يوقف الطلب عليه تلقائيا. مو الموظف يقفل المنتج بيده,feature,ar,synthetic,train,gg00140,chatgpt
-gg00141,قياس الـ body assessment هو نفسه قياس الوزن اللي بالنادي؟,question,mixed,synthetic,train,gg00141,chatgpt
-gg00142,حضور ولي الأمر إجباري مع المراجع الطفل؟ أبي أعرف سياسة العيادة,question,ar,synthetic,train,gg00142,chatgpt
-gg00143,Who handles missing items?,question,en,synthetic,train,gg00143,chatgpt
-gg00144,الموظف أحيانا يغيب فجأة. نبي النظام يوزع حجوزاته على الحلاقين المتاحين بعد موافقة العميل,feature,ar,synthetic,train,gg00144,chatgpt
-gg00145,لين الحين الـ outcome ما خلاني أقول هذا اللي نبيه,vague,mixed,synthetic,train,gg00145,chatgpt
-gg00146,شيلوا كلمة مختصة من العنوان,content,ar,synthetic,train,gg00146,chatgpt
-gg00147,لون وقت الانتظار خلوه هادي,cosmetic,ar,synthetic,train,gg00147,chatgpt
-gg00148,ملخص الـ cart والـ order notes جمعوهم بنفس الشاشة,structural,mixed,synthetic,train,gg00148,chatgpt
-gg00149,Where is the measurement taken from? Is that from the shoulder or the neckline?,question,en,synthetic,train,gg00149,chatgpt
-gg00150,من أول نظرة الـ first impression ما شجعني أكمل الصدق,vague,mixed,synthetic,train,gg00150,chatgpt
-gg00151,حواف صور الصوص فيها لون أبيض غريب. ودي تختفي الحواف بس,cosmetic,ar,synthetic,train,gg00151,chatgpt
-gg00152,سموا المدرج الجنوبي يمين,content,ar,synthetic,train,gg00152,chatgpt
-gg00153,جدول المدربين مكانه بتبويب الحصص بدل الرئيسية,structural,ar,synthetic,train,gg00153,chatgpt
-gg00154,حجم الـ avatar في الملف الصحي زايد عن اللزوم نقصوه شوي,cosmetic,mixed,synthetic,train,gg00154,chatgpt
-gg00155,الأرقام فوق صورة البرجر متداخلة بصريا خليها أخف وأصغر,cosmetic,ar,synthetic,train,gg00155,chatgpt
-gg00156,وش يعني استخلاص مزدوج؟,question,ar,synthetic,train,gg00156,chatgpt
-gg00157,Count me out for now,vague,en,synthetic,train,gg00157,chatgpt
-gg00158,Call the house blend Signature,content,en,synthetic,train,gg00158,chatgpt
-gg00159,Those specialty illustrations look childish. Make them line drawings instead,cosmetic,en,synthetic,train,gg00159,chatgpt
-gg00160,رسمة المفتاح أبيها رمادية,cosmetic,ar,synthetic,train,gg00160,chatgpt
-gg00161,خلفية جدول التمارين ودي تكون كحلية,cosmetic,ar,synthetic,train,gg00161,chatgpt
-gg00162,ودي نطبخها زيادة,vague,ar,synthetic,train,gg00162,chatgpt
-gg00163,الموعد الملغي لونه زي المؤكد. فرقوا بينهم بالألوان بس,cosmetic,ar,synthetic,train,gg00163,chatgpt
-gg00164,والله حاولت أفهم توجهنا بس للحين عندي تحفظ. ما عندي نقطة محددة أعلق عليها,vague,ar,synthetic,train,gg00164,chatgpt
-gg00165,عندكم خطوة مراجعة العنوان وبعدها مراجعة نفس العنوان مرة ثانية. شيلوا الشاشة المكررة,structural,ar,synthetic,train,gg00165,chatgpt
-gg00166,أسفل كل مشروب فيه رابط للمكونات ورابط للوصف. جمعوا المحتوى في نفس القسم,structural,ar,synthetic,train,gg00166,chatgpt
-gg00167,أوقفوا الـ self booking لبعض التخصصات خلو حجزها عن طريق الموظف فقط,feature,mixed,synthetic,train,gg00167,chatgpt
-gg00168,Feels miles away,vague,en,synthetic,train,gg00168,chatgpt
-gg00169,خانة الملاحظات إطارها عريض,cosmetic,ar,synthetic,train,gg00169,chatgpt
-gg00170,شعار الصيدلية بدون لمعان,cosmetic,ar,synthetic,train,gg00170,chatgpt
-gg00171,ليتني قدرت أتقبله,vague,ar,synthetic,train,gg00171,chatgpt
-gg00172,بيع باقة لكل أيام المهرجان مطلوب,feature,ar,synthetic,train,gg00172,chatgpt
-gg00173,في وصف الوجبة مكتوب بدون جلوتين وهذا غلط. احذفوا هالجملة,content,ar,synthetic,train,gg00173,chatgpt
-gg00174,عجزت أعطيكم رأي واضح. كل اللي أعرفه إني ما تحمست للنتيجة,vague,ar,synthetic,train,gg00174,chatgpt
-gg00175,حطوا صورة العلبة الجديدة,content,ar,synthetic,train,gg00175,chatgpt
-gg00176,There are two routes to the same class list. Remove the duplicate shortcut from the dashboard,structural,en,synthetic,train,gg00176,chatgpt
-gg00177,رموز الوقود شكلها غير متناسق خلها بنفس سماكة الخط,cosmetic,ar,synthetic,train,gg00177,chatgpt
-gg00178,مع القهوة السوداء تجيني موية ولا تحسبونها لحالها؟ بس أستفسر عن اللي عندنا,question,ar,synthetic,train,gg00178,chatgpt
-gg00179,What does the asking price include? I'm trying to understand whether the broker fee is separate,question,en,synthetic,train,gg00179,chatgpt
-gg00180,Add custom embroidery ordering,feature,en,synthetic,train,gg00180,chatgpt
-gg00181,Let customers gift drink vouchers,feature,en,synthetic,train,gg00181,chatgpt
-gg00182,حدود الخريطة خليها شفافة,cosmetic,ar,synthetic,train,gg00182,chatgpt
-gg00183,Could shoppers trade in used abayas for store credit? We'd like to offer that,feature,en,synthetic,train,gg00183,chatgpt
-gg00184,كل ما أختار صوص يرجعني للمنيو. خل الاختيارات الحالية كلها داخل صفحة الوجبة,structural,ar,synthetic,train,gg00184,chatgpt
-gg00185,شيلوا الـ guest checkout للأدوية اللي تتطلب تحقق من الهوية,feature,mixed,synthetic,train,gg00185,chatgpt
-gg00186,كل ما أطالعه أحتار أكثر,vague,ar,synthetic,train,gg00186,chatgpt
-gg00187,تذكرة restricted view وش المقصود فيها؟ هل المقعد خلف عمود أو على طرف المسرح؟,question,mixed,synthetic,train,gg00187,chatgpt
-gg00188,قسم بيانات الوسيط حطوه آخر صفحة العقار,structural,ar,synthetic,train,gg00188,chatgpt
-gg00189,صور المطبخ هذي مو لنفس الوحدة. بدلوها بصورة المطبخ الفعلية,content,ar,synthetic,train,gg00189,chatgpt
-gg00190,اربطوا الـ menu بالمخزون في الكاشير عشان يتحدث تلقائي,feature,mixed,synthetic,train,gg00190,chatgpt
-gg00191,بعد الـ demo قاعد أعيد حساباتي كلها مدري وش أقول غير كذا,vague,mixed,synthetic,train,gg00191,chatgpt
-gg00192,الكلام ضايع مني الصدق,vague,ar,synthetic,train,gg00192,chatgpt
-gg00193,لو طلعت من المسرح وقت الاستراحة أقدر أرجع بنفس التذكرة؟ أبي أعرف سياسة الدخول,question,ar,synthetic,train,gg00193,chatgpt
-gg00194,سووا خدمة بلاغ نقص الطلب,feature,ar,synthetic,train,gg00194,chatgpt
-gg00195,Make the cup outline thinner,cosmetic,en,synthetic,train,gg00195,chatgpt
-gg00196,نقلوا رابط ساعات العمل للفرع نفسه,structural,ar,synthetic,train,gg00196,chatgpt
-gg00197,Allow recurring orders for approved prescriptions,feature,en,synthetic,train,gg00197,chatgpt
-gg00198,Listings open with a long description. Bring the existing photo gallery above it,structural,en,synthetic,train,gg00198,chatgpt
-gg00199,اكتبوا يحتوي على سمسم,content,ar,synthetic,train,gg00199,chatgpt
-gg00200,مين يحدد وقت التجهيز؟,question,ar,synthetic,train,gg00200,chatgpt
-gg00201,ضمن الـ ingredients اكتب حليب شوفان بدل حليب نباتي,content,mixed,synthetic,train,gg00201,chatgpt
-gg00202,وقت التوصيل المكتوب ٢٠ دقيقة وإحنا نقول من نص ساعة لساعة. صححوا النص,content,ar,synthetic,train,gg00202,chatgpt
-gg00203,فيه نافذتين تأكيد بعد اختيار الـ section. احذفوا وحدة منها,structural,mixed,synthetic,train,gg00203,chatgpt
-gg00204,بتأكيد الحجز الـ confirmation screen أبي تفاصيل الفرع فوق رقم الحجز,structural,mixed,synthetic,train,gg00204,chatgpt
-gg00205,لو الأكل وصل بارد المطعم يتحمل ولا شركة التوصيل؟ أسأل عن آلية الشكاوى عندنا,question,ar,synthetic,train,gg00205,chatgpt
-gg00206,الخط اللي تحت التاريخ غليظ مرة خففوه,cosmetic,ar,synthetic,train,gg00206,chatgpt
-gg00207,قناعتي فيه للحين ضعيفة,vague,ar,synthetic,train,gg00207,chatgpt
-gg00208,Put prescription instructions above the product list,structural,en,synthetic,train,gg00208,chatgpt
-gg00209,بدال السايد بار اعرضوا الـ categories بصفحة المتجر نفسها,structural,mixed,synthetic,train,gg00209,chatgpt
-gg00210,زر الـ back اللي بالمحتوى انقلوه لشريط العنوان عشان مكانه ثابت,structural,mixed,synthetic,train,gg00210,chatgpt
-gg00211,مب مستوعب وين رايحين به,vague,ar,synthetic,train,gg00211,chatgpt
-gg00212,بيع اشتراكات الشركات ضروري,feature,ar,synthetic,train,gg00212,chatgpt
-gg00213,Round the quantity control,cosmetic,en,synthetic,train,gg00213,chatgpt
-gg00214,المنشفة ضمن الاشتراك ولا برسوم؟,question,ar,synthetic,train,gg00214,chatgpt
-gg00215,Add group ordering via links,feature,en,synthetic,train,gg00215,chatgpt
-gg00216,أتمنى إضافة تحويل ملكية التذكرة,feature,ar,synthetic,train,gg00216,chatgpt
-gg00217,تفاصيل الحضور تطلع بعد صفحة الدفع التجريبية. حطوا نفس الخانات قبلها,structural,ar,synthetic,train,gg00217,chatgpt
-gg00218,مؤشر الـ loading أبيه أزرق سماوي بدل البنفسجي,cosmetic,mixed,synthetic,train,gg00218,chatgpt
-gg00219,أيقونة الـ cart مكانها بالهيدر مب بالقائمة الجانبية,structural,mixed,synthetic,train,gg00219,chatgpt
-gg00220,لازم نضيف اشتراك سيارات شهري,feature,ar,synthetic,train,gg00220,chatgpt
-gg00221,الدائرة اللي حول صورة الحلاق كبيرة واجد. صغروها بدون ما تصغرون الوجه,cosmetic,ar,synthetic,train,gg00221,chatgpt
-gg00222,Fully furnished is incorrect here. It should say partially furnished,content,en,synthetic,train,gg00222,chatgpt
-gg00223,This leaves me cold,vague,en,synthetic,train,gg00223,chatgpt
-gg00224,الحساب حق الطاولة يختلف عن طلب البيت؟ أبي أفهم وش اللي قاعد أشوفه,question,ar,synthetic,train,gg00224,chatgpt
-gg00225,أي طلب خارج نطاقنا أبي النظام يرفضه تلقائي بناء على موقع العميل,feature,ar,synthetic,train,gg00225,chatgpt
-gg00226,العناية بالشعر تشمل غسيل؟,question,ar,synthetic,train,gg00226,chatgpt
-gg00227,درجة الـ grind size تختلف حسب طريقة التحضير؟,question,mixed,synthetic,train,gg00227,chatgpt
-gg00228,تأكيد كمية البن ما يحتاج صفحة لحاله. ادمجوه مع شاشة اختيار الكمية,structural,ar,synthetic,train,gg00228,chatgpt
-gg00229,محتار وش أقول بس,vague,ar,synthetic,train,gg00229,chatgpt
-gg00230,أسعار الخدمات كل واحد بصفحة لحاله ليه؟ حطوها بقائمة الخدمات نفسها,structural,ar,synthetic,train,gg00230,chatgpt
-gg00231,Enable verified ticket resale,feature,en,synthetic,train,gg00231,chatgpt
-gg00232,رابط شروط القيادة خلوه ضمن تفاصيل الحجز بدال القائمة الرئيسية,structural,ar,synthetic,train,gg00232,chatgpt
-gg00233,الأدوية اللي تحتاج تبريد نبي لها مسار توصيل خاص. لا تروح للمندوب العادي,feature,ar,synthetic,train,gg00233,chatgpt
-gg00234,وصف الحصة يقول حرق دهون فقط زيدوا عليه تحسين اللياقة,content,ar,synthetic,train,gg00234,chatgpt
-gg00235,وين الـ vibe اللي كنت متصورها مدري,vague,mixed,synthetic,train,gg00235,chatgpt
-gg00236,البيتزا نبيها قابلة للتقسيم بالنكهات,feature,ar,synthetic,train,gg00236,chatgpt
-gg00237,اكتب الواجهة غربية,content,ar,synthetic,train,gg00237,chatgpt
-gg00238,Ten years of experience in the bio is incorrect. It should be eight,content,en,synthetic,train,gg00238,chatgpt
-gg00239,القماش يشف مع الشمس؟,question,ar,synthetic,train,gg00239,chatgpt
-gg00240,Could we let trainers assign weekly plans? Members should record completion against each exercise,feature,en,synthetic,train,gg00240,chatgpt
-gg00241,إذا الحصة فل خلو العضو يدخل بقائمة الاحتياط. إذا توفر مكان ينتقل لها بموافقته,feature,ar,synthetic,train,gg00241,chatgpt
-gg00242,شريط الـ progress حق الطلب خلوه برتقالي محروق,cosmetic,mixed,synthetic,train,gg00242,chatgpt
-gg00243,نوع الصك مكتوب ورقي وهو إلكتروني عدلوا البيانات,content,ar,synthetic,train,gg00243,chatgpt
-gg00244,الحضور يقدر يدخل من أي بوابة الحين. أبي النظام يقبل التذكرة بس في البوابة المخصصة لها,feature,ar,synthetic,train,gg00244,chatgpt
-gg00245,أيام الجمعة ميزوها بلون,cosmetic,ar,synthetic,train,gg00245,chatgpt
-gg00246,وصفة الدواء من طبيب خاص تقبلها الصيدلية؟ أسأل عن نظام الصرف الحالي,question,ar,synthetic,train,gg00246,chatgpt
-gg00247,منطقة الـ standing area لها أرقام أماكن ولا الحضور يوقفون وين ما يبون؟,question,mixed,synthetic,train,gg00247,chatgpt
-gg00248,صعبة نمشي عليه كذا,vague,ar,synthetic,train,gg00248,chatgpt
-gg00249,بعض الخدمات تحتاج حجز كرسي وجهاز بنفس الوقت. أبي النظام يمنع التعارض بينهم,feature,ar,synthetic,train,gg00249,chatgpt
-gg00250,شكل مؤشر قوة القهوة مرة حاد. أبيه بتدرج ناعم من لون للون,cosmetic,ar,synthetic,train,gg00250,chatgpt
-gg00251,بالمواصفات اكتب القير أوتوماتيك مو عادي,content,ar,synthetic,train,gg00251,chatgpt
-gg00252,تعليمات الجرعات الموجودة خلها داخل تفاصيل المنتج بدل رابط لحالها,structural,ar,synthetic,train,gg00252,chatgpt
-gg00253,في الـ disclaimer لا تقولون تشخيص نهائي اكتبوا تقييم أولي,content,mixed,synthetic,train,gg00253,chatgpt
-gg00254,يحتاج نفس أطول الصدق,vague,ar,synthetic,train,gg00254,chatgpt
-gg00255,المشترك لازم يقدر يسجل أوزان التمرين بنفسه,feature,ar,synthetic,train,gg00255,chatgpt
-gg00256,Place allergens below the description,structural,en,synthetic,train,gg00256,chatgpt
-gg00257,المصفف عندنا يحلق الذقن بعد؟,question,ar,synthetic,train,gg00257,chatgpt
-gg00258,بدل يوم مفتوح اكتب تجربة يومية,content,ar,synthetic,train,gg00258,chatgpt
-gg00259,عندنا طاولات فيها NFC أبيه يفتح المنيو ويسجل رقم الطاولة تلقائي,feature,mixed,synthetic,train,gg00259,chatgpt
-gg00260,Rename the class to Mobility,content,en,synthetic,train,gg00260,chatgpt
-gg00261,المسبح مكتوب ضمن الـ amenities وهو مافيه احذفوا الكلمة من وصف العقار,content,mixed,synthetic,train,gg00261,chatgpt
-gg00262,حماسي راح عقب ما شفته,vague,ar,synthetic,train,gg00262,chatgpt
-gg00263,أيقونة المساحة شكلها مسطرة مدرسة غيروا رسمتها,cosmetic,ar,synthetic,train,gg00263,chatgpt
-gg00264,Do consultations include follow-ups?,question,en,synthetic,train,gg00264,chatgpt
-gg00265,عندنا اشتراك أسبوعي يوصل بن للبيت. نبغى العميل يدير شحناته من التطبيق,feature,ar,synthetic,train,gg00265,chatgpt
-gg00266,Use a calmer lavender accent,cosmetic,en,synthetic,train,gg00266,chatgpt
-gg00267,خانة رقم الملف أبيها بإطار منقط بدل المتصل,cosmetic,ar,synthetic,train,gg00267,chatgpt
-gg00268,بـ event description اكتبوا الأبواب تفتح قبل العرض بساعة بدل نص ساعة,content,mixed,synthetic,train,gg00268,chatgpt
-gg00269,بحالة الحادث أبي المستأجر يرفع البلاغ وصور الضرر. يتابع حالة البلاغ من التطبيق,feature,ar,synthetic,train,gg00269,chatgpt
-gg00270,تقييم الـ stylist هذا مأخوذ من تقييمات فعلية أو تجريبي؟,question,mixed,synthetic,train,gg00270,chatgpt
-gg00271,اختيار مدينة الاستلام يتكرر بصفحتين. خلوه مرة وحدة في بداية المسار,structural,ar,synthetic,train,gg00271,chatgpt
-gg00272,حطوا تعليمات الغسيل تحت مواصفات القماش,structural,ar,synthetic,train,gg00272,chatgpt
-gg00273,نحتاج رصيد مسبق للقهوة,feature,ar,synthetic,train,gg00273,chatgpt
-gg00274,الحصة كم شخص تسع؟,question,ar,synthetic,train,gg00274,chatgpt
-gg00275,اكتب تطريز يدوي بالوصف,content,ar,synthetic,train,gg00275,chatgpt
-gg00276,Swap in our updated clinic logo photo,content,en,synthetic,train,gg00276,chatgpt
-gg00277,My gut says no. I couldn't explain why if you asked,vague,en,synthetic,train,gg00277,chatgpt
-gg00278,Let's not settle just yet. I still have this nagging doubt,vague,en,synthetic,train,gg00278,chatgpt
-gg00279,بالنسبة للـ overall experience ما حسيت بالحماس اللي كنت أنتظره. ما عندي اقتراح محدد,vague,mixed,synthetic,train,gg00279,chatgpt
-gg00280,معلومات التأمين تحت بيانات المراجع,structural,ar,synthetic,train,gg00280,chatgpt
-gg00281,Do rentals include winter tires?,question,en,synthetic,train,gg00281,chatgpt
-gg00282,Is a patch test mandatory?,question,en,synthetic,train,gg00282,chatgpt
-gg00283,قاعد أحاول أستوعب الـ concept وما طلعت برأي إيجابي,vague,mixed,synthetic,train,gg00283,chatgpt
-gg00284,Are the seats assigned randomly?,question,en,synthetic,train,gg00284,chatgpt
-gg00285,Drivers should extend an active contract remotely. Charge for the extra days automatically,feature,en,synthetic,train,gg00285,chatgpt
-gg00286,بداية تشغيل التطبيق فيها splash screen بلون مو لوننا خلوها زيتي,cosmetic,mixed,synthetic,train,gg00286,chatgpt
-gg00287,خطوة اختيار الجنس موجودة مرتين بالحجز. احذفوا النسخة الثانية وخلو الأولى,structural,ar,synthetic,train,gg00287,chatgpt
-gg00288,بعد ما ينهي الطبيب الزيارة ينحجز موعد متابعة تلقائي نحتاج هالشي,feature,ar,synthetic,train,gg00288,chatgpt
-gg00289,قدموا خدمة تسليم واستلام السيارة عند بيت العميل,feature,ar,synthetic,train,gg00289,chatgpt
-gg00290,الصورة اللي للإعلان لقاعة ثانية. أبي الصورة الرسمية للمسرح الموجود عندنا,content,ar,synthetic,train,gg00290,chatgpt
-gg00291,Add locker reservations for members,feature,en,synthetic,train,gg00291,chatgpt
-gg00292,حط الـ help link داخل قائمة حسابي بدال شريط التنقل,structural,mixed,synthetic,train,gg00292,chatgpt
-gg00293,العمولة على المشتري ولا البائع في هالعقار؟,question,ar,synthetic,train,gg00293,chatgpt
-gg00294,Remove the gradient on mileage badges,cosmetic,en,synthetic,train,gg00294,chatgpt
-gg00295,Less glossy service tiles,cosmetic,en,synthetic,train,gg00295,chatgpt
-gg00296,مين يراجع الوصفة؟,question,ar,synthetic,train,gg00296,chatgpt
-gg00297,مو متطمن له أبد,vague,ar,synthetic,train,gg00297,chatgpt
-gg00298,مصدر الـ referral هنا طبيب داخل العيادة ولا أي مستشفى؟,question,mixed,synthetic,train,gg00298,chatgpt
-gg00299,انقلوا الـ extras الحالية من نهاية الحجز لخطوة اختيار السيارة,structural,mixed,synthetic,train,gg00299,chatgpt
-gg00300,خيارات الوقود بعد فئة السيارة,structural,ar,synthetic,train,gg00300,chatgpt
-gg00301,ممكن تتيحون حجز موعد تجربة بالمحل للعميلات؟,feature,ar,synthetic,train,gg00301,chatgpt
-gg00302,That generic coach headshot is not ours. Use the portrait from our photo shoot,content,en,synthetic,train,gg00302,chatgpt
-gg00303,في خيارات طول العباية اكتبوا ٥٢ و٥٤ و٥٦ بس,content,ar,synthetic,train,gg00303,chatgpt
-gg00304,خيار الـ continue shopping مكانه بجنب ملخص السلة بدل فوق,structural,mixed,synthetic,train,gg00304,chatgpt
-gg00305,مدة حصة اليوغا بالـ duration اكتبها ٤٥ دقيقة بدل ساعة,content,mixed,synthetic,train,gg00305,chatgpt
-gg00306,نقلوا خانة تعليمات الطبخ تحت الإضافات,structural,ar,synthetic,train,gg00306,chatgpt
-gg00307,Are trainers certified?,question,en,synthetic,train,gg00307,chatgpt
-gg00308,الطرحة اللي بالصورة مشمولة بالسعر؟,question,ar,synthetic,train,gg00308,chatgpt
-gg00309,أيقونة المشط كأنها لعبة,cosmetic,ar,synthetic,train,gg00309,chatgpt
-gg00310,We need appointments for recurring therapy sessions. Book the entire series in one go,feature,en,synthetic,train,gg00310,chatgpt
-gg00311,Rename early bird to Presale,content,en,synthetic,train,gg00311,chatgpt
-gg00312,عند التسليم أبي الـ app يقرأ عداد السيارة من صورة ويسجل القراءة بالعقد,feature,mixed,synthetic,train,gg00312,chatgpt
-gg00313,هل ممكن الـ booking يقبل باقات جلسات مدفوعة مقدما؟ نبي نبيعها بالصالون,feature,mixed,synthetic,train,gg00313,chatgpt
-gg00314,Can the existing rental policy sit under the quote? It's awkward to open another screen for it,structural,en,synthetic,train,gg00314,chatgpt
-gg00315,لو طلع لي تنبيه صيانة وأنا مستأجر وش أسوي؟ أكلم الفرع ولا المساعدة على الطريق؟,question,ar,synthetic,train,gg00315,chatgpt
-gg00316,الوقود غلط حاطين ديزل. كل سيارات هالفئة بنزين عدلوها,content,ar,synthetic,train,gg00316,chatgpt
-gg00317,نوع الـ ticket الحالي مكتوب طفل. غيروا الاسم إلى ناشئ حسب مسمياتنا,content,mixed,synthetic,train,gg00317,chatgpt
-gg00318,Offer refundable damage waiver packages,feature,en,synthetic,train,gg00318,chatgpt
-gg00319,غيروا العنوان لسيارات اقتصادية,content,ar,synthetic,train,gg00319,chatgpt
-gg00320,Use a dotted map outline,cosmetic,en,synthetic,train,gg00320,chatgpt
-gg00321,Move preparation instructions before confirmation,structural,en,synthetic,train,gg00321,chatgpt
-gg00322,نجوم تقييم الوجبة أبيها ذهبية,cosmetic,ar,synthetic,train,gg00322,chatgpt
-gg00323,وقت تحميل السيارات يطلع spinner كبير ودي يكون أصغر,cosmetic,mixed,synthetic,train,gg00323,chatgpt
-gg00324,مبلغ الـ excess ينطبق على كل أنواع الحوادث ولا نوع محدد؟,question,mixed,synthetic,train,gg00324,chatgpt
-gg00325,مين يتحمل قيمة البنزين إذا رجعت السيارة ناقصة؟,question,ar,synthetic,train,gg00325,chatgpt
-gg00326,Write the storage instructions in English,content,en,synthetic,train,gg00326,chatgpt
-gg00327,Move the venue details below the event description,structural,en,synthetic,train,gg00327,chatgpt
-gg00328,عند تسجيل الدخول نبي الـ app يحسب ساعات عمل المدربين تلقائيا,feature,mixed,synthetic,train,gg00328,chatgpt
-gg00329,البن ينباع بالجرام؟,question,ar,synthetic,train,gg00329,chatgpt
-gg00330,نحتاج فرز الحالات المستعجلة,feature,ar,synthetic,train,gg00330,chatgpt
-gg00331,Who can access the appointment notes? I'm checking our privacy arrangements,question,en,synthetic,train,gg00331,chatgpt
-gg00332,اسم الجهاز في صفحة العيادة مكتوب غلط. المفروض أشعة بانورامية,content,ar,synthetic,train,gg00332,chatgpt
-gg00333,أحس الـ result محبط شوي ولا عندي شي معين أشرحه,vague,mixed,synthetic,train,gg00333,chatgpt
-gg00334,شيلوا إمكانية تغيير الحلاق بعد التأكيد,feature,ar,synthetic,train,gg00334,chatgpt
-gg00335,خيارات الـ color سموها رملي وكستنائي بدل فاتح وغامق,content,mixed,synthetic,train,gg00335,chatgpt
-gg00336,Could the sold ribbon be diagonal instead? The position is fine,cosmetic,en,synthetic,train,gg00336,chatgpt
-gg00337,النتائج تطلع بصفحة والفلاتر بصفحة ثانية. خلي الفلاتر الحالية بلوحة جانبية بنفس النتائج,structural,ar,synthetic,train,gg00337,chatgpt
-gg00338,Show the trunk with luggage in it instead,content,en,synthetic,train,gg00338,chatgpt
-gg00339,حسافة توقعت أتحمس,vague,ar,synthetic,train,gg00339,chatgpt
-gg00340,Enable online insurance eligibility checks,feature,en,synthetic,train,gg00340,chatgpt
-gg00341,صورة خدمة الأطفال أبيها لقصّة طفل بدل الرجل الكبير,content,ar,synthetic,train,gg00341,chatgpt
-gg00342,يقدر المريض يوقع نموذج الموافقة من جواله؟ نبيه يحفظ التوقيع مع الموعد,feature,ar,synthetic,train,gg00342,chatgpt
-gg00343,شيل الـ modal اللي يكرر ملخص الفلاتر بعد تطبيقها بس,structural,mixed,synthetic,train,gg00343,chatgpt
-gg00344,تفويض القيادة وش المقصود فيه؟,question,ar,synthetic,train,gg00344,chatgpt
-gg00345,عندي تحفظ عام على الـ current version مب قادر أصيغه,vague,mixed,synthetic,train,gg00345,chatgpt
-gg00346,Make dosage headings italic,cosmetic,en,synthetic,train,gg00346,chatgpt
-gg00347,خلو خلفية شعار المحمصة دائرية. الحين شكلها مربع ناشز,cosmetic,ar,synthetic,train,gg00347,chatgpt
-gg00348,Drying instructions are wrong. Replace tumble dry with air dry only,content,en,synthetic,train,gg00348,chatgpt
-gg00349,المستحضرات تحت العناية بالبشرة,structural,ar,synthetic,train,gg00349,chatgpt
-gg00350,المنتج اللي عليه علامة generic وش المقصود فيها؟ هل هو بديل بنفس المادة الفعالة؟,question,mixed,synthetic,train,gg00350,chatgpt
-gg00351,شكل أيقونة المسرح مليان تفاصيل. أبي رسمة بسيطة بخط واحد,cosmetic,ar,synthetic,train,gg00351,chatgpt
-gg00352,الماركات آخر التصنيفات,structural,ar,synthetic,train,gg00352,chatgpt
-gg00353,Starting to have second thoughts,vague,en,synthetic,train,gg00353,chatgpt
-gg00354,داخل صفحة الطلب قدم الـ order details على الـ receipt,structural,mixed,synthetic,train,gg00354,chatgpt
-gg00355,وش يعني رقم الإحالة؟,question,ar,synthetic,train,gg00355,chatgpt
-gg00356,عدد الأقراص في الـ product description صححوه إلى عشرين بدل ثلاثين,content,mixed,synthetic,train,gg00356,chatgpt
-gg00357,Do accessories come separately?,question,en,synthetic,train,gg00357,chatgpt
-gg00358,تأخرت عشر دقايق عن دوري يروح الموعد؟ وش السياسة المتبعة عندنا حاليا؟,question,ar,synthetic,train,gg00358,chatgpt
-gg00359,الفعالية مكتوب إنها الخميس والصحيح الأربعاء عدلوا التاريخ المكتوب,content,ar,synthetic,train,gg00359,chatgpt
+t0000,جدول المقاسات أبيه بنفس صفحة المنتج مو بصفحة ثانية,structural,ar,holdout,test,t0000,holdout
+t0001,يصير العميل يحجز موعد معاينة من داخل التطبيق؟,feature,ar,holdout,test,t0001,holdout
+t0002,خريطة العقار ألوانها غامقة شوي خففوها,cosmetic,ar,holdout,test,t0002,holdout
+t0003,أحسه ناقص بس ما أعرف وش,vague,ar,holdout,test,t0003,holdout
+t0004,كم مدة الـ free trial؟,question,mixed,holdout,test,t0004,holdout
+t0005,Too many screens just to order. Put the order summary and address together,structural,en,holdout,test,t0005,holdout
+t0006,فيه توصيل خارج المملكة؟,question,ar,holdout,test,t0006,holdout
+t0007,ماني مرتاح له,vague,ar,holdout,test,t0007,holdout
+t0008,More space between appointment cards please,cosmetic,en,holdout,test,t0008,holdout
+t0009,في عرض العقارات خل الـ list قبل الـ map,structural,mixed,holdout,test,t0009,holdout
+t0010,هل الـ checkout يحتاج تسجيل دخول؟,question,mixed,holdout,test,t0010,holdout
+t0011,قسم الحصص فوق الاشتراكات,structural,ar,holdout,test,t0011,holdout
+t0012,بصراحة ما حسيت انه متعوب عليه,vague,ar,holdout,test,t0012,holdout
+t0013,Why is insurance on a separate page? Put the existing options with the rental details,structural,en,holdout,test,t0013,holdout
+t0014,Notify buyers when a matching property gets listed,feature,en,holdout,test,t0014,holdout
+t0015,الحجز يحتاج حساب؟,question,ar,holdout,test,t0015,holdout
+t0016,صراحة الـ demo مو مقنعني,vague,mixed,holdout,test,t0016,holdout
+t0017,إذا عندي تأمين هل أدفع مبلغ الكشف؟,question,ar,holdout,test,t0017,holdout
+t0018,How does membership renewal work?,question,en,holdout,test,t0018,holdout
+t0019,خلوا الملخص قبل الدفع,structural,ar,holdout,test,t0019,holdout
+t0020,نقدر نخلي الواحد يحدد وقت استلام قهوته؟,feature,ar,holdout,test,t0020,holdout
+t0021,أبي الـ theme داكن,cosmetic,mixed,holdout,test,t0021,holdout
+t0022,احس مو مضبوط,vague,ar,holdout,test,t0022,holdout
+t0023,خلو الـ app يحسب رسوم التأخير تلقائي,feature,mixed,holdout,test,t0023,holdout
+t0024,العضوية تشمل كل الفروع؟,question,ar,holdout,test,t0024,holdout
+t0025,سعر الفلات وايت مو صح. المفروض ١٦ ريال,content,ar,holdout,test,t0025,holdout
+t0026,Are all the products in stock?,question,en,holdout,test,t0026,holdout
+t0027,بيانات الـ profile تبان للطبيب؟,question,mixed,holdout,test,t0027,holdout
+t0028,Needs a rethink,vague,en,holdout,test,t0028,holdout
+t0029,بصفحة الـ home قسمين لنفس السيارات. ادمجوهم,structural,mixed,holdout,test,t0029,holdout
+t0030,الوصف يقول قماش صيفي وهو شتوي. غيروا هالمعلومة بس,content,ar,holdout,test,t0030,holdout
+t0031,Make the membership badge less flashy,cosmetic,en,holdout,test,t0031,holdout
+t0032,Something feels off. I just can't put my finger on it,vague,en,holdout,test,t0032,holdout
+t0033,كذا ما ينفع الصراحة,vague,ar,holdout,test,t0033,holdout
+t0034,اذا المطعم مقفل الحين اقدر اطلب ولا لا؟,question,ar,holdout,test,t0034,holdout
+t0035,شيلوا تبويب المفضلة المكرر,structural,ar,holdout,test,t0035,holdout
+t0036,المواعيد الماضية والقادمة بصفحات منفصلة ليه؟ اجمعوها بصفحة المواعيد,structural,ar,holdout,test,t0036,holdout
+t0037,ما اقتنعت فيه,vague,ar,holdout,test,t0037,holdout
+t0038,غير اسم وجبة العايلة,content,ar,holdout,test,t0038,holdout
+t0039,قدموا قسم المقبلات,structural,ar,holdout,test,t0039,holdout
+t0040,The listing cards look cramped. Give them more breathing room,cosmetic,en,holdout,test,t0040,holdout
+t0041,أضيفوا تفصيل حسب الطلب,feature,ar,holdout,test,t0041,holdout
+t0042,وسعوا المسافة بين المواعيد,cosmetic,ar,holdout,test,t0042,holdout
+t0043,يبغاله إعادة نظر,vague,ar,holdout,test,t0043,holdout
+t0044,Use softer corners on doctor cards,cosmetic,en,holdout,test,t0044,holdout
+t0045,إذا الحلاق تأخر أبي تنبيه يروح للعميل,feature,ar,holdout,test,t0045,holdout
+t0046,سعر العقار أبيه يلفت النظر أكثر. خلوه بخط أثقل,cosmetic,ar,holdout,test,t0046,holdout
+t0047,نبي تجميد الاشتراك,feature,ar,holdout,test,t0047,holdout
+t0048,ليش العنوان في صفحة مستقلة؟ خلوه مع بيانات التوصيل,structural,ar,holdout,test,t0048,holdout
+t0049,بخانة الـ size اكتب عادي وكبير بدل الأرقام,content,mixed,holdout,test,t0049,holdout
+t0050,ودي المشروبات الباردة تكون قبل الحارة في المنيو,structural,ar,holdout,test,t0050,holdout
+t0051,Could the price be a little bolder?,cosmetic,en,holdout,test,t0051,holdout
+t0052,Put the appointment history under the profile instead of the home screen,structural,en,holdout,test,t0052,holdout
+t0053,وسعوا صور العقارات,cosmetic,ar,holdout,test,t0053,holdout
+t0054,مدري ليش ما دخل مزاجي التطبيق,vague,ar,holdout,test,t0054,holdout
+t0055,حط اختيار الفرع قبل الدكتور وسموه الموقع,structural,ar,holdout,test,t0055,holdout
+t0056,غيروا اسم الباقة لاشتراك شهري,content,ar,holdout,test,t0056,holdout
+t0057,"Who receives the order first, the kitchen or the driver?",question,en,holdout,test,t0057,holdout
+t0058,How is the security deposit returned?,question,en,holdout,test,t0058,holdout
+t0059,للأمانة الـ app مو ذاك الزود. توقعته أحسن,vague,mixed,holdout,test,t0059,holdout
+t0060,Can customers split the bill? We'd like that built in,feature,en,holdout,test,t0060,holdout
+t0061,انقل الـ search فوق قائمة الأقسام,structural,mixed,holdout,test,t0061,holdout
+t0062,ترجمة عيادة الجلدية غلط هنا,content,ar,holdout,test,t0062,holdout
+t0063,لو قفلت التطبيق وفتحته ثاني وش يصير؟ ودي أعرف بس,question,ar,holdout,test,t0063,holdout
+t0064,Use a real photo of the iced latte. That one looks like a milkshake,content,en,holdout,test,t0064,holdout
+t0065,شيل شاشة الـ welcome. خلنا نخش على الحجز على طول,structural,mixed,holdout,test,t0065,holdout
+t0066,أبي الـ calendar يتزامن مع تقويم الحلاق,feature,mixed,holdout,test,t0066,holdout
+t0067,بعض الزباين يطلبون نفس القهوة كل يوم. أبيهم يقدرون يعيدون طلبهم السابق بضغطة,feature,ar,holdout,test,t0067,holdout
+t0068,Are the time slots shown in local time?,question,en,holdout,test,t0068,holdout
+t0069,Add scheduled pickup orders,feature,en,holdout,test,t0069,holdout
+t0070,توقعت quality أحسن من كذا,vague,mixed,holdout,test,t0070,holdout
+t0071,I thought we'd be further along. Hard to say what's missing though,vague,en,holdout,test,t0071,holdout
+t0072,لو طلبت عباية وطلع المقاس غلط هل أقدر أرجعها؟ أسأل عن السياسة الحالية,question,ar,holdout,test,t0072,holdout
+t0073,غمقوا لون الشريط,cosmetic,ar,holdout,test,t0073,holdout
+t0074,صور الوجبات هذي قديمة استخدموا الصور الجديدة,content,ar,holdout,test,t0074,holdout
+t0075,كيف اطلب قهوتي؟,question,ar,holdout,test,t0075,holdout
+t0076,عندنا دخول للنادي بالبطاقة حاليا. أبغى العميل يدخل عن طريق رمز من التطبيق,feature,ar,holdout,test,t0076,holdout
+t0077,Replace that product photo with the back view,content,en,holdout,test,t0077,holdout
+t0078,وسط الشريط حط الـ workout tab,structural,mixed,holdout,test,t0078,holdout
+t0079,Remove the walk-in option,feature,en,holdout,test,t0079,holdout
+t0080,أرقام مدة الاشتراك مره صغيرة كأنها ملاحظة,cosmetic,ar,holdout,test,t0080,holdout
+t0081,الاستبدال الحين يتم يدوي عندنا. نبي العميلة ترفع طلب استبدال من حسابها,feature,ar,holdout,test,t0081,holdout
+t0082,اللون الرمادي للنص باهت ارفعوا التباين,cosmetic,ar,holdout,test,t0082,holdout
+t0083,ضيفوا حاسبة تمويل عقاري,feature,ar,holdout,test,t0083,holdout
+t0084,نهائيا ما جاز لي مدري ليه,vague,ar,holdout,test,t0084,holdout
+t0085,لون زر الحجز نفس الخلفية تقريبا. خلوا التباين أعلى,cosmetic,ar,holdout,test,t0085,holdout
+t0086,صور السيارات بحجم كبير زيادة خلوها أصغر,cosmetic,ar,holdout,test,t0086,holdout
+t0087,للأسف ما عجبني,vague,ar,holdout,test,t0087,holdout
+t0088,That red is too harsh. Can we use a softer shade instead?,cosmetic,en,holdout,test,t0088,holdout
+t0089,Add installment payments to checkout,feature,en,holdout,test,t0089,holdout
+t0090,غيروا الـ label من Daily إلى Per day,content,mixed,holdout,test,t0090,holdout
+t0091,بالـ cards ما ابغى shadow,cosmetic,mixed,holdout,test,t0091,holdout
+t0092,مكتوب استلام المركبة أبيها استلام السيارة,content,ar,holdout,test,t0092,holdout
+t0093,ما أحس الـ prototype جاهز. فيه شي مو راكب,vague,mixed,holdout,test,t0093,holdout
+t0094,الأيقونة حق المقص شكلها ثقيل مرة صغروها,cosmetic,ar,holdout,test,t0094,holdout
+t0095,مو كل واحد يقدر يجي للعيادة. نبي خيار زيارة منزلية,feature,ar,holdout,test,t0095,holdout
+t0096,Do I need an account to book?,question,en,holdout,test,t0096,holdout
+t0097,مكتوب تكفي شخصين وهي تكفي أربعة. عدلوا الوصف,content,ar,holdout,test,t0097,holdout
+t0098,خففوا سماكة الحدود,cosmetic,ar,holdout,test,t0098,holdout
+t0099,أحس الـ icons مره نحيفة. خلها أوضح شوي,cosmetic,mixed,holdout,test,t0099,holdout
+t0100,اختيار الفرع بعد اختيار الباقة مو مناسب. عكسوا الترتيب,structural,ar,holdout,test,t0100,holdout
+t0101,مشوار الـ booking طويل. ادمج اختيار التاريخ والوقت مع بعض,structural,mixed,holdout,test,t0101,holdout
+t0102,Is pickup available at all branches?,question,en,holdout,test,t0102,holdout
+t0103,خلوا الخط أنعم,cosmetic,ar,holdout,test,t0103,holdout
+t0104,Is this just a demo? I want to know if the displayed slots are actual appointments,question,en,holdout,test,t0104,holdout
+t0105,كبروا صور العبايات,cosmetic,ar,holdout,test,t0105,holdout
+t0106,نبي حجز لأكثر من شخص,feature,ar,holdout,test,t0106,holdout
+t0107,نقاط الـ loyalty تنتهي ولا تبقى؟,question,mixed,holdout,test,t0107,holdout
+t0108,مدة الـ rental تنحسب باليوم ولا بالساعة؟,question,mixed,holdout,test,t0108,holdout
+t0109,بالنسبة لي الـ prototype عادي جدا,vague,mixed,holdout,test,t0109,holdout
+t0110,اكتب حلاقة ذقن بدل لحية,content,ar,holdout,test,t0110,holdout
+t0111,الحجز هذا يعتبر نهائي؟ ولا ينتظر موافقة المكتب؟,question,ar,holdout,test,t0111,holdout
+t0112,أحاول أتقبله بس مو قادر. مادري وش أقول غير كذا,vague,ar,holdout,test,t0112,holdout
+t0113,النموذج ما أقنعني الصراحة. ما عندي ملاحظات محددة للحين,vague,ar,holdout,test,t0113,holdout
+t0114,خل وصف الـ beans بالعربي,content,mixed,holdout,test,t0114,holdout
+t0115,عدل الـ FAQ بالعربي. الترجمة الحالية حرفية,content,mixed,holdout,test,t0115,holdout
+t0116,هذا مب المستوى اللي توقعته. خلونا نعيد التفكير فيه كله,vague,ar,holdout,test,t0116,holdout
+t0117,كبروا صورة الكوب شوي,cosmetic,ar,holdout,test,t0117,holdout
+t0118,الـ demo أقل من توقعاتي. ما عندي شي معين أقوله,vague,mixed,holdout,test,t0118,holdout
+t0119,Make the swatches a bit larger,cosmetic,en,holdout,test,t0119,holdout
+t0120,Change sides to add-ons,content,en,holdout,test,t0120,holdout
+t0121,Move the return date above the car list,structural,en,holdout,test,t0121,holdout
+t0122,حسيت فيه شي ناقص. بس ماني عارف وش بالضبط,vague,ar,holdout,test,t0122,holdout
+t0123,اسم تخصص الدكتور مكتوب جراحة عامة. المفروض طب أسرة,content,ar,holdout,test,t0123,holdout
+t0124,زر الرجوع مكانه مو مريح. انقلوه فوق وصغروه شوي,structural,ar,holdout,test,t0124,holdout
+t0125,Put saved listings before the account tab,structural,en,holdout,test,t0125,holdout
+t0126,Move the pickup tab to the first spot,structural,en,holdout,test,t0126,holdout
+t0127,Can we do better overall?,vague,en,holdout,test,t0127,holdout
+t0128,نبغى virtual tours للعقارات. مو بس الصور الحالية,feature,mixed,holdout,test,t0128,holdout
+t0129,خل الـ offers tab آخر شي,structural,mixed,holdout,test,t0129,holdout
+t0130,نحتاج ربط مع نظام العقود عندنا. ما نبي الموظف يدخل البيانات مرتين,feature,ar,holdout,test,t0130,holdout
+t0131,أحيانًا العميل يطلب لوقت الغدا وهو الصبح. خلوا فيه إمكانية يجدول التوصيل,feature,ar,holdout,test,t0131,holdout
+t0132,ممكن نسوي تنبيه للعميلة إذا رجع مقاسها متوفر؟,feature,ar,holdout,test,t0132,holdout
+t0133,لون الـ book now مو واضح أبيه أغمق,cosmetic,mixed,holdout,test,t0133,holdout
+t0134,قسم التخفيضات آخر شي بالقائمة حاليا. قدموه فوق الأقسام الثانية,structural,ar,holdout,test,t0134,holdout
+t0135,I can barely see the selected date. Make the highlight darker,cosmetic,en,holdout,test,t0135,holdout
+t0136,خففوا ظل الكروت,cosmetic,ar,holdout,test,t0136,holdout
+t0137,سموه قهوة اليوم بس,content,ar,holdout,test,t0137,holdout
+t0138,بدل أسود اكتبوا فحمي,content,ar,holdout,test,t0138,holdout
+t0139,Replace the stock gym photos,content,en,holdout,test,t0139,holdout
+t0140,Is the trial free? I'm just checking before I show this to anyone,question,en,holdout,test,t0140,holdout
+t0141,أقدر أستأجر وعمري أقل من خمسة وعشرين؟,question,ar,holdout,test,t0141,holdout
+t0142,زر الـ checkout مكانه غلط. خله تحت ملخص الطلب,structural,mixed,holdout,test,t0142,holdout
+t0143,أيقونة الـ wishlist خلوها قلب مفرغ مو معبي,cosmetic,mixed,holdout,test,t0143,holdout
+t0144,من وين تجي أسعار العقارات الموجودة؟,question,ar,holdout,test,t0144,holdout
+t0145,العقارات هذي تجريبية؟,question,ar,holdout,test,t0145,holdout
+t0146,Could we add deposits for long salon sessions? Just call it a booking fee on screen,feature,en,holdout,test,t0146,holdout
+t0147,I expected a bit more,vague,en,holdout,test,t0147,holdout
+t0148,لازم نضيف رفع صورة الرخصة,feature,ar,holdout,test,t0148,holdout
+t0149,Finding the map takes too long. Give the existing map its own tab,structural,en,holdout,test,t0149,holdout
+t0150,توقعت شي مختلف تماما. ما أعرف كيف أوصفه لكم,vague,ar,holdout,test,t0150,holdout
+t0151,الخلفية ودي تكون بيج. الأسود مخلي المقهى كأنه محل ثاني,cosmetic,ar,holdout,test,t0151,holdout
+t0152,نحتاج login بالهوية الرقمية. شيلوا تسجيل الدخول بكلمة المرور,feature,mixed,holdout,test,t0152,holdout
+t0153,صفحة تأكيد بعد كل فلتر مالها داعي. جمعوها بمكان واحد,structural,ar,holdout,test,t0153,holdout
+t0154,خلفية عرض المنتجات ودي تكون أفتح. لونها الحالي يغطي على تفاصيل العباية,cosmetic,ar,holdout,test,t0154,holdout
+t0155,لون زر الطلب فاقع مره خلوه أهدى,cosmetic,ar,holdout,test,t0155,holdout
+t0156,انقلوا الفلاتر فوق,structural,ar,holdout,test,t0156,holdout
+t0157,كم يوم تستغرق الشحنة عادة؟,question,ar,holdout,test,t0157,holdout
+t0158,هل الـ listing له مدة صلاحية؟,question,mixed,holdout,test,t0158,holdout
+t0159,وش الفرق بين الحجز المؤكد والمعلق؟,question,ar,holdout,test,t0159,holdout
+t0160,This needs more work,vague,en,holdout,test,t0160,holdout
+t0161,إذا انتهى اشتراكي هل يظل حسابي موجود؟,question,ar,holdout,test,t0161,holdout
+t0162,بدل ما صفحة لكل حلاق حطوهم كلهم بقائمة وحدة,structural,ar,holdout,test,t0162,holdout
+t0163,خل المريض يقدر يحجز لأمه من حسابه,feature,ar,holdout,test,t0163,holdout
+t0164,Not what I had in mind,vague,en,holdout,test,t0164,holdout
+t0165,Rename stylists to barbers,content,en,holdout,test,t0165,holdout
+t0166,أسماء الـ services كلها خلها بالعربي. حتى أسماء القصات,content,mixed,holdout,test,t0166,holdout
+t0167,Show actual interior photos. Those are renderings,content,en,holdout,test,t0167,holdout
+t0168,فيه عملاء يبون يرجعون السيارة بمدينة ثانية. أبي الخيار هذا موجود بالحجز,feature,ar,holdout,test,t0168,holdout
+t0169,حواف البطاقات حادة شوي. ودي تكون دائرية أكثر,cosmetic,ar,holdout,test,t0169,holdout
+t0170,صححوا سعر التأمين,content,ar,holdout,test,t0170,holdout
+t0171,يربط مع الساعة الذكية عشان يحسب نشاط المشترك,feature,ar,holdout,test,t0171,holdout
+t0172,خط المنيو صغير مرة. كبر الـ font درجتين,cosmetic,mixed,holdout,test,t0172,holdout
+t0173,الصراحة مو مقتنع بالـ concept. أحسه ما وصل للي ببالي,vague,mixed,holdout,test,t0173,holdout
+t0174,Haircuts take forty minutes not thirty. Correct the duration shown,content,en,holdout,test,t0174,holdout
+t0175,بعد الـ booking يطلع الموعد للموظف مباشرة؟,question,mixed,holdout,test,t0175,holdout
+t0176,السيارة هذي سبعة ركاب مو خمسة. صححوا العدد المكتوب,content,ar,holdout,test,t0176,holdout
+t0177,بالتصنيف اكتب فيلا مو منزل,content,ar,holdout,test,t0177,holdout
+t0178,Show the consultation price as SAR 150,content,en,holdout,test,t0178,holdout
+t0179,Move the existing renew button into the membership page,structural,en,holdout,test,t0179,holdout
+t0180,وين الـ wow اللي توقعته؟ يمكن المشكلة مني بس,vague,mixed,holdout,test,t0180,holdout
+t0181,التأمين إجباري ولا اختياري؟,question,ar,holdout,test,t0181,holdout
+t0182,بالـ filter حق نوع العقار خلو الخيارات شقة وفيلا ودوبلكس,content,mixed,holdout,test,t0182,holdout
+t0183,Let members share a guest pass,feature,en,holdout,test,t0183,holdout
+t0184,خلفية الـ app أبيها أبيض مو سكري,cosmetic,mixed,holdout,test,t0184,holdout
+t0185,الحي الظاهر هنا غلط. المفروض مكتوب شمال المدينة,content,ar,holdout,test,t0185,holdout
+t0186,فيه شي مب مريحني فيه مدري وش,vague,ar,holdout,test,t0186,holdout
+t0187,Support hourly rentals too,feature,en,holdout,test,t0187,holdout
+t0188,لو الحلاق ما حضر وش يصير بالحجز؟ هذا اللي ودي أفهمه,question,ar,holdout,test,t0188,holdout
+t0189,المسافات بين صور الأكل كبيرة شوي قللوها,cosmetic,ar,holdout,test,t0189,holdout
+t0190,الخط العربي مو حلو على هالتصميم غيروا نوعه,cosmetic,ar,holdout,test,t0190,holdout
+t0191,Are these prices negotiable?,question,en,holdout,test,t0191,holdout
+t0192,Can you make the mileage text easier to read?,cosmetic,en,holdout,test,t0192,holdout
+t0193,المواعيد تتأكد تلقائي؟,question,ar,holdout,test,t0193,holdout
+t0194,اكتب المساحة بالمتر المربع,content,ar,holdout,test,t0194,holdout
+t0195,Make the delivery fee text bigger,cosmetic,en,holdout,test,t0195,holdout
+t0196,Use photos of the actual rental fleet,content,en,holdout,test,t0196,holdout
+t0197,عندي زرين يفتحون نفس المنيو. شيلوا اللي فوق وغيروا لون الثاني,structural,ar,holdout,test,t0197,holdout
+t0198,كلمة patient استبدلوها بالمراجع. أحسها أنسب عندنا,content,mixed,holdout,test,t0198,holdout
+t0199,محتاج تطوير واجد,vague,ar,holdout,test,t0199,holdout
+t0200,It doesn't feel ready yet,vague,en,holdout,test,t0200,holdout
+t0201,سموه الملف الصحي,content,ar,holdout,test,t0201,holdout
+t0202,Please remove cash payments. We only accept card payments at the counter,feature,en,holdout,test,t0202,holdout
+t0203,Put the contact button in the footer,structural,en,holdout,test,t0203,holdout
+t0204,ودي بشي أفضل من كذا بكثير,vague,ar,holdout,test,t0204,holdout
+t0205,الطلب بعد ما ينقبل اقدر ألغيه؟ بس أبي أفهم النظام,question,ar,holdout,test,t0205,holdout
+t0206,ودي أضيف auto renewal للباقات. العميل يقدر يطفيه متى ما بغى,feature,mixed,holdout,test,t0206,holdout
+t0207,مو زي اللي تخيلته,vague,ar,holdout,test,t0207,holdout
+t0208,Allow patients to upload their lab results before the appointment,feature,en,holdout,test,t0208,holdout
+t0209,ابغى نقاط ولاء,feature,ar,holdout,test,t0209,holdout
+t0210,Pretty underwhelming overall,vague,en,holdout,test,t0210,holdout
+t0211,مو هذا اللي طلبناه,vague,ar,holdout,test,t0211,holdout
+t0212,Annual plan says 2400. It should say 2100,content,en,holdout,test,t0212,holdout
+t0213,نبي الـ app يوصي بالمقاس بناء على قياسات العميلة,feature,mixed,holdout,test,t0213,holdout
+t0214,بدل مشروب بارد اكتبوا قهوة باردة,content,ar,holdout,test,t0214,holdout
+t0215,كنت متحمس له قبل أشوفه. الحين ما أدري وش أقول,vague,ar,holdout,test,t0215,holdout
+t0216,حط السلة تحت,structural,ar,holdout,test,t0216,holdout
+t0217,حطوا صور الكراسي الحقيقية بدال الصور اللي موجودة,content,ar,holdout,test,t0217,holdout
+t0218,Keep the existing size selector next to the add-to-cart button,structural,en,holdout,test,t0218,holdout
+t0219,ترتيب القائمة ملخبط قدموا صفحة العضوية على الملف الشخصي,structural,ar,holdout,test,t0219,holdout
+t0220,This isn't quite it,vague,en,holdout,test,t0220,holdout
+t0221,احس يبغاله شغل اكثر بكثير,vague,ar,holdout,test,t0221,holdout
+t0222,نحتاج mobile wallet payments. مو كل الناس معها البطاقة وقت الطلب,feature,mixed,holdout,test,t0222,holdout
+t0223,العقار إذا انباع هل يظل ظاهر؟ أبي أعرف كيف النظام يتعامل معه,question,ar,holdout,test,t0223,holdout
+t0224,أضيفوا استشارة عن بعد,feature,ar,holdout,test,t0224,holdout
+t0225,صغروا الـ map pins شوي,cosmetic,mixed,holdout,test,t0225,holdout
+t0226,المواعيد تكون أول تبويب,structural,ar,holdout,test,t0226,holdout
+t0227,نقلوا التقويم فوق,structural,ar,holdout,test,t0227,holdout
+t0228,اكتب الـ shipping policy بالعربي. وخلو صياغتها أبسط,content,mixed,holdout,test,t0228,holdout
+t0229,ما نبغى الدفع عند الاستلام شيلوا هالخيار,feature,ar,holdout,test,t0229,holdout
+t0230,شاشة بيانات المستأجر طويلة. وزعوا الخانات الحالية على صفحتين,structural,ar,holdout,test,t0230,holdout
+t0231,أبي الـ order يروح للمطبخ تلقائي بعد الدفع,feature,mixed,holdout,test,t0231,holdout
+t0232,أسماء الأطباء طالعة بخط صغير. خلوا حجمها أكبر,cosmetic,ar,holdout,test,t0232,holdout
+t0233,رسوم الـ delivery ثابتة؟,question,mixed,holdout,test,t0233,holdout
+t0234,اكتبوا أيام عمل النادي بشكل كامل,content,ar,holdout,test,t0234,holdout
+t0235,كم رسوم التوصيل؟,question,ar,holdout,test,t0235,holdout
+t0236,هل سعر القهوة شامل الضريبة؟,question,ar,holdout,test,t0236,holdout
+t0237,المقاسات لازم تعرضونها بالأرقام بدل الحروف,content,ar,holdout,test,t0237,holdout
+t0238,صفحة اختيار الحجم لحالها مالها داعي. خلو الاختيار بنفس صفحة المشروب,structural,ar,holdout,test,t0238,holdout
+t0239,ضيفوا تتبع للمندوب,feature,ar,holdout,test,t0239,holdout
+gc00000,اللون البني مو حلو غيره لأزرق غامق,cosmetic,ar,synthetic,train,gc00000,synthetic
+gc00001,خل الخط أعرض شوي في العناوين,cosmetic,ar,synthetic,train,gc00001,synthetic
+gc00002,الأزرار مدورة زيادة خلها حادة شوي,cosmetic,ar,synthetic,train,gc00002,synthetic
+gc00003,ابي الخلفية بيضاء بدل الرمادي,cosmetic,ar,synthetic,train,gc00003,synthetic
+gc00004,كبر أيقونات الشريط اللي تحت,cosmetic,ar,synthetic,train,gc00004,synthetic
+gc00005,المسافات بين الكروت كبيرة صغرها,cosmetic,ar,synthetic,train,gc00005,synthetic
+gc00006,خل لون السعر أحمر عشان يبان,cosmetic,ar,synthetic,train,gc00006,synthetic
+gc00007,الصور صغيرة مرة كبرها,cosmetic,ar,synthetic,train,gc00007,synthetic
+gc00008,ابي ثيم داكن للتطبيق كله,cosmetic,ar,synthetic,train,gc00008,synthetic
+gc00009,الخط صغير ما أقدر أقراه,cosmetic,ar,synthetic,train,gc00009,synthetic
+gc00010,زر الحجز خله أعرض ياخذ الشاشة كلها,cosmetic,ar,synthetic,train,gc00010,synthetic
+gc00011,غير الفونت لشي أنعم,cosmetic,ar,synthetic,train,gc00011,synthetic
+gc00012,خلي حواف الصور دائرية,cosmetic,ar,synthetic,train,gc00012,synthetic
+gc00013,اللون الذهبي فاقع شوي خففه,cosmetic,ar,synthetic,train,gc00013,synthetic
+gc00014,make the header green like our logo,cosmetic,en,synthetic,train,gc00014,synthetic
+gc00015,the buttons look too thin make them bolder,cosmetic,en,synthetic,train,gc00015,synthetic
+gc00016,can the cards have a soft shadow,cosmetic,en,synthetic,train,gc00016,synthetic
+gc00017,reduce the padding on the home screen,cosmetic,en,synthetic,train,gc00017,synthetic
+gc00018,use a rounded font please,cosmetic,en,synthetic,train,gc00018,synthetic
+gc00019,the price text is too small,cosmetic,en,synthetic,train,gc00019,synthetic
+gc00020,make the search box a bit taller,cosmetic,en,synthetic,train,gc00020,synthetic
+gc00021,switch the accent color to orange,cosmetic,en,synthetic,train,gc00021,synthetic
+gc00022,icons in the tab bar are tiny,cosmetic,en,synthetic,train,gc00022,synthetic
+gc00023,i want the background darker,cosmetic,en,synthetic,train,gc00023,synthetic
+gc00024,the corners on the images should be sharper,cosmetic,en,synthetic,train,gc00024,synthetic
+gc00025,make the book button purple,cosmetic,en,synthetic,train,gc00025,synthetic
+gc00026,lighter grey for the borders,cosmetic,en,synthetic,train,gc00026,synthetic
+gc00027,خل الـ button لونه navy,cosmetic,mixed,synthetic,train,gc00027,synthetic
+gc00028,ابي dark theme للتطبيق,cosmetic,mixed,synthetic,train,gc00028,synthetic
+gc00029,الـ font size في المنيو صغير,cosmetic,mixed,synthetic,train,gc00029,synthetic
+gc00030,كبر الـ icons شوي,cosmetic,mixed,synthetic,train,gc00030,synthetic
+gc00031,الـ cards ابيها rounded أكثر,cosmetic,mixed,synthetic,train,gc00031,synthetic
+gc00032,غير الـ primary color لأخضر زيتي,cosmetic,mixed,synthetic,train,gc00032,synthetic
+gc00033,الـ spacing بين العناصر كثير,cosmetic,mixed,synthetic,train,gc00033,synthetic
+gc00034,خل الـ header شفاف,cosmetic,mixed,synthetic,train,gc00034,synthetic
+gc00035,الـ shadow تحت الكرت قوي خففه,cosmetic,mixed,synthetic,train,gc00035,synthetic
+gc00036,ابي الـ images أكبر في صفحة الشقة,cosmetic,mixed,synthetic,train,gc00036,synthetic
+gc00037,الـ text لونه باهت خله أغمق,cosmetic,mixed,synthetic,train,gc00037,synthetic
+gc00038,خل زر add to cart بارز أكثر باللون,cosmetic,mixed,synthetic,train,gc00038,synthetic
+gc00039,الـ bottom bar ابيه أبيض,cosmetic,mixed,synthetic,train,gc00039,synthetic
+gc00040,اكتب اسم الفرع حي النرجس بدل العليا,content,ar,synthetic,train,gc00040,synthetic
+gc00041,السعر غلط الكابتشينو بـ17,content,ar,synthetic,train,gc00041,synthetic
+gc00042,غير صورة الغلاف لصورة المحل من برا,content,ar,synthetic,train,gc00042,synthetic
+gc00043,بدل كلمة سلة خلها عربة,content,ar,synthetic,train,gc00043,synthetic
+gc00044,اكتب ساعات الدوام من 6 الصبح,content,ar,synthetic,train,gc00044,synthetic
+gc00045,حط وصف للشقة إنها مفروشة,content,ar,synthetic,train,gc00045,synthetic
+gc00046,اسم الحلاق محمد مو أحمد,content,ar,synthetic,train,gc00046,synthetic
+gc00047,غير العنوان فوق لـ أهلا فيك,content,ar,synthetic,train,gc00047,synthetic
+gc00048,خل رسالة الترحيب أقصر,content,ar,synthetic,train,gc00048,synthetic
+gc00049,حط رقم التواصل تحت في الصفحة,content,ar,synthetic,train,gc00049,synthetic
+gc00050,الصورة اللي في البانر قديمة غيرها,content,ar,synthetic,train,gc00050,synthetic
+gc00051,اكتب إن التوصيل مجاني فوق 50 ريال,content,ar,synthetic,train,gc00051,synthetic
+gc00052,غير كلمة احجز لـ احجز موعدك,content,ar,synthetic,train,gc00052,synthetic
+gc00053,عدل وصف الخدمة صبغة كاملة مع غسيل,content,ar,synthetic,train,gc00053,synthetic
+gc00054,change the title to Fresh Brews,content,en,synthetic,train,gc00054,synthetic
+gc00055,the flat white is 19 not 15,content,en,synthetic,train,gc00055,synthetic
+gc00056,replace the banner photo with our new cup,content,en,synthetic,train,gc00056,synthetic
+gc00057,the button should say Order now not Buy,content,en,synthetic,train,gc00057,synthetic
+gc00058,add the address King Fahd Road under the name,content,en,synthetic,train,gc00058,synthetic
+gc00059,rename Services to Treatments,content,en,synthetic,train,gc00059,synthetic
+gc00060,put our opening hours on the profile page,content,en,synthetic,train,gc00060,synthetic
+gc00061,the description of the villa is wrong it has 5 rooms,content,en,synthetic,train,gc00061,synthetic
+gc00062,change the welcome text to Hi there,content,en,synthetic,train,gc00062,synthetic
+gc00063,swap the second photo for the pool picture,content,en,synthetic,train,gc00063,synthetic
+gc00064,the doctor name should be Dr Sara,content,en,synthetic,train,gc00064,synthetic
+gc00065,write free parking in the listing details,content,en,synthetic,train,gc00065,synthetic
+gc00066,use our real menu items not placeholder ones,content,en,synthetic,train,gc00066,synthetic
+gc00067,غير الـ title لـ مقهى السحاب,content,mixed,synthetic,train,gc00067,synthetic
+gc00068,الـ price حق اللاتيه 18,content,mixed,synthetic,train,gc00068,synthetic
+gc00069,حط الـ logo الجديد بدل القديم,content,mixed,synthetic,train,gc00069,synthetic
+gc00070,الـ label حق الزر خله تأكيد الحجز,content,mixed,synthetic,train,gc00070,synthetic
+gc00071,اكتب في الـ description إنها قريبة من المترو,content,mixed,synthetic,train,gc00071,synthetic
+gc00072,غير الـ banner text لـ عرض الويكند,content,mixed,synthetic,train,gc00072,synthetic
+gc00073,اسم الـ tab الثاني خله طلباتي,content,mixed,synthetic,train,gc00073,synthetic
+gc00074,حط الـ photos الحقيقية للشاليه,content,mixed,synthetic,train,gc00074,synthetic
+gc00075,الـ placeholder في البحث خله وش تبي تشرب,content,mixed,synthetic,train,gc00075,synthetic
+gc00076,الـ phone number غلط في صفحة التواصل,content,mixed,synthetic,train,gc00076,synthetic
+gc00077,اكتب الـ working hours كاملة,content,mixed,synthetic,train,gc00077,synthetic
+gc00078,انقل البحث تحت البانر,structural,ar,synthetic,train,gc00078,synthetic
+gc00079,ابي القائمة تطلع كشبكة مو قائمة,structural,ar,synthetic,train,gc00079,synthetic
+gc00080,شيل صفحة العروض ما نحتاجها,structural,ar,synthetic,train,gc00080,synthetic
+gc00081,خل التبويبات تحت بدل ما تكون فوق,structural,ar,synthetic,train,gc00081,synthetic
+gc00082,ابي صفحة المفضلة تكون تبويب لحالها,structural,ar,synthetic,train,gc00082,synthetic
+gc00083,رتب الأقسام القهوة أول بعدين الحلا,structural,ar,synthetic,train,gc00083,synthetic
+gc00084,خل زر السلة يطلع في كل الصفحات,structural,ar,synthetic,train,gc00084,synthetic
+gc00085,افصل التفاصيل والصور في صفحتين,structural,ar,synthetic,train,gc00085,synthetic
+gc00086,حط الفلاتر فوق القائمة مو في صفحة ثانية,structural,ar,synthetic,train,gc00086,synthetic
+gc00087,شيل البانر الثاني من الرئيسية,structural,ar,synthetic,train,gc00087,synthetic
+gc00088,ابي صفحة الحساب تكون آخر تبويب,structural,ar,synthetic,train,gc00088,synthetic
+gc00089,بعد ما يحجز يرجع للرئيسية مو لصفحة الحجوزات,structural,ar,synthetic,train,gc00089,synthetic
+gc00090,خل الصور قبل السعر في صفحة السيارة,structural,ar,synthetic,train,gc00090,synthetic
+gc00091,ادمج صفحة الملف الشخصي مع الإعدادات,structural,ar,synthetic,train,gc00091,synthetic
+gc00092,move the cart icon to the top right,structural,en,synthetic,train,gc00092,synthetic
+gc00093,show listings in two columns,structural,en,synthetic,train,gc00093,synthetic
+gc00094,remove the onboarding screens,structural,en,synthetic,train,gc00094,synthetic
+gc00095,put the reviews section above the description,structural,en,synthetic,train,gc00095,synthetic
+gc00096,i want the search on its own tab,structural,en,synthetic,train,gc00096,synthetic
+gc00097,after checkout go back to the menu,structural,en,synthetic,train,gc00097,synthetic
+gc00098,make categories a horizontal row at the top,structural,en,synthetic,train,gc00098,synthetic
+gc00099,merge the orders and history tabs,structural,en,synthetic,train,gc00099,synthetic
+gc00100,swap the order of the bottom tabs,structural,en,synthetic,train,gc00100,synthetic
+gc00101,the map should be on the listing page not separate,structural,en,synthetic,train,gc00101,synthetic
+gc00102,add a second button for call next to whatsapp,structural,en,synthetic,train,gc00102,synthetic
+gc00103,drop the splash screen,structural,en,synthetic,train,gc00103,synthetic
+gc00104,put the time slots right under the calendar,structural,en,synthetic,train,gc00104,synthetic
+gc00105,خل الـ search bar فوق الـ banner,structural,mixed,synthetic,train,gc00105,synthetic
+gc00106,الـ menu ابيه grid مو list,structural,mixed,synthetic,train,gc00106,synthetic
+gc00107,شيل الـ onboarding,structural,mixed,synthetic,train,gc00107,synthetic
+gc00108,انقل الـ cart للـ tab bar,structural,mixed,synthetic,train,gc00108,synthetic
+gc00109,الـ profile خله آخر tab,structural,mixed,synthetic,train,gc00109,synthetic
+gc00110,ابي الـ filters في نفس الصفحة,structural,mixed,synthetic,train,gc00110,synthetic
+gc00111,رتب الـ tabs الرئيسية ثم طلباتي ثم حسابي,structural,mixed,synthetic,train,gc00111,synthetic
+gc00112,الـ reviews تكون قبل الـ details,structural,mixed,synthetic,train,gc00112,synthetic
+gc00113,بعد الـ payment يروح لصفحة الـ status,structural,mixed,synthetic,train,gc00113,synthetic
+gc00114,شيل الـ banner الثاني,structural,mixed,synthetic,train,gc00114,synthetic
+gc00115,خل الـ gallery فوق في صفحة الشقة,structural,mixed,synthetic,train,gc00115,synthetic
+gc00116,ضيف الدفع بمدى,feature,ar,synthetic,train,gc00116,synthetic
+gc00117,ابي توصيل للبيت مو بس استلام,feature,ar,synthetic,train,gc00117,synthetic
+gc00118,نبي نظام نقاط للعملاء,feature,ar,synthetic,train,gc00118,synthetic
+gc00119,العميل يقدر يحجز لأكثر من شخص,feature,ar,synthetic,train,gc00119,synthetic
+gc00120,ابي تذكير قبل الموعد بيوم,feature,ar,synthetic,train,gc00120,synthetic
+gc00121,ضيف شات بين المشتري والبائع,feature,ar,synthetic,train,gc00121,synthetic
+gc00122,نبي الدخول بالإيميل كمان,feature,ar,synthetic,train,gc00122,synthetic
+gc00123,خل العميل يتتبع السواق على الخريطة,feature,ar,synthetic,train,gc00123,synthetic
+gc00124,ابي كوبونات خصم,feature,ar,synthetic,train,gc00124,synthetic
+gc00125,شيلوا الدفع كاش خلوه أونلاين بس,feature,ar,synthetic,train,gc00125,synthetic
+gc00126,نبي لوحة تحكم نشوف فيها الطلبات,feature,ar,synthetic,train,gc00126,synthetic
+gc00127,ابي المالك يقدر ينزل إعلانه بنفسه,feature,ar,synthetic,train,gc00127,synthetic
+gc00128,نبي تنبيه إذا نزل سعر الشقة,feature,ar,synthetic,train,gc00128,synthetic
+gc00129,ضيف تقييم بالنجوم بعد الطلب,feature,ar,synthetic,train,gc00129,synthetic
+gc00130,add stc pay as a payment option,feature,en,synthetic,train,gc00130,synthetic
+gc00131,customers should be able to schedule orders for later,feature,en,synthetic,train,gc00131,synthetic
+gc00132,we need a waitlist when slots are full,feature,en,synthetic,train,gc00132,synthetic
+gc00133,let users save their favorite listings,feature,en,synthetic,train,gc00133,synthetic
+gc00134,add push notifications when the order is ready,feature,en,synthetic,train,gc00134,synthetic
+gc00135,can we have a loyalty stamp card,feature,en,synthetic,train,gc00135,synthetic
+gc00136,we want a web dashboard for the staff,feature,en,synthetic,train,gc00136,synthetic
+gc00137,add google login,feature,en,synthetic,train,gc00137,synthetic
+gc00138,remove the delivery option we only do pickup now,feature,en,synthetic,train,gc00138,synthetic
+gc00139,users should get alerts for new listings in their area,feature,en,synthetic,train,gc00139,synthetic
+gc00140,add a deposit payment when booking,feature,en,synthetic,train,gc00140,synthetic
+gc00141,let clients pick a specific barber,feature,en,synthetic,train,gc00141,synthetic
+gc00142,we need in app chat with support,feature,en,synthetic,train,gc00142,synthetic
+gc00143,ضيف apple pay,feature,mixed,synthetic,train,gc00143,synthetic
+gc00144,ابي feature الـ reorder بضغطة,feature,mixed,synthetic,train,gc00144,synthetic
+gc00145,نبي push notifications لما يجهز الطلب,feature,mixed,synthetic,train,gc00145,synthetic
+gc00146,ضيف login بالجوال,feature,mixed,synthetic,train,gc00146,synthetic
+gc00147,ابي الـ booking يكون فيه deposit,feature,mixed,synthetic,train,gc00147,synthetic
+gc00148,نبي loyalty points,feature,mixed,synthetic,train,gc00148,synthetic
+gc00149,ضيف live tracking للسواق,feature,mixed,synthetic,train,gc00149,synthetic
+gc00150,ابي admin dashboard للفروع,feature,mixed,synthetic,train,gc00150,synthetic
+gc00151,نبي saved searches مع تنبيهات,feature,mixed,synthetic,train,gc00151,synthetic
+gc00152,شيلوا الـ delivery وخلوه pickup بس,feature,mixed,synthetic,train,gc00152,synthetic
+gc00153,ضيف promo codes في الـ checkout,feature,mixed,synthetic,train,gc00153,synthetic
+gc00154,ابي recurring booking كل أسبوع,feature,mixed,synthetic,train,gc00154,synthetic
+gc00155,مدري شكله مو مثل ما تخيلت,vague,ar,synthetic,train,gc00155,synthetic
+gc00156,حسيته عادي مرة,vague,ar,synthetic,train,gc00156,synthetic
+gc00157,فيه شي غلط بس ما أعرف وشو,vague,ar,synthetic,train,gc00157,synthetic
+gc00158,ما عجبني الإحساس العام,vague,ar,synthetic,train,gc00158,synthetic
+gc00159,ابيه يكون أحلى,vague,ar,synthetic,train,gc00159,synthetic
+gc00160,كأنه ناقص روح,vague,ar,synthetic,train,gc00160,synthetic
+gc00161,مو مقتنع فيه,vague,ar,synthetic,train,gc00161,synthetic
+gc00162,ابيه يشبه البراند حقنا أكثر,vague,ar,synthetic,train,gc00162,synthetic
+gc00163,الشكل ممل شوي,vague,ar,synthetic,train,gc00163,synthetic
+gc00164,ما أدري حاس فيه شي ناقص,vague,ar,synthetic,train,gc00164,synthetic
+gc00165,مو هذا الستايل اللي أبيه,vague,ar,synthetic,train,gc00165,synthetic
+gc00166,ابيه فخم أكثر,vague,ar,synthetic,train,gc00166,synthetic
+gc00167,حسه مزحوم,vague,ar,synthetic,train,gc00167,synthetic
+gc00168,it just feels off,vague,en,synthetic,train,gc00168,synthetic
+gc00169,not really what i had in mind,vague,en,synthetic,train,gc00169,synthetic
+gc00170,make it better somehow,vague,en,synthetic,train,gc00170,synthetic
+gc00171,it looks too basic,vague,en,synthetic,train,gc00171,synthetic
+gc00172,something is missing,vague,en,synthetic,train,gc00172,synthetic
+gc00173,i dont love it,vague,en,synthetic,train,gc00173,synthetic
+gc00174,can it feel more modern,vague,en,synthetic,train,gc00174,synthetic
+gc00175,it doesnt feel like us,vague,en,synthetic,train,gc00175,synthetic
+gc00176,hmm not convinced,vague,en,synthetic,train,gc00176,synthetic
+gc00177,it looks cheap,vague,en,synthetic,train,gc00177,synthetic
+gc00178,feels cluttered but not sure why,vague,en,synthetic,train,gc00178,synthetic
+gc00179,needs more personality,vague,en,synthetic,train,gc00179,synthetic
+gc00180,the vibe is wrong,vague,en,synthetic,train,gc00180,synthetic
+gc00181,مو عاجبني الـ design بشكل عام,vague,mixed,synthetic,train,gc00181,synthetic
+gc00182,حسيت الـ app مو professional,vague,mixed,synthetic,train,gc00182,synthetic
+gc00183,ابيه modern أكثر,vague,mixed,synthetic,train,gc00183,synthetic
+gc00184,الـ vibe مو مثل البراند,vague,mixed,synthetic,train,gc00184,synthetic
+gc00185,فيه شي مو راكب في الـ UI,vague,mixed,synthetic,train,gc00185,synthetic
+gc00186,مدري ابيه يكون wow,vague,mixed,synthetic,train,gc00186,synthetic
+gc00187,الشكل basic مرة,vague,mixed,synthetic,train,gc00187,synthetic
+gc00188,مو feeling it,vague,mixed,synthetic,train,gc00188,synthetic
+gc00189,حسه old style,vague,mixed,synthetic,train,gc00189,synthetic
+gc00190,ابيه premium أكثر,vague,mixed,synthetic,train,gc00190,synthetic
+gc00191,الـ experience مو مريحة بس مدري ليش,vague,mixed,synthetic,train,gc00191,synthetic
+gc00192,كم مدة التنفيذ تقريبا؟,question,ar,synthetic,train,gc00192,synthetic
+gc00193,هل التطبيق يشتغل على الآيباد؟,question,ar,synthetic,train,gc00193,synthetic
+gc00194,وش يصير لو العميل ما دفع؟,question,ar,synthetic,train,gc00194,synthetic
+gc00195,كم بتزيد التكلفة لو ضفنا التوصيل؟,question,ar,synthetic,train,gc00195,synthetic
+gc00196,هل نقدر نعدل الأسعار بنفسنا بعدين؟,question,ar,synthetic,train,gc00196,synthetic
+gc00197,التطبيق يدعم الإنجليزي؟,question,ar,synthetic,train,gc00197,synthetic
+gc00198,مين يستضيف السيرفر؟,question,ar,synthetic,train,gc00198,synthetic
+gc00199,هل فيه صيانة بعد التسليم؟,question,ar,synthetic,train,gc00199,synthetic
+gc00200,كم عدد الصفحات بالضبط؟,question,ar,synthetic,train,gc00200,synthetic
+gc00201,هل الدفع آمن؟,question,ar,synthetic,train,gc00201,synthetic
+gc00202,وش الفرق بين الخطتين؟,question,ar,synthetic,train,gc00202,synthetic
+gc00203,متى أقدر أشوف النسخة الأولى؟,question,ar,synthetic,train,gc00203,synthetic
+gc00204,هل يوصل إشعار للعميل لما يتأكد الحجز؟,question,ar,synthetic,train,gc00204,synthetic
+gc00205,how much will this cost in total,question,en,synthetic,train,gc00205,synthetic
+gc00206,does it work offline,question,en,synthetic,train,gc00206,synthetic
+gc00207,can we update the menu ourselves later,question,en,synthetic,train,gc00207,synthetic
+gc00208,how long until launch,question,en,synthetic,train,gc00208,synthetic
+gc00209,is the payment real or just a demo,question,en,synthetic,train,gc00209,synthetic
+gc00210,what happens if a customer cancels,question,en,synthetic,train,gc00210,synthetic
+gc00211,do you publish it on the app store for us,question,en,synthetic,train,gc00211,synthetic
+gc00212,how many users can it handle,question,en,synthetic,train,gc00212,synthetic
+gc00213,is arabic the default language,question,en,synthetic,train,gc00213,synthetic
+gc00214,will i own the source code,question,en,synthetic,train,gc00214,synthetic
+gc00215,what does needs review mean on this feature,question,en,synthetic,train,gc00215,synthetic
+gc00216,can i see this on my phone,question,en,synthetic,train,gc00216,synthetic
+gc00217,do you offer support after launch,question,en,synthetic,train,gc00217,synthetic
+gc00218,كم الـ price النهائي؟,question,mixed,synthetic,train,gc00218,synthetic
+gc00219,هل الـ app يشتغل على android و ios؟,question,mixed,synthetic,train,gc00219,synthetic
+gc00220,مين يسوي الـ hosting؟,question,mixed,synthetic,train,gc00220,synthetic
+gc00221,الـ payment هنا حقيقي ولا demo؟,question,mixed,synthetic,train,gc00221,synthetic
+gc00222,هل نقدر نغير الـ menu بنفسنا؟,question,mixed,synthetic,train,gc00222,synthetic
+gc00223,كم الـ timeline تقريبا؟,question,mixed,synthetic,train,gc00223,synthetic
+gc00224,هل فيه support بعد الـ launch؟,question,mixed,synthetic,train,gc00224,synthetic
+gc00225,الـ source code يكون لي؟,question,mixed,synthetic,train,gc00225,synthetic
+gc00226,الـ estimate هذا نهائي؟,question,mixed,synthetic,train,gc00226,synthetic
+gc00227,هل الـ data محفوظة؟,question,mixed,synthetic,train,gc00227,synthetic
+gc00228,وش معنى الـ needs review؟,question,mixed,synthetic,train,gc00228,synthetic
+gc00229,غير لون الهيدر للأسود وضيفوا الدفع بمدى,feature,ar,synthetic,train,gc00229,synthetic
+gc00230,خل الخط أكبر شوي وحطوا تسجيل دخول بنفاذ,feature,ar,synthetic,train,gc00230,synthetic
+gc00231,ابي الأزرار مدورة وكمان نبي خدمة التوصيل,feature,ar,synthetic,train,gc00231,synthetic
+gc00232,عدلوا اسم القسم لـ مشروباتنا وأضيفوا نقاط ولاء,feature,ar,synthetic,train,gc00232,synthetic
+gc00233,انقلوا السلة فوق وفعلوا الدفع بتمارا,feature,ar,synthetic,train,gc00233,synthetic
+gc00234,الخلفية خلوها بيج وضيفوا تتبع الطلب على الخريطة,feature,ar,synthetic,train,gc00234,synthetic
+gc00235,صغروا الصور وحطوا خيار الحجز لأكثر من شخص,feature,ar,synthetic,train,gc00235,synthetic
+gc00236,make the cards rounder and add a referral program,feature,en,synthetic,train,gc00236,synthetic
+gc00237,change the title font and let users pay with stc pay,feature,en,synthetic,train,gc00237,synthetic
+gc00238,move the search bar up and add push notifications for offers,feature,en,synthetic,train,gc00238,synthetic
+gc00239,rename the tab to Bookings and add a waitlist,feature,en,synthetic,train,gc00239,synthetic
+gc00240,use a darker green and support gift cards,feature,en,synthetic,train,gc00240,synthetic
+gc00241,swap the banner photo and add live chat with the barber,feature,en,synthetic,train,gc00241,synthetic
+gc00242,bigger buttons please also customers need to schedule orders,feature,en,synthetic,train,gc00242,synthetic
+gc00243,لون الزر خله ذهبي و add apple pay at checkout,feature,mixed,synthetic,train,gc00243,synthetic
+gc00244,الـ cards أبيها بدون ظل وكمان نبي subscription شهري,feature,mixed,synthetic,train,gc00244,synthetic
+gc00245,change the logo color وضيفوا تقييم بعد الطلب,feature,mixed,synthetic,train,gc00245,synthetic
+gc00246,خلوا الـ font أعرض و add login with google,feature,mixed,synthetic,train,gc00246,synthetic
+gc00247,بدلوا صورة الغلاف وفعلوا كوبونات الخصم,feature,ar,synthetic,train,gc00247,synthetic
+gc00248,حطوا الأسعار تحت الصورة وأضيفوا دفع عند الاستلام,feature,ar,synthetic,train,gc00248,synthetic
+gc00249,the price text looks small and we also want split payments,feature,en,synthetic,train,gc00249,synthetic
+gc00250,put the map first and add delivery zones with fees,feature,en,synthetic,train,gc00250,synthetic
+gc00251,غيروا كلمة احجز الحين إلى احجز وضيفوا تذكير قبل الموعد,feature,ar,synthetic,train,gc00251,synthetic
+gc00252,خففوا لون الخلفية وأبي العميل يقدر يلغي الطلب بنفسه,feature,ar,synthetic,train,gc00252,synthetic
+gc00253,move profile to the last tab and add saved addresses,feature,en,synthetic,train,gc00253,synthetic
+gc00254,make it dark mode and add an order history screen with reorder,feature,en,synthetic,train,gc00254,synthetic
+gc00255,اللون البنفسجي مو حلو وكمان نبغى برنامج إحالة,feature,ar,synthetic,train,gc00255,synthetic
+gc00256,عدلوا وصف الباقة واربطوا الاشتراك بالدفع التلقائي,feature,ar,synthetic,train,gc00256,synthetic
+gc00257,the header looks cramped and please add wallet top up,feature,en,synthetic,train,gc00257,synthetic
+gc00258,ودي الأيقونات أنحف وفيه شي ثاني نبي رسائل واتساب للتأكيد,feature,ar,synthetic,train,gc00258,synthetic
+gg00000,شرح كل باقة بصفحة منفصلة يصعب المقارنة. اعرضوا تفاصيل الباقات الموجودة جنب بعض,structural,ar,synthetic,train,gg00000,synthetic
+gg00001,الزر اللي اخترته ما يبين إنه محدد. أبي حوله إطار بلون نحاسي,cosmetic,ar,synthetic,train,gg00001,synthetic
+gg00002,Put cutlery options beside order notes,structural,en,synthetic,train,gg00002,synthetic
+gg00003,A bit of a letdown,vague,en,synthetic,train,gg00003,synthetic
+gg00004,Who pays for parking fines incurred during a rental? I'm checking our usual policy,question,en,synthetic,train,gg00004,synthetic
+gg00005,Product details are spread across three tabs. Keep them in one scrolling page,structural,en,synthetic,train,gg00005,synthetic
+gg00006,وصف الصبغة يقول بدون أمونيا وهي مب كذا. احذفوا الادعاء من الوصف,content,ar,synthetic,train,gg00006,synthetic
+gg00007,Use square footage in the English description,content,en,synthetic,train,gg00007,synthetic
+gg00008,Put attendance under membership details,structural,en,synthetic,train,gg00008,synthetic
+gg00009,القماش اللي بالصورة اسمه ندى. لا تكتبونه حرير بالوصف,content,ar,synthetic,train,gg00009,synthetic
+gg00010,صعب أعتمده الحين,vague,ar,synthetic,train,gg00010,synthetic
+gg00011,الطلبات اللي فيها أكثر من قطعة أبي العميلة تختار تشحنها على دفعتين. مو لازم تنتظر اكتمالها كلها,feature,ar,synthetic,train,gg00011,synthetic
+gg00012,ما أحس الـ direction هذا بيوصلنا لشي زين بس ما عندي بديل واضح,vague,mixed,synthetic,train,gg00012,synthetic
+gg00013,What happens to unused personal training sessions? Do they expire at the end of the month?,question,en,synthetic,train,gg00013,synthetic
+gg00014,تفاصيل الخامة بعيدة عن صورها. قربوا القسم الموجود وخلوه قبل وصف التصميم,structural,ar,synthetic,train,gg00014,synthetic
+gg00015,قسم الحلى بعد الوجبات,structural,ar,synthetic,train,gg00015,synthetic
+gg00016,اكتبوا تشذيب الحواجب بدل تنظيف,content,ar,synthetic,train,gg00016,synthetic
+gg00017,Keep symptoms and patient details on one form. There's no need for a separate review screen,structural,en,synthetic,train,gg00017,synthetic
+gg00018,الصوص يجي بعلبة لحاله؟,question,ar,synthetic,train,gg00018,synthetic
+gg00019,خدمة التصليح عندنا نبيها بالـ app مع حساب رسومها حسب العيب,feature,mixed,synthetic,train,gg00019,synthetic
+gg00020,Let stylists manage shift availability,feature,en,synthetic,train,gg00020,synthetic
+gg00021,أقدر شغلكم بس ما جاز لي. ودي لو أعرف السبب عشان أساعدكم,vague,ar,synthetic,train,gg00021,synthetic
+gg00022,اسم التركيز مكتوب عشرة مل وهو عشرة ملغ صححوا الوحدة,content,ar,synthetic,train,gg00022,synthetic
+gg00023,كلمة OTC في الـ category ترجموها أدوية بدون وصفة,content,mixed,synthetic,train,gg00023,synthetic
+gg00024,البيع على الخارطة وش معناه؟,question,ar,synthetic,train,gg00024,synthetic
+gg00025,الموقع قبل تفاصيل الجلسة,structural,ar,synthetic,train,gg00025,synthetic
+gg00026,بصراحة الـ whole thing ما يمثل اللي كنت متصوره,vague,mixed,synthetic,train,gg00026,synthetic
+gg00027,Let buyers compare actual mortgage offers from banks. We need those pulled from partners,feature,en,synthetic,train,gg00027,synthetic
+gg00028,عند البوابة نبي الـ app يقرا التذاكر بدون نت ويزامنها أول ما يرجع الاتصال,feature,mixed,synthetic,train,gg00028,synthetic
+gg00029,I'm on the fence,vague,en,synthetic,train,gg00029,synthetic
+gg00030,الصوص اسمه extra sauce بالانجليزي وبالعربي اكتبوا صوص إضافي مب خلطة,content,mixed,synthetic,train,gg00030,synthetic
+gg00031,خلونا ما نستعجل نعتمده. عندي إحساس عام إنه ما وصلنا,vague,ar,synthetic,train,gg00031,synthetic
+gg00032,Square off the membership tiles,cosmetic,en,synthetic,train,gg00032,synthetic
+gg00033,صغروا علامة الحبوب المحمصة,cosmetic,ar,synthetic,train,gg00033,synthetic
+gg00034,إطار التذكرة خلوه مثقب,cosmetic,ar,synthetic,train,gg00034,synthetic
+gg00035,للعائلات أبي الـ booking يختار مقاعد متجاورة تلقائيا,feature,mixed,synthetic,train,gg00035,synthetic
+gg00036,بالـ review ما عندي إلا إني متردد مرة في اعتماد هالشي,vague,mixed,synthetic,train,gg00036,synthetic
+gg00037,كنت أحسب إني بعرف إنه المطلوب أول ما أشوفه. للأسف ما جاني هالإحساس,vague,ar,synthetic,train,gg00037,synthetic
+gg00038,بدل عناية كاملة سموها عناية بالشعر,content,ar,synthetic,train,gg00038,synthetic
+gg00039,الصيدلي لازم يوافق على الطلب قبل الدفع إذا فيه دواء يتطلب موافقة,feature,ar,synthetic,train,gg00039,synthetic
+gg00040,أشوف تفاصيل المطعم بآخر صفحة بعد ما أطلب. قدموها لصفحة المنيو,structural,ar,synthetic,train,gg00040,synthetic
+gg00041,أبغى قائمة هدايا قابلة للمشاركة,feature,ar,synthetic,train,gg00041,synthetic
+gg00042,Enable sealed offers on properties,feature,en,synthetic,train,gg00042,synthetic
+gg00043,الفروع قبل قائمة البن,structural,ar,synthetic,train,gg00043,synthetic
+gg00044,نتيجة الأشعة يستلمها المريض من وين بعد الموعد؟,question,ar,synthetic,train,gg00044,synthetic
+gg00045,Change the collection title to Linen Edit,content,en,synthetic,train,gg00045,synthetic
+gg00046,ساتر توقعت غير كذا,vague,ar,synthetic,train,gg00046,synthetic
+gg00047,Give seat numbers equal font weight,cosmetic,en,synthetic,train,gg00047,synthetic
+gg00048,حطوا رقم الملف اللي موجود بالبروفايل في أعلى تفاصيل الموعد,structural,ar,synthetic,train,gg00048,synthetic
+gg00049,لون الرغوة بالرسمة أفتح,cosmetic,ar,synthetic,train,gg00049,synthetic
+gg00050,مدري أحس ما ضبطت,vague,ar,synthetic,train,gg00050,synthetic
+gg00051,خط أسماء القصات ودي يكون مستقيم مب مائل. يصير مرتب أكثر,cosmetic,ar,synthetic,train,gg00051,synthetic
+gg00052,عرض الفروع قبل العروض,structural,ar,synthetic,train,gg00052,synthetic
+gg00053,من المسؤول عن تحديد توفر البن كل صباح؟ هل الفرع نفسه يسويها؟,question,ar,synthetic,train,gg00053,synthetic
+gg00054,شفت النموذج كله وسكت. للحين ما عرفت أعبر عن اللي مضايقني,vague,ar,synthetic,train,gg00054,synthetic
+gg00055,التجربة ككل ما ارتحت لها,vague,ar,synthetic,train,gg00055,synthetic
+gg00056,Still not feeling it,vague,en,synthetic,train,gg00056,synthetic
+gg00057,راسي للحين مو معه,vague,ar,synthetic,train,gg00057,synthetic
+gg00058,List calories per serving,content,en,synthetic,train,gg00058,synthetic
+gg00059,Locker illustration feels flat. Give it a subtle gradient,cosmetic,en,synthetic,train,gg00059,synthetic
+gg00060,ليت نعطيه فرصة ثانية,vague,ar,synthetic,train,gg00060,synthetic
+gg00061,وصف القهوة يقول نكهة توت. بالنوع ذا عندنا نكهة بندق,content,ar,synthetic,train,gg00061,synthetic
+gg00062,الله يعيننا عليه. توقعت يوم أشوفه أعرف وش أبي بس زادت حيرتي,vague,ar,synthetic,train,gg00062,synthetic
+gg00063,رقم الـ batch number الظاهر على الدواء يخص العلبة اللي بتوصلني؟,question,mixed,synthetic,train,gg00063,synthetic
+gg00064,ياخي أحس ضايعين,vague,ar,synthetic,train,gg00064,synthetic
+gg00065,ضروري توقيع اتفاقية الوساطة إلكترونيا,feature,ar,synthetic,train,gg00065,synthetic
+gg00066,ودي الـ thumbnails تكون بالأبيض والأسود لين أحدد الصورة,cosmetic,mixed,synthetic,train,gg00066,synthetic
+gg00067,خففوا الـ glow على أيقونة التمرين مب لازم تنور كذا,cosmetic,mixed,synthetic,train,gg00067,synthetic
+gg00068,I don't feel confident signing this off. Nothing specific comes to mind,vague,en,synthetic,train,gg00068,synthetic
+gg00069,غريبة كنت متفائل أكثر قبل أشوفه. ما عندي نقد معين بس حاس بتردد,vague,ar,synthetic,train,gg00069,synthetic
+gg00070,Getting behind this is proving difficult. There is no one thing I can blame,vague,en,synthetic,train,gg00070,synthetic
+gg00071,الأيقونة حق الجرعة تشبه قطرة مو حبة غيروا شكلها,cosmetic,ar,synthetic,train,gg00071,synthetic
+gg00072,علامة الـ pill badge عند المنتج خل أطرافها مربعة,cosmetic,mixed,synthetic,train,gg00072,synthetic
+gg00073,عرضته على نفسي أكثر من مرة وكل مرة أتردد. ما قدرت أكون رأي أوضح من كذا,vague,ar,synthetic,train,gg00073,synthetic
+gg00074,ألوان الـ banner حق المهرجان مرة مشبعة خففوها شوي,cosmetic,mixed,synthetic,train,gg00074,synthetic
+gg00075,يمكن لو أشوفه بكرة يتغير رأيي. الحين صعب أقول إنه مناسب,vague,ar,synthetic,train,gg00075,synthetic
+gg00076,Hard pass for now,vague,en,synthetic,train,gg00076,synthetic
+gg00077,ليتنا نجرب شي ثاني. هالنسخة ما قدرت أتعلق فيها,vague,ar,synthetic,train,gg00077,synthetic
+gg00078,سعر الصبغة المعروض يشمل الشعر الطويل؟ ولا يحسبونه بالصالون حسب الطول؟,question,ar,synthetic,train,gg00078,synthetic
+gg00079,أشرطة فئات السيارات كلها ألوانها قوية. نبي درجات مطفية,cosmetic,ar,synthetic,train,gg00079,synthetic
+gg00080,إطار صورة المودل خلوه بدون زوايا حادة,cosmetic,ar,synthetic,train,gg00080,synthetic
+gg00081,الخلفية ورا صور العلب فيها نقشة. خلوها سادة عشان العين ترتاح,cosmetic,ar,synthetic,train,gg00081,synthetic
+gg00082,هذا قسم السيدات ومكتوب للرجال فقط. صححوا المعلومة,content,ar,synthetic,train,gg00082,synthetic
+gg00083,Place the existing coupon field above the total,structural,en,synthetic,train,gg00083,synthetic
+gg00084,قدموا مواصفات العقار على الوصف,structural,ar,synthetic,train,gg00084,synthetic
+gg00085,حركة الـ animation عند الضغط سريعة ومزعجة خلوها أبطأ,cosmetic,mixed,synthetic,train,gg00085,synthetic
+gg00086,أحيانا سعر الوحدة يتغير بأكثر من موقع. أبي التعديل ينعكس عندنا تلقائي من نظام المالك,feature,ar,synthetic,train,gg00086,synthetic
+gg00087,مفتاح الألوان حق الـ seat map حطوه جنب الخريطة بدال الصفحة المنفصلة,structural,mixed,synthetic,train,gg00087,synthetic
+gg00088,لا تكتبون كشف مجاني,content,ar,synthetic,train,gg00088,synthetic
+gg00089,قبل ما يبدأ المطبخ التجهيز خل العميل يعدل الأصناف. بعدها يتقفل التعديل,feature,ar,synthetic,train,gg00089,synthetic
+gg00090,حاولت أتخيل الناس تستخدمه وحسيت بشعور غريب. ما قدرت أحدد السبب,vague,ar,synthetic,train,gg00090,synthetic
+gg00091,النشرة المعروضة نسخة قديمة. استبدلوا النص بالنسخة المحدثة المعتمدة,content,ar,synthetic,train,gg00091,synthetic
+gg00092,الدائرة حق نسبة الإنجاز سميكة. خلوها بخط رفيع شوي,cosmetic,ar,synthetic,train,gg00092,synthetic
+gg00093,والله مو قادر أشوف نفسي أتحمس له. للحين ما عرفت وش السبب,vague,ar,synthetic,train,gg00093,synthetic
+gg00094,مخطط الـ floor plan معتمد من المكتب ولا مجرد رسم للتوضيح؟,question,mixed,synthetic,train,gg00094,synthetic
+gg00095,Change the barber bio wording,content,en,synthetic,train,gg00095,synthetic
+gg00096,رقم الدور لونه يشبه رابط وهو نص عادي. خل لونه مثل بقية المواصفات,cosmetic,ar,synthetic,train,gg00096,synthetic
+gg00097,Group hair and beard services together,structural,en,synthetic,train,gg00097,synthetic
+gg00098,الرضيع يحتاج تذكرة مستقلة للحفلة؟,question,ar,synthetic,train,gg00098,synthetic
+gg00099,ابغى الـ app يتحقق من رخصة الإعلان عن طريق الربط مع الجهة المختصة,feature,mixed,synthetic,train,gg00099,synthetic
+gg00100,Move driver details before payment method selection,structural,en,synthetic,train,gg00100,synthetic
+gg00101,رتبوا الحفلات القادمة قبل المنتهية,structural,ar,synthetic,train,gg00101,synthetic
+gg00102,سموا التحميصة وسط فاتح,content,ar,synthetic,train,gg00102,synthetic
+gg00103,المساحة المسجلة للشقة تشمل المواقف؟ ولا بس المساحة داخل الشقة؟,question,ar,synthetic,train,gg00103,synthetic
+gg00104,مندوب الصيدلية يستلم الأدوية المبردة من الفرع مباشرة؟,question,ar,synthetic,train,gg00104,synthetic
+gg00105,بفرض الحصة بدأت وأنا ما وصلت هل ينحسب علي غياب؟ وش المتبع بالنادي؟,question,ar,synthetic,train,gg00105,synthetic
+gg00106,صور الشوربة هذي للطبق القديم,content,ar,synthetic,train,gg00106,synthetic
+gg00107,عداد الحضور خلي رقمه عريض,cosmetic,ar,synthetic,train,gg00107,synthetic
+gg00108,الفاصل أو الـ divider بين مواصفات البيت خلوه منقط وخفيف,cosmetic,mixed,synthetic,train,gg00108,synthetic
+gg00109,عطوا المالك صلاحية رفع إعلانه وإرساله للمراجعة,feature,ar,synthetic,train,gg00109,synthetic
+gg00110,Does decaf cost extra?,question,en,synthetic,train,gg00110,synthetic
+gg00111,نبغى قائمة انتظار للحجوزات,feature,ar,synthetic,train,gg00111,synthetic
+gg00112,حط تفاصيل التحميص بجنب الوصف,structural,ar,synthetic,train,gg00112,synthetic
+gg00113,صعب أصيغ الـ feedback عندي لأنه عام مرة,vague,mixed,synthetic,train,gg00113,synthetic
+gg00114,Car silhouettes feel too cartoonish. Simplify the drawings,cosmetic,en,synthetic,train,gg00114,synthetic
+gg00115,مهم يكون فيه خيار لطحن البن,feature,ar,synthetic,train,gg00115,synthetic
+gg00116,Feels half-baked to me,vague,en,synthetic,train,gg00116,synthetic
+gg00117,كلمة treatment تحت الخدمة خلوها جلسة ترطيب,content,mixed,synthetic,train,gg00117,synthetic
+gg00118,صرف الوصفة الإلكترونية لازم يتوفر,feature,ar,synthetic,train,gg00118,synthetic
+gg00119,دخول مبكر وش يعني؟,question,ar,synthetic,train,gg00119,synthetic
+gg00120,بطانة الـ lining بوصف القطعة كاملة ولا للنص؟,question,mixed,synthetic,train,gg00120,synthetic
+gg00121,متردد أقول تمام,vague,ar,synthetic,train,gg00121,synthetic
+gg00122,زيدوا متابعة السكري بوصف التخصص,content,ar,synthetic,train,gg00122,synthetic
+gg00123,رمز الـ QR بالتذكرة حجمه مناسب بس الخلفية اللي وراه ناصعة. خلوها أوف وايت,cosmetic,mixed,synthetic,train,gg00123,synthetic
+gg00124,Which party verifies these listings?,question,en,synthetic,train,gg00124,synthetic
+gg00125,Not buying into this yet,vague,en,synthetic,train,gg00125,synthetic
+gg00126,هالمودل ينكمش بالغسيل؟ أبي أعرف تعليمات العناية بالقماش,question,ar,synthetic,train,gg00126,synthetic
+gg00127,Unlimited kilometers is wrong in the rate description. The package includes 200,content,en,synthetic,train,gg00127,synthetic
+gg00128,أول شي الخدمة بعدين الموظف,structural,ar,synthetic,train,gg00128,synthetic
+gg00129,رسوم الـ service fee اللي هنا للمطعم أو لمنصة التوصيل؟,question,mixed,synthetic,train,gg00129,synthetic
+gg00130,ربط الـ app بمخزون المستودعات ضروري عشان يختار أقرب مستودع عند الطلب,feature,mixed,synthetic,train,gg00130,synthetic
+gg00131,Are prescription uploads encrypted?,question,en,synthetic,train,gg00131,synthetic
+gg00132,Crossed-out prices are almost invisible. Increase their contrast,cosmetic,en,synthetic,train,gg00132,synthetic
+gg00133,Make the fabric icons monochrome,cosmetic,en,synthetic,train,gg00133,synthetic
+gg00134,Nest the agency details under the listing,structural,en,synthetic,train,gg00134,synthetic
+gg00135,دليل القماش خلو لونه وردي فاتح,cosmetic,ar,synthetic,train,gg00135,synthetic
+gg00136,عشان أوصل لتحضير الموعد أفتح ثلاث قوائم. خلي الرابط الموجود مباشرة بتفاصيل الحجز,structural,ar,synthetic,train,gg00136,synthetic
+gg00137,I keep looking at it hoping something clicks. It hasn't so far,vague,en,synthetic,train,gg00137,synthetic
+gg00138,بلد منشأ البن غلط حاطين أفريقيا. البن هذا من أمريكا الجنوبية عدلوا المعلومة,content,ar,synthetic,train,gg00138,synthetic
+gg00139,ترجمة الـ deductible خلها مبلغ التحمل في النص,content,mixed,synthetic,train,gg00139,synthetic
+gg00140,نفاد نوع البن لازم يوقف الطلب عليه تلقائيا. مو الموظف يقفل المنتج بيده,feature,ar,synthetic,train,gg00140,synthetic
+gg00141,قياس الـ body assessment هو نفسه قياس الوزن اللي بالنادي؟,question,mixed,synthetic,train,gg00141,synthetic
+gg00142,حضور ولي الأمر إجباري مع المراجع الطفل؟ أبي أعرف سياسة العيادة,question,ar,synthetic,train,gg00142,synthetic
+gg00143,Who handles missing items?,question,en,synthetic,train,gg00143,synthetic
+gg00144,الموظف أحيانا يغيب فجأة. نبي النظام يوزع حجوزاته على الحلاقين المتاحين بعد موافقة العميل,feature,ar,synthetic,train,gg00144,synthetic
+gg00145,لين الحين الـ outcome ما خلاني أقول هذا اللي نبيه,vague,mixed,synthetic,train,gg00145,synthetic
+gg00146,شيلوا كلمة مختصة من العنوان,content,ar,synthetic,train,gg00146,synthetic
+gg00147,لون وقت الانتظار خلوه هادي,cosmetic,ar,synthetic,train,gg00147,synthetic
+gg00148,ملخص الـ cart والـ order notes جمعوهم بنفس الشاشة,structural,mixed,synthetic,train,gg00148,synthetic
+gg00149,Where is the measurement taken from? Is that from the shoulder or the neckline?,question,en,synthetic,train,gg00149,synthetic
+gg00150,من أول نظرة الـ first impression ما شجعني أكمل الصدق,vague,mixed,synthetic,train,gg00150,synthetic
+gg00151,حواف صور الصوص فيها لون أبيض غريب. ودي تختفي الحواف بس,cosmetic,ar,synthetic,train,gg00151,synthetic
+gg00152,سموا المدرج الجنوبي يمين,content,ar,synthetic,train,gg00152,synthetic
+gg00153,جدول المدربين مكانه بتبويب الحصص بدل الرئيسية,structural,ar,synthetic,train,gg00153,synthetic
+gg00154,حجم الـ avatar في الملف الصحي زايد عن اللزوم نقصوه شوي,cosmetic,mixed,synthetic,train,gg00154,synthetic
+gg00155,الأرقام فوق صورة البرجر متداخلة بصريا خليها أخف وأصغر,cosmetic,ar,synthetic,train,gg00155,synthetic
+gg00156,وش يعني استخلاص مزدوج؟,question,ar,synthetic,train,gg00156,synthetic
+gg00157,Count me out for now,vague,en,synthetic,train,gg00157,synthetic
+gg00158,Call the house blend Signature,content,en,synthetic,train,gg00158,synthetic
+gg00159,Those specialty illustrations look childish. Make them line drawings instead,cosmetic,en,synthetic,train,gg00159,synthetic
+gg00160,رسمة المفتاح أبيها رمادية,cosmetic,ar,synthetic,train,gg00160,synthetic
+gg00161,خلفية جدول التمارين ودي تكون كحلية,cosmetic,ar,synthetic,train,gg00161,synthetic
+gg00162,ودي نطبخها زيادة,vague,ar,synthetic,train,gg00162,synthetic
+gg00163,الموعد الملغي لونه زي المؤكد. فرقوا بينهم بالألوان بس,cosmetic,ar,synthetic,train,gg00163,synthetic
+gg00164,والله حاولت أفهم توجهنا بس للحين عندي تحفظ. ما عندي نقطة محددة أعلق عليها,vague,ar,synthetic,train,gg00164,synthetic
+gg00165,عندكم خطوة مراجعة العنوان وبعدها مراجعة نفس العنوان مرة ثانية. شيلوا الشاشة المكررة,structural,ar,synthetic,train,gg00165,synthetic
+gg00166,أسفل كل مشروب فيه رابط للمكونات ورابط للوصف. جمعوا المحتوى في نفس القسم,structural,ar,synthetic,train,gg00166,synthetic
+gg00167,أوقفوا الـ self booking لبعض التخصصات خلو حجزها عن طريق الموظف فقط,feature,mixed,synthetic,train,gg00167,synthetic
+gg00168,Feels miles away,vague,en,synthetic,train,gg00168,synthetic
+gg00169,خانة الملاحظات إطارها عريض,cosmetic,ar,synthetic,train,gg00169,synthetic
+gg00170,شعار الصيدلية بدون لمعان,cosmetic,ar,synthetic,train,gg00170,synthetic
+gg00171,ليتني قدرت أتقبله,vague,ar,synthetic,train,gg00171,synthetic
+gg00172,بيع باقة لكل أيام المهرجان مطلوب,feature,ar,synthetic,train,gg00172,synthetic
+gg00173,في وصف الوجبة مكتوب بدون جلوتين وهذا غلط. احذفوا هالجملة,content,ar,synthetic,train,gg00173,synthetic
+gg00174,عجزت أعطيكم رأي واضح. كل اللي أعرفه إني ما تحمست للنتيجة,vague,ar,synthetic,train,gg00174,synthetic
+gg00175,حطوا صورة العلبة الجديدة,content,ar,synthetic,train,gg00175,synthetic
+gg00176,There are two routes to the same class list. Remove the duplicate shortcut from the dashboard,structural,en,synthetic,train,gg00176,synthetic
+gg00177,رموز الوقود شكلها غير متناسق خلها بنفس سماكة الخط,cosmetic,ar,synthetic,train,gg00177,synthetic
+gg00178,مع القهوة السوداء تجيني موية ولا تحسبونها لحالها؟ بس أستفسر عن اللي عندنا,question,ar,synthetic,train,gg00178,synthetic
+gg00179,What does the asking price include? I'm trying to understand whether the broker fee is separate,question,en,synthetic,train,gg00179,synthetic
+gg00180,Add custom embroidery ordering,feature,en,synthetic,train,gg00180,synthetic
+gg00181,Let customers gift drink vouchers,feature,en,synthetic,train,gg00181,synthetic
+gg00182,حدود الخريطة خليها شفافة,cosmetic,ar,synthetic,train,gg00182,synthetic
+gg00183,Could shoppers trade in used abayas for store credit? We'd like to offer that,feature,en,synthetic,train,gg00183,synthetic
+gg00184,كل ما أختار صوص يرجعني للمنيو. خل الاختيارات الحالية كلها داخل صفحة الوجبة,structural,ar,synthetic,train,gg00184,synthetic
+gg00185,شيلوا الـ guest checkout للأدوية اللي تتطلب تحقق من الهوية,feature,mixed,synthetic,train,gg00185,synthetic
+gg00186,كل ما أطالعه أحتار أكثر,vague,ar,synthetic,train,gg00186,synthetic
+gg00187,تذكرة restricted view وش المقصود فيها؟ هل المقعد خلف عمود أو على طرف المسرح؟,question,mixed,synthetic,train,gg00187,synthetic
+gg00188,قسم بيانات الوسيط حطوه آخر صفحة العقار,structural,ar,synthetic,train,gg00188,synthetic
+gg00189,صور المطبخ هذي مو لنفس الوحدة. بدلوها بصورة المطبخ الفعلية,content,ar,synthetic,train,gg00189,synthetic
+gg00190,اربطوا الـ menu بالمخزون في الكاشير عشان يتحدث تلقائي,feature,mixed,synthetic,train,gg00190,synthetic
+gg00191,بعد الـ demo قاعد أعيد حساباتي كلها مدري وش أقول غير كذا,vague,mixed,synthetic,train,gg00191,synthetic
+gg00192,الكلام ضايع مني الصدق,vague,ar,synthetic,train,gg00192,synthetic
+gg00193,لو طلعت من المسرح وقت الاستراحة أقدر أرجع بنفس التذكرة؟ أبي أعرف سياسة الدخول,question,ar,synthetic,train,gg00193,synthetic
+gg00194,سووا خدمة بلاغ نقص الطلب,feature,ar,synthetic,train,gg00194,synthetic
+gg00195,Make the cup outline thinner,cosmetic,en,synthetic,train,gg00195,synthetic
+gg00196,نقلوا رابط ساعات العمل للفرع نفسه,structural,ar,synthetic,train,gg00196,synthetic
+gg00197,Allow recurring orders for approved prescriptions,feature,en,synthetic,train,gg00197,synthetic
+gg00198,Listings open with a long description. Bring the existing photo gallery above it,structural,en,synthetic,train,gg00198,synthetic
+gg00199,اكتبوا يحتوي على سمسم,content,ar,synthetic,train,gg00199,synthetic
+gg00200,مين يحدد وقت التجهيز؟,question,ar,synthetic,train,gg00200,synthetic
+gg00201,ضمن الـ ingredients اكتب حليب شوفان بدل حليب نباتي,content,mixed,synthetic,train,gg00201,synthetic
+gg00202,وقت التوصيل المكتوب ٢٠ دقيقة وإحنا نقول من نص ساعة لساعة. صححوا النص,content,ar,synthetic,train,gg00202,synthetic
+gg00203,فيه نافذتين تأكيد بعد اختيار الـ section. احذفوا وحدة منها,structural,mixed,synthetic,train,gg00203,synthetic
+gg00204,بتأكيد الحجز الـ confirmation screen أبي تفاصيل الفرع فوق رقم الحجز,structural,mixed,synthetic,train,gg00204,synthetic
+gg00205,لو الأكل وصل بارد المطعم يتحمل ولا شركة التوصيل؟ أسأل عن آلية الشكاوى عندنا,question,ar,synthetic,train,gg00205,synthetic
+gg00206,الخط اللي تحت التاريخ غليظ مرة خففوه,cosmetic,ar,synthetic,train,gg00206,synthetic
+gg00207,قناعتي فيه للحين ضعيفة,vague,ar,synthetic,train,gg00207,synthetic
+gg00208,Put prescription instructions above the product list,structural,en,synthetic,train,gg00208,synthetic
+gg00209,بدال السايد بار اعرضوا الـ categories بصفحة المتجر نفسها,structural,mixed,synthetic,train,gg00209,synthetic
+gg00210,زر الـ back اللي بالمحتوى انقلوه لشريط العنوان عشان مكانه ثابت,structural,mixed,synthetic,train,gg00210,synthetic
+gg00211,مب مستوعب وين رايحين به,vague,ar,synthetic,train,gg00211,synthetic
+gg00212,بيع اشتراكات الشركات ضروري,feature,ar,synthetic,train,gg00212,synthetic
+gg00213,Round the quantity control,cosmetic,en,synthetic,train,gg00213,synthetic
+gg00214,المنشفة ضمن الاشتراك ولا برسوم؟,question,ar,synthetic,train,gg00214,synthetic
+gg00215,Add group ordering via links,feature,en,synthetic,train,gg00215,synthetic
+gg00216,أتمنى إضافة تحويل ملكية التذكرة,feature,ar,synthetic,train,gg00216,synthetic
+gg00217,تفاصيل الحضور تطلع بعد صفحة الدفع التجريبية. حطوا نفس الخانات قبلها,structural,ar,synthetic,train,gg00217,synthetic
+gg00218,مؤشر الـ loading أبيه أزرق سماوي بدل البنفسجي,cosmetic,mixed,synthetic,train,gg00218,synthetic
+gg00219,أيقونة الـ cart مكانها بالهيدر مب بالقائمة الجانبية,structural,mixed,synthetic,train,gg00219,synthetic
+gg00220,لازم نضيف اشتراك سيارات شهري,feature,ar,synthetic,train,gg00220,synthetic
+gg00221,الدائرة اللي حول صورة الحلاق كبيرة واجد. صغروها بدون ما تصغرون الوجه,cosmetic,ar,synthetic,train,gg00221,synthetic
+gg00222,Fully furnished is incorrect here. It should say partially furnished,content,en,synthetic,train,gg00222,synthetic
+gg00223,This leaves me cold,vague,en,synthetic,train,gg00223,synthetic
+gg00224,الحساب حق الطاولة يختلف عن طلب البيت؟ أبي أفهم وش اللي قاعد أشوفه,question,ar,synthetic,train,gg00224,synthetic
+gg00225,أي طلب خارج نطاقنا أبي النظام يرفضه تلقائي بناء على موقع العميل,feature,ar,synthetic,train,gg00225,synthetic
+gg00226,العناية بالشعر تشمل غسيل؟,question,ar,synthetic,train,gg00226,synthetic
+gg00227,درجة الـ grind size تختلف حسب طريقة التحضير؟,question,mixed,synthetic,train,gg00227,synthetic
+gg00228,تأكيد كمية البن ما يحتاج صفحة لحاله. ادمجوه مع شاشة اختيار الكمية,structural,ar,synthetic,train,gg00228,synthetic
+gg00229,محتار وش أقول بس,vague,ar,synthetic,train,gg00229,synthetic
+gg00230,أسعار الخدمات كل واحد بصفحة لحاله ليه؟ حطوها بقائمة الخدمات نفسها,structural,ar,synthetic,train,gg00230,synthetic
+gg00231,Enable verified ticket resale,feature,en,synthetic,train,gg00231,synthetic
+gg00232,رابط شروط القيادة خلوه ضمن تفاصيل الحجز بدال القائمة الرئيسية,structural,ar,synthetic,train,gg00232,synthetic
+gg00233,الأدوية اللي تحتاج تبريد نبي لها مسار توصيل خاص. لا تروح للمندوب العادي,feature,ar,synthetic,train,gg00233,synthetic
+gg00234,وصف الحصة يقول حرق دهون فقط زيدوا عليه تحسين اللياقة,content,ar,synthetic,train,gg00234,synthetic
+gg00235,وين الـ vibe اللي كنت متصورها مدري,vague,mixed,synthetic,train,gg00235,synthetic
+gg00236,البيتزا نبيها قابلة للتقسيم بالنكهات,feature,ar,synthetic,train,gg00236,synthetic
+gg00237,اكتب الواجهة غربية,content,ar,synthetic,train,gg00237,synthetic
+gg00238,Ten years of experience in the bio is incorrect. It should be eight,content,en,synthetic,train,gg00238,synthetic
+gg00239,القماش يشف مع الشمس؟,question,ar,synthetic,train,gg00239,synthetic
+gg00240,Could we let trainers assign weekly plans? Members should record completion against each exercise,feature,en,synthetic,train,gg00240,synthetic
+gg00241,إذا الحصة فل خلو العضو يدخل بقائمة الاحتياط. إذا توفر مكان ينتقل لها بموافقته,feature,ar,synthetic,train,gg00241,synthetic
+gg00242,شريط الـ progress حق الطلب خلوه برتقالي محروق,cosmetic,mixed,synthetic,train,gg00242,synthetic
+gg00243,نوع الصك مكتوب ورقي وهو إلكتروني عدلوا البيانات,content,ar,synthetic,train,gg00243,synthetic
+gg00244,الحضور يقدر يدخل من أي بوابة الحين. أبي النظام يقبل التذكرة بس في البوابة المخصصة لها,feature,ar,synthetic,train,gg00244,synthetic
+gg00245,أيام الجمعة ميزوها بلون,cosmetic,ar,synthetic,train,gg00245,synthetic
+gg00246,وصفة الدواء من طبيب خاص تقبلها الصيدلية؟ أسأل عن نظام الصرف الحالي,question,ar,synthetic,train,gg00246,synthetic
+gg00247,منطقة الـ standing area لها أرقام أماكن ولا الحضور يوقفون وين ما يبون؟,question,mixed,synthetic,train,gg00247,synthetic
+gg00248,صعبة نمشي عليه كذا,vague,ar,synthetic,train,gg00248,synthetic
+gg00249,بعض الخدمات تحتاج حجز كرسي وجهاز بنفس الوقت. أبي النظام يمنع التعارض بينهم,feature,ar,synthetic,train,gg00249,synthetic
+gg00250,شكل مؤشر قوة القهوة مرة حاد. أبيه بتدرج ناعم من لون للون,cosmetic,ar,synthetic,train,gg00250,synthetic
+gg00251,بالمواصفات اكتب القير أوتوماتيك مو عادي,content,ar,synthetic,train,gg00251,synthetic
+gg00252,تعليمات الجرعات الموجودة خلها داخل تفاصيل المنتج بدل رابط لحالها,structural,ar,synthetic,train,gg00252,synthetic
+gg00253,في الـ disclaimer لا تقولون تشخيص نهائي اكتبوا تقييم أولي,content,mixed,synthetic,train,gg00253,synthetic
+gg00254,يحتاج نفس أطول الصدق,vague,ar,synthetic,train,gg00254,synthetic
+gg00255,المشترك لازم يقدر يسجل أوزان التمرين بنفسه,feature,ar,synthetic,train,gg00255,synthetic
+gg00256,Place allergens below the description,structural,en,synthetic,train,gg00256,synthetic
+gg00257,المصفف عندنا يحلق الذقن بعد؟,question,ar,synthetic,train,gg00257,synthetic
+gg00258,بدل يوم مفتوح اكتب تجربة يومية,content,ar,synthetic,train,gg00258,synthetic
+gg00259,عندنا طاولات فيها NFC أبيه يفتح المنيو ويسجل رقم الطاولة تلقائي,feature,mixed,synthetic,train,gg00259,synthetic
+gg00260,Rename the class to Mobility,content,en,synthetic,train,gg00260,synthetic
+gg00261,المسبح مكتوب ضمن الـ amenities وهو مافيه احذفوا الكلمة من وصف العقار,content,mixed,synthetic,train,gg00261,synthetic
+gg00262,حماسي راح عقب ما شفته,vague,ar,synthetic,train,gg00262,synthetic
+gg00263,أيقونة المساحة شكلها مسطرة مدرسة غيروا رسمتها,cosmetic,ar,synthetic,train,gg00263,synthetic
+gg00264,Do consultations include follow-ups?,question,en,synthetic,train,gg00264,synthetic
+gg00265,عندنا اشتراك أسبوعي يوصل بن للبيت. نبغى العميل يدير شحناته من التطبيق,feature,ar,synthetic,train,gg00265,synthetic
+gg00266,Use a calmer lavender accent,cosmetic,en,synthetic,train,gg00266,synthetic
+gg00267,خانة رقم الملف أبيها بإطار منقط بدل المتصل,cosmetic,ar,synthetic,train,gg00267,synthetic
+gg00268,بـ event description اكتبوا الأبواب تفتح قبل العرض بساعة بدل نص ساعة,content,mixed,synthetic,train,gg00268,synthetic
+gg00269,بحالة الحادث أبي المستأجر يرفع البلاغ وصور الضرر. يتابع حالة البلاغ من التطبيق,feature,ar,synthetic,train,gg00269,synthetic
+gg00270,تقييم الـ stylist هذا مأخوذ من تقييمات فعلية أو تجريبي؟,question,mixed,synthetic,train,gg00270,synthetic
+gg00271,اختيار مدينة الاستلام يتكرر بصفحتين. خلوه مرة وحدة في بداية المسار,structural,ar,synthetic,train,gg00271,synthetic
+gg00272,حطوا تعليمات الغسيل تحت مواصفات القماش,structural,ar,synthetic,train,gg00272,synthetic
+gg00273,نحتاج رصيد مسبق للقهوة,feature,ar,synthetic,train,gg00273,synthetic
+gg00274,الحصة كم شخص تسع؟,question,ar,synthetic,train,gg00274,synthetic
+gg00275,اكتب تطريز يدوي بالوصف,content,ar,synthetic,train,gg00275,synthetic
+gg00276,Swap in our updated clinic logo photo,content,en,synthetic,train,gg00276,synthetic
+gg00277,My gut says no. I couldn't explain why if you asked,vague,en,synthetic,train,gg00277,synthetic
+gg00278,Let's not settle just yet. I still have this nagging doubt,vague,en,synthetic,train,gg00278,synthetic
+gg00279,بالنسبة للـ overall experience ما حسيت بالحماس اللي كنت أنتظره. ما عندي اقتراح محدد,vague,mixed,synthetic,train,gg00279,synthetic
+gg00280,معلومات التأمين تحت بيانات المراجع,structural,ar,synthetic,train,gg00280,synthetic
+gg00281,Do rentals include winter tires?,question,en,synthetic,train,gg00281,synthetic
+gg00282,Is a patch test mandatory?,question,en,synthetic,train,gg00282,synthetic
+gg00283,قاعد أحاول أستوعب الـ concept وما طلعت برأي إيجابي,vague,mixed,synthetic,train,gg00283,synthetic
+gg00284,Are the seats assigned randomly?,question,en,synthetic,train,gg00284,synthetic
+gg00285,Drivers should extend an active contract remotely. Charge for the extra days automatically,feature,en,synthetic,train,gg00285,synthetic
+gg00286,بداية تشغيل التطبيق فيها splash screen بلون مو لوننا خلوها زيتي,cosmetic,mixed,synthetic,train,gg00286,synthetic
+gg00287,خطوة اختيار الجنس موجودة مرتين بالحجز. احذفوا النسخة الثانية وخلو الأولى,structural,ar,synthetic,train,gg00287,synthetic
+gg00288,بعد ما ينهي الطبيب الزيارة ينحجز موعد متابعة تلقائي نحتاج هالشي,feature,ar,synthetic,train,gg00288,synthetic
+gg00289,قدموا خدمة تسليم واستلام السيارة عند بيت العميل,feature,ar,synthetic,train,gg00289,synthetic
+gg00290,الصورة اللي للإعلان لقاعة ثانية. أبي الصورة الرسمية للمسرح الموجود عندنا,content,ar,synthetic,train,gg00290,synthetic
+gg00291,Add locker reservations for members,feature,en,synthetic,train,gg00291,synthetic
+gg00292,حط الـ help link داخل قائمة حسابي بدال شريط التنقل,structural,mixed,synthetic,train,gg00292,synthetic
+gg00293,العمولة على المشتري ولا البائع في هالعقار؟,question,ar,synthetic,train,gg00293,synthetic
+gg00294,Remove the gradient on mileage badges,cosmetic,en,synthetic,train,gg00294,synthetic
+gg00295,Less glossy service tiles,cosmetic,en,synthetic,train,gg00295,synthetic
+gg00296,مين يراجع الوصفة؟,question,ar,synthetic,train,gg00296,synthetic
+gg00297,مو متطمن له أبد,vague,ar,synthetic,train,gg00297,synthetic
+gg00298,مصدر الـ referral هنا طبيب داخل العيادة ولا أي مستشفى؟,question,mixed,synthetic,train,gg00298,synthetic
+gg00299,انقلوا الـ extras الحالية من نهاية الحجز لخطوة اختيار السيارة,structural,mixed,synthetic,train,gg00299,synthetic
+gg00300,خيارات الوقود بعد فئة السيارة,structural,ar,synthetic,train,gg00300,synthetic
+gg00301,ممكن تتيحون حجز موعد تجربة بالمحل للعميلات؟,feature,ar,synthetic,train,gg00301,synthetic
+gg00302,That generic coach headshot is not ours. Use the portrait from our photo shoot,content,en,synthetic,train,gg00302,synthetic
+gg00303,في خيارات طول العباية اكتبوا ٥٢ و٥٤ و٥٦ بس,content,ar,synthetic,train,gg00303,synthetic
+gg00304,خيار الـ continue shopping مكانه بجنب ملخص السلة بدل فوق,structural,mixed,synthetic,train,gg00304,synthetic
+gg00305,مدة حصة اليوغا بالـ duration اكتبها ٤٥ دقيقة بدل ساعة,content,mixed,synthetic,train,gg00305,synthetic
+gg00306,نقلوا خانة تعليمات الطبخ تحت الإضافات,structural,ar,synthetic,train,gg00306,synthetic
+gg00307,Are trainers certified?,question,en,synthetic,train,gg00307,synthetic
+gg00308,الطرحة اللي بالصورة مشمولة بالسعر؟,question,ar,synthetic,train,gg00308,synthetic
+gg00309,أيقونة المشط كأنها لعبة,cosmetic,ar,synthetic,train,gg00309,synthetic
+gg00310,We need appointments for recurring therapy sessions. Book the entire series in one go,feature,en,synthetic,train,gg00310,synthetic
+gg00311,Rename early bird to Presale,content,en,synthetic,train,gg00311,synthetic
+gg00312,عند التسليم أبي الـ app يقرأ عداد السيارة من صورة ويسجل القراءة بالعقد,feature,mixed,synthetic,train,gg00312,synthetic
+gg00313,هل ممكن الـ booking يقبل باقات جلسات مدفوعة مقدما؟ نبي نبيعها بالصالون,feature,mixed,synthetic,train,gg00313,synthetic
+gg00314,Can the existing rental policy sit under the quote? It's awkward to open another screen for it,structural,en,synthetic,train,gg00314,synthetic
+gg00315,لو طلع لي تنبيه صيانة وأنا مستأجر وش أسوي؟ أكلم الفرع ولا المساعدة على الطريق؟,question,ar,synthetic,train,gg00315,synthetic
+gg00316,الوقود غلط حاطين ديزل. كل سيارات هالفئة بنزين عدلوها,content,ar,synthetic,train,gg00316,synthetic
+gg00317,نوع الـ ticket الحالي مكتوب طفل. غيروا الاسم إلى ناشئ حسب مسمياتنا,content,mixed,synthetic,train,gg00317,synthetic
+gg00318,Offer refundable damage waiver packages,feature,en,synthetic,train,gg00318,synthetic
+gg00319,غيروا العنوان لسيارات اقتصادية,content,ar,synthetic,train,gg00319,synthetic
+gg00320,Use a dotted map outline,cosmetic,en,synthetic,train,gg00320,synthetic
+gg00321,Move preparation instructions before confirmation,structural,en,synthetic,train,gg00321,synthetic
+gg00322,نجوم تقييم الوجبة أبيها ذهبية,cosmetic,ar,synthetic,train,gg00322,synthetic
+gg00323,وقت تحميل السيارات يطلع spinner كبير ودي يكون أصغر,cosmetic,mixed,synthetic,train,gg00323,synthetic
+gg00324,مبلغ الـ excess ينطبق على كل أنواع الحوادث ولا نوع محدد؟,question,mixed,synthetic,train,gg00324,synthetic
+gg00325,مين يتحمل قيمة البنزين إذا رجعت السيارة ناقصة؟,question,ar,synthetic,train,gg00325,synthetic
+gg00326,Write the storage instructions in English,content,en,synthetic,train,gg00326,synthetic
+gg00327,Move the venue details below the event description,structural,en,synthetic,train,gg00327,synthetic
+gg00328,عند تسجيل الدخول نبي الـ app يحسب ساعات عمل المدربين تلقائيا,feature,mixed,synthetic,train,gg00328,synthetic
+gg00329,البن ينباع بالجرام؟,question,ar,synthetic,train,gg00329,synthetic
+gg00330,نحتاج فرز الحالات المستعجلة,feature,ar,synthetic,train,gg00330,synthetic
+gg00331,Who can access the appointment notes? I'm checking our privacy arrangements,question,en,synthetic,train,gg00331,synthetic
+gg00332,اسم الجهاز في صفحة العيادة مكتوب غلط. المفروض أشعة بانورامية,content,ar,synthetic,train,gg00332,synthetic
+gg00333,أحس الـ result محبط شوي ولا عندي شي معين أشرحه,vague,mixed,synthetic,train,gg00333,synthetic
+gg00334,شيلوا إمكانية تغيير الحلاق بعد التأكيد,feature,ar,synthetic,train,gg00334,synthetic
+gg00335,خيارات الـ color سموها رملي وكستنائي بدل فاتح وغامق,content,mixed,synthetic,train,gg00335,synthetic
+gg00336,Could the sold ribbon be diagonal instead? The position is fine,cosmetic,en,synthetic,train,gg00336,synthetic
+gg00337,النتائج تطلع بصفحة والفلاتر بصفحة ثانية. خلي الفلاتر الحالية بلوحة جانبية بنفس النتائج,structural,ar,synthetic,train,gg00337,synthetic
+gg00338,Show the trunk with luggage in it instead,content,en,synthetic,train,gg00338,synthetic
+gg00339,حسافة توقعت أتحمس,vague,ar,synthetic,train,gg00339,synthetic
+gg00340,Enable online insurance eligibility checks,feature,en,synthetic,train,gg00340,synthetic
+gg00341,صورة خدمة الأطفال أبيها لقصّة طفل بدل الرجل الكبير,content,ar,synthetic,train,gg00341,synthetic
+gg00342,يقدر المريض يوقع نموذج الموافقة من جواله؟ نبيه يحفظ التوقيع مع الموعد,feature,ar,synthetic,train,gg00342,synthetic
+gg00343,شيل الـ modal اللي يكرر ملخص الفلاتر بعد تطبيقها بس,structural,mixed,synthetic,train,gg00343,synthetic
+gg00344,تفويض القيادة وش المقصود فيه؟,question,ar,synthetic,train,gg00344,synthetic
+gg00345,عندي تحفظ عام على الـ current version مب قادر أصيغه,vague,mixed,synthetic,train,gg00345,synthetic
+gg00346,Make dosage headings italic,cosmetic,en,synthetic,train,gg00346,synthetic
+gg00347,خلو خلفية شعار المحمصة دائرية. الحين شكلها مربع ناشز,cosmetic,ar,synthetic,train,gg00347,synthetic
+gg00348,Drying instructions are wrong. Replace tumble dry with air dry only,content,en,synthetic,train,gg00348,synthetic
+gg00349,المستحضرات تحت العناية بالبشرة,structural,ar,synthetic,train,gg00349,synthetic
+gg00350,المنتج اللي عليه علامة generic وش المقصود فيها؟ هل هو بديل بنفس المادة الفعالة؟,question,mixed,synthetic,train,gg00350,synthetic
+gg00351,شكل أيقونة المسرح مليان تفاصيل. أبي رسمة بسيطة بخط واحد,cosmetic,ar,synthetic,train,gg00351,synthetic
+gg00352,الماركات آخر التصنيفات,structural,ar,synthetic,train,gg00352,synthetic
+gg00353,Starting to have second thoughts,vague,en,synthetic,train,gg00353,synthetic
+gg00354,داخل صفحة الطلب قدم الـ order details على الـ receipt,structural,mixed,synthetic,train,gg00354,synthetic
+gg00355,وش يعني رقم الإحالة؟,question,ar,synthetic,train,gg00355,synthetic
+gg00356,عدد الأقراص في الـ product description صححوه إلى عشرين بدل ثلاثين,content,mixed,synthetic,train,gg00356,synthetic
+gg00357,Do accessories come separately?,question,en,synthetic,train,gg00357,synthetic
+gg00358,تأخرت عشر دقايق عن دوري يروح الموعد؟ وش السياسة المتبعة عندنا حاليا؟,question,ar,synthetic,train,gg00358,synthetic
+gg00359,الفعالية مكتوب إنها الخميس والصحيح الأربعاء عدلوا التاريخ المكتوب,content,ar,synthetic,train,gg00359,synthetic

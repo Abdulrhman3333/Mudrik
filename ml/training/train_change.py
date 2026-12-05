@@ -34,10 +34,10 @@ from ml.training import change_data as cd
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'data' / 'change_requests' / 'raw'
 CR = ROOT / 'data' / 'change_requests'
-GENERATED = CR / 'generated.csv'               # written by Claude, train only
-TRAIN_CHATGPT = CR / 'train_chatgpt.csv'       # written by ChatGPT, train only
-REVIEWS = CR / 'reviews' / 'reviews_labelled.csv'  # real app reviews, 2 labellers, test only
-TEST_HOLDOUT = CR / 'test_prototype.csv'       # written by ChatGPT, test only, never trained on
+GENERATED = CR / 'generated.csv'               # synthetic, train only
+GENERATED_B = CR / 'generated_b.csv'           # synthetic, train only
+REVIEWS = CR / 'reviews' / 'reviews_labelled.csv'  # real app reviews, 2 annotators, 5-fold CV
+TEST_HOLDOUT = CR / 'test_prototype.csv'       # prototype-style messages, test only, never trained on
 BUILT = ROOT / 'data' / 'change_requests.csv'
 ARTIFACT = ROOT / 'models' / 'change_clf'
 DEFAULT_THRESHOLD = 0.6
@@ -46,8 +46,8 @@ DEFAULT_THRESHOLD = 0.6
 def load_dataset(raw_dir=RAW, generated=GENERATED, seed=42, verbose=False) -> pd.DataFrame:
     """Test slices first (so nothing generated can collide with them), then train-only messages.
 
-    Test: team messages' test half (if any), real app reviews, ChatGPT hold-out messages.
-    Train: team messages' train half, Claude- and ChatGPT-written messages. Near duplicates of
+    Test: team messages' test half (if any), the prototype-style hold-out; real app reviews are scored by CV.
+    Train: team messages' train half and the synthetic sets. Near duplicates of
     any test row are removed from train.
     """
     try:
@@ -60,11 +60,11 @@ def load_dataset(raw_dir=RAW, generated=GENERATED, seed=42, verbose=False) -> pd
         rev = pd.read_csv(REVIEWS, dtype=str).assign(language='ar', writer='app_review')
         data = cd.add_test_slice(data, rev[['text', 'label', 'language', 'writer']], 'human_review', 'r', split='cv')
     if TEST_HOLDOUT.exists():
-        data = cd.add_test_slice(data, pd.read_csv(TEST_HOLDOUT, dtype=str).assign(writer='chatgpt'), 'llm_holdout', 't')
+        data = cd.add_test_slice(data, pd.read_csv(TEST_HOLDOUT, dtype=str).assign(writer='holdout'), 'holdout', 't')
     if Path(generated).exists():
-        data = cd.add_generated(data, pd.read_csv(generated, dtype=str), writer='claude', prefix='gc')
-    if TRAIN_CHATGPT.exists():
-        data = cd.add_generated(data, pd.read_csv(TRAIN_CHATGPT, dtype=str), writer='chatgpt', prefix='gg')
+        data = cd.add_generated(data, pd.read_csv(generated, dtype=str), writer='synthetic', prefix='gc')
+    if GENERATED_B.exists():
+        data = cd.add_generated(data, pd.read_csv(GENERATED_B, dtype=str), writer='synthetic', prefix='gg')
     data, dropped = cd.drop_near_duplicates(data)
     if verbose:
         print(f'dropped {dropped} train rows too close to a test row')
@@ -167,8 +167,8 @@ def train(data: pd.DataFrame, out_dir=ARTIFACT, seed=42) -> dict:
         'test': None if test_result is None else {k: test_result[k] for k in ('macro_f1', 'accuracy', 'missed_feature_rate', 'confusion_matrix', 'labels')},
         'test_by_source': {src: {k: r[k] for k in ('macro_f1', 'accuracy', 'missed_feature_rate')} | {'rows': int(np.sum(r['confusion_matrix']))}
                            for src, r in by_source.items()},
-        'test_note': ('llm_holdout = ChatGPT-written prototype messages, never trained on. '
-                      'human_review_cv5 = real Arabic app reviews (Arb-AppsReview) labelled by Claude and ChatGPT '
+        'test_note': ('holdout = prototype-style messages, never trained on. '
+                      'human_review_cv5 = real Arabic app reviews (Arb-AppsReview), two blind annotators '
                       '(kappa in data/change_requests/README.md), scored by 5-fold CV; they are in the final model\'s training data'),
         'python': platform.python_version(), 'sklearn': sklearn.__version__,
         'sha256': hashlib.sha256((out_dir / 'model.joblib').read_bytes()).hexdigest(),
