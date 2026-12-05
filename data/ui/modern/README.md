@@ -42,5 +42,10 @@ Dropped VINS classes: BackgroundImage, UpperTaskBar (phone status bar), Drawer, 
 - **Toggle:** switch, checkbox or radio button.
 - Skip anything smaller than about 4 px at 1440 px width; skip keyboards and system popups.
 
+## Result (5 Dec 2026, Colab run)
+- VINS iPhone test: **1,207 screens**; VINS new Android: 629 train / 111 val. 32,050 boxes kept, 2,301 dropped (dropped classes). All 1,947 label files pass validation.
+- Visual check: boxes sit on the real buttons, images, text and inputs; no shifted boxes seen on the 6 sampled screens.
+- Export: `MyDrive/mudrik_data/ui/yolo_modern12.zip` (shootix Drive).
+
 ## Done when
 `yolo_modern12.zip` (VINS iPhone test) is exported and validated. Results on it are reported separately from the RICO test in 4.1.
