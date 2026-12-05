@@ -111,6 +111,64 @@ def index_view_hierarchy(json_path: Path) -> tuple[list[int], dict[str, list[int
     return root["bounds"], nodes
 
 
+# Android classes that mean "search bar" or "tab bar". CLAY has no label for either, but RICO's
+# view hierarchy keeps each node's class and its framework ancestors, so subclasses match too.
+SEARCH_CLASSES = ("SearchView",)
+TAB_CLASSES = ("TabLayout", "TabWidget", "PagerSlidingTabStrip", "SlidingTabLayout", "PagerTabStrip")
+EDIT_CLASSES = ("EditText", "AutoCompleteTextView")
+
+
+def _names(node: dict) -> list[str]:
+    """The node's class plus its ancestors, short names only (android.widget.SearchView -> SearchView)."""
+    full = [node.get("class") or ""] + list(node.get("ancestors") or [])
+    return [n.rsplit(".", 1)[-1] for n in full if n]
+
+
+def _has(names: list[str], wanted: tuple[str, ...]) -> bool:
+    return any(n.endswith(w) for n in names for w in wanted)
+
+
+def mine_tab_search(json_path: Path) -> dict[str, tuple[str, list[int]]]:
+    """{pointer: (class, bounds)} for SearchBar and TabBar nodes found by Android class name.
+
+    Pointers of text fields *inside* a mined search bar are returned as ("_inside_search", bounds)
+    so their CLAY TextInput box can be dropped (one bar, one label).
+
+    SearchBar: a SearchView, or an EditText whose id, text or description says "search"
+    (an EditText inside a SearchView is skipped, the SearchView box is kept).
+    TabBar: TabLayout and similar (nested tab nodes inside one tab bar are skipped).
+    Only visible nodes with a plausible bar shape are kept (wide and not tall).
+    """
+    data = json.loads(Path(json_path).read_text(encoding="utf-8"))
+    root = data["activity"]["root"]
+    rw, rh = root["bounds"][2] - root["bounds"][0], root["bounds"][3] - root["bounds"][1]
+    found: dict[str, tuple[str, list[int]]] = {}
+    stack = [(root, None)]
+    while stack:
+        node, inside = stack.pop()
+        if not node:
+            continue
+        names, b = _names(node), node.get("bounds")
+        cls = None
+        if not inside and node.get("visible-to-user", True) and b and node.get("pointer"):
+            words = " ".join(str(node.get(k) or "") for k in ("resource-id", "text", "content-desc")).lower()
+            if _has(names, SEARCH_CLASSES) or (_has(names, EDIT_CLASSES) and "search" in words):
+                cls = "SearchBar"
+            elif _has(names, TAB_CLASSES):
+                cls = "TabBar"
+            if cls:
+                w, h = b[2] - b[0], b[3] - b[1]
+                if w <= 0 or h <= 0 or w < 0.3 * rw or h > 0.15 * max(rh, 1):
+                    cls = None  # not bar-shaped: an icon-only search button or a full-page tab host
+                else:
+                    found[node["pointer"]] = (cls, b)
+        if inside == "SearchBar" and node.get("pointer") and _has(names, EDIT_CLASSES):
+            found.setdefault(node["pointer"], ("_inside_search", b))
+        for child in node.get("children") or []:
+            stack.append((child, inside or cls))
+    return found
+
+
 VH_SHORT_SIDE = 1440  # RICO view-hierarchy coordinates: short side of the screen in pixels
 
 
@@ -122,7 +180,7 @@ def screen_space(image_size: tuple[int, int]) -> tuple[float, float]:
 
 
 def screen_to_yolo(labels: pd.DataFrame, json_path: Path, image_size: tuple[int, int],
-                   min_rel: float = 0.003) -> tuple[list[str], dict]:
+                   min_rel: float = 0.003, mined: dict | None = None) -> tuple[list[str], dict]:
     """YOLO label lines for one screen plus match stats.
 
     ``labels`` holds that screen's CLAY rows with ``node_id`` and ``mudrik_class``;
@@ -133,10 +191,27 @@ def screen_to_yolo(labels: pd.DataFrame, json_path: Path, image_size: tuple[int,
     rw, rh = screen_space(image_size)
     rx1, ry1, rx2, ry2 = 0, 0, rw, rh
     lines, stats = [], Counter()
+    mined = mined or {}
+    rows = []
     for node_id, cls in labels[["node_id", "mudrik_class"]].itertuples(index=False):
+        tag = mined.get(node_id, (None,))[0]
+        if tag == "_inside_search":
+            if isinstance(cls, str):
+                stats["dropped_inside_search"] += 1  # text field inside a search bar: one bar, one label
+            continue
+        if tag in ("SearchBar", "TabBar") and (not isinstance(cls, str) or (cls == "TextInput" and tag == "SearchBar")):
+            cls = tag  # CLAY's TextInput becomes SearchBar; an unlabelled tab bar gets labelled
+            stats[f"mined_{tag}"] += 1
+        rows.append((node_id, cls))
+    labelled = {pid for pid, _ in rows}
+    for pid, (tag, _) in mined.items():
+        if tag in ("SearchBar", "TabBar") and pid not in labelled:
+            rows.append((pid, tag))  # node CLAY never mentioned
+            stats[f"mined_{tag}"] += 1
+    for node_id, cls in rows:
         if not isinstance(cls, str):
             continue
-        bounds = nodes.get(node_id)
+        bounds = nodes.get(node_id) or (mined[node_id][1] if node_id in mined else None)
         if bounds is None:
             stats["unmatched"] += 1
             continue
@@ -154,7 +229,7 @@ def screen_to_yolo(labels: pd.DataFrame, json_path: Path, image_size: tuple[int,
 
 def export_yolo(clay: pd.DataFrame, splits: dict[int, str], rico_dir: Path, out_dir: Path,
                 apps: pd.DataFrame | None = None, max_side: int = 960, limit: int | None = None,
-                seed: int = 42) -> pd.DataFrame:
+                seed: int = 42, mine: bool = False) -> pd.DataFrame:
     """Write images/ and labels/ per split plus data.yaml; return the manifest.
 
     Never touches the source folder. Images are downscaled so the longest side is at
@@ -178,7 +253,7 @@ def export_yolo(clay: pd.DataFrame, splits: dict[int, str], rico_dir: Path, out_
             continue
         try:
             img = Image.open(img_src).convert("RGB")
-            lines, stats = screen_to_yolo(group, js, img.size)
+            lines, stats = screen_to_yolo(group, js, img.size, mined=mine_tab_search(js) if mine else None)
         except Exception:  # truncated or corrupt source file: skip and count it
             totals["corrupt"] += 1
             continue
@@ -193,7 +268,7 @@ def export_yolo(clay: pd.DataFrame, splits: dict[int, str], rico_dir: Path, out_
         rows.append({"app_id": app_of.get(sid, ""), "screen_id": sid,
                      "image_path": img_out.relative_to(out_dir).as_posix(),
                      "annotation_path": lbl_out.relative_to(out_dir).as_posix(),
-                     "source": "clay+rico", "split": split, "n_boxes": len(lines)})
+                     "source": "clay+rico+mined" if mine else "clay+rico", "split": split, "n_boxes": len(lines)})
     print("export totals:", dict(totals))
     if not rows:
         raise FileNotFoundError(f"No screen had both <id>.jpg and <id>.json in {rico_dir}; "
