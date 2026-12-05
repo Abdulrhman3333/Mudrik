@@ -54,3 +54,14 @@ def test_export_keeps_iphone_as_test_and_skips_rico(tmp_path):
     assert report['label_files'] == 11 and 'out_of_range' not in report and 'bad_class_id' not in report
     toggles = (out / 'labels' / 'test' / 'vins_iphone_ip1.txt').read_text().split('\n')[1]
     assert toggles.startswith(f'{CLASS_NAMES.index("Toggle")} ')
+
+
+def test_macos_zip_junk_is_ignored(tmp_path):
+    vins = tmp_path / 'All Dataset'
+    make_screen(vins / 'iphone', 'ip1', [('Text', (10, 10, 50, 30))])
+    junk = tmp_path / '__MACOSX' / 'All Dataset' / 'iphone' / 'Annotations'
+    junk.mkdir(parents=True)
+    (junk / '._ip1.xml').write_bytes(b'\x00\x05\x16\x07 not xml')
+    (vins / 'iphone' / 'Annotations' / '._ip1.xml').write_bytes(b'\x00\x05\x16\x07')
+    screens = pm.find_vins(tmp_path)
+    assert len(screens) == 1 and screens.iloc[0]['stem'] == 'ip1'
