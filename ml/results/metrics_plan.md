@@ -2,7 +2,7 @@
 
 One **primary metric** per model decides "better or worse". Secondary metrics explain why. Every model is compared to a baseline on a test set it never trained on. Code: `ml/metrics.py`; results go into `ml/results/results.csv` with `append_result`.
 
-**Status: proposed by Omar, needs team agreement** (tick in the group chat, then mark agreed here).
+**Status: confirmed by Omar (M3) on 5 Dec 2026.** Teammates: raise any change by PR.
 
 ## Models
 | Task | Model | Primary metric | Also report | Baseline to beat | Test set | Starting target |
