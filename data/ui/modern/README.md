@@ -1,2 +1,40 @@
-# M3 with M2 · 2.5
-Approximately 50 fine-tuning and 100 held-out modern screenshots; split by app and keep modern test frozen. Record source/permission. Annotate in CVAT/Roboflow using the same class order as data/ui/README.md. Store locally under data/ui/modern/images and labels (ignored). Document box rules and manifest.
+# 2.5 Modern screenshots
+
+Images, labels and exports are **not in Git**. Notebook: `ml/notebooks/modern_ui.ipynb`. Conversion code: `ml/training/prepare_modern.py` (tested in `ml/tests/test_prepare_modern.py`).
+
+## Sources
+| Source | Licence | Screens | Used as |
+|---|---|---|---|
+| VINS iPhone (Bunian et al., CHI 2021, github.com/sbunian/VINS) | Repo Apache 2.0; cite the paper | ~1,200 | **Modern test set**, never trained on |
+| VINS new Android | same | ~740 | Optional fine-tuning (train 85% / val 15%) |
+| VINS from RICO, design sites, wireframes | same | ~2,860 | Not used: RICO overlaps CLAY training; the rest are not real app screens |
+| Hand-labelled modern set | Our screenshots; each source in `sources.csv` | ~40 (planned) | Test for the 6 classes VINS lacks |
+| Roboflow "App Elements", "UI element detection" | CC BY 4.0 | | Not used yet. Classes are noisy (75 short-video app classes; many numeric junk classes). Training only, after a 20-image review per class. Never test. |
+
+## Class coverage
+| Our class | VINS class | In VINS? |
+|---|---|---|
+| Button | TextButton | yes |
+| TextInput | EditText | yes |
+| Image | Image | yes |
+| Icon | Icon | yes |
+| Text | Text | yes |
+| Toggle | Switch, CheckedTextView | yes |
+| AppBar, BottomNav, TabBar, ListItem, Card, SearchBar | none | **no**: hand-labelled set only |
+
+Dropped VINS classes: BackgroundImage, UpperTaskBar (phone status bar), Drawer, Modal, PageIndicator, Spinner. Any other VINS class stops the export until someone maps or drops it.
+
+## Box rules for hand labelling
+- Use **exactly** our 12 class names in Roboflow. The notebook remaps Roboflow's alphabetical ids to our fixed order.
+- **Button:** the whole tappable area, including its icon and text. Do not also box the text inside it.
+- **Icon:** a standalone pictogram that is not inside a button.
+- **Text:** one box per text block (a title, a paragraph), not per word.
+- **AppBar:** the top bar of the app (title, back, actions). Not the phone's status bar (clock, battery).
+- **BottomNav:** the bottom bar with 3 to 5 destinations. **TabBar:** tabs inside the page (e.g. "Menu | Reviews").
+- **SearchBar:** the input field with a search icon. A search *icon* alone is an Icon.
+- **Card:** a bordered or raised container grouping content. **ListItem:** one row of a list. A card inside a list is a Card.
+- **Toggle:** switch, checkbox or radio button.
+- Skip anything smaller than about 4 px at 1440 px width; skip keyboards and system popups.
+
+## Done when
+`yolo_modern12.zip` (VINS iPhone test) is exported and validated. Results on it are reported separately from the RICO test in 4.1.
