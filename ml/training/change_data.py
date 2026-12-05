@@ -126,7 +126,7 @@ def add_synthetic(data: pd.DataFrame, synthetic: pd.DataFrame) -> pd.DataFrame:
     return out[~out['id'].isin(rows.loc[leaked, 'id'])].reset_index(drop=True)
 
 
-def add_generated(data: pd.DataFrame, generated: pd.DataFrame) -> pd.DataFrame:
+def add_generated(data: pd.DataFrame, generated: pd.DataFrame, writer: str = 'llm', prefix: str = 'g') -> pd.DataFrame:
     """Append stand-alone synthetic messages (no human parent): train only, each its own group.
 
     Rows that repeat a test message are dropped, so synthetic text can never leak into test.
@@ -135,7 +135,7 @@ def add_generated(data: pd.DataFrame, generated: pd.DataFrame) -> pd.DataFrame:
     for col in ('text', 'label', 'language'):
         gen[col] = gen[col].astype(str).str.strip()
     gen['label'], gen['language'] = gen['label'].str.lower(), gen['language'].str.lower()
-    gen['writer'] = 'llm'
+    gen['writer'] = writer
     issues = problems_in(gen)
     if issues:
         raise ValueError('fix these generated rows first:\n' + '\n'.join(issues[:20]))
@@ -143,23 +143,69 @@ def add_generated(data: pd.DataFrame, generated: pd.DataFrame) -> pd.DataFrame:
     seen = set(data['text'].map(normalize))
     keep = [k not in test_keys and k not in seen for k in gen['text'].map(normalize)]
     gen = gen[keep].drop_duplicates('text').reset_index(drop=True)
-    ids = [f'g{i:05d}' for i in range(len(gen))]
+    ids = [f'{prefix}{i:05d}' for i in range(len(gen))]
     rows = pd.DataFrame({'id': ids, 'text': gen['text'], 'label': gen['label'], 'language': gen['language'],
-                         'source': 'synthetic', 'split': 'train', 'group_id': ids, 'writer': 'llm'})
+                         'source': 'synthetic', 'split': 'train', 'group_id': ids, 'writer': writer})
     return pd.concat([data, rows], ignore_index=True)
+
+
+TEST_SOURCES = ('human', 'human_review', 'llm_holdout')
+
+
+def add_test_slice(data: pd.DataFrame, frame: pd.DataFrame, source: str, prefix: str, split: str = 'test') -> pd.DataFrame:
+    """Append a held-out slice. Each row is its own group.
+
+    split 'test': never trained on. split 'cv': scored by k-fold cross-validation (each fold is
+    predicted by a model that never saw it) and used for training the final model.
+
+    source 'human_review': real app reviews relabelled into the 6 classes (two labellers, adjudicated).
+    source 'llm_holdout': messages written by a different LLM than the training data, test only.
+    """
+    df = frame.copy()
+    for col in ('text', 'label', 'language'):
+        df[col] = df[col].astype(str).str.strip()
+    df['label'], df['language'] = df['label'].str.lower(), df['language'].str.lower()
+    df['writer'] = frame['writer'] if 'writer' in frame else source
+    issues = problems_in(df)
+    if issues:
+        raise ValueError(f'fix these {source} rows first:\n' + '\n'.join(issues[:20]))
+    seen = set(data['text'].map(normalize))
+    df = df[~df['text'].map(normalize).isin(seen)].drop_duplicates('text').reset_index(drop=True)
+    ids = [f'{prefix}{i:04d}' for i in range(len(df))]
+    rows = pd.DataFrame({'id': ids, 'text': df['text'], 'label': df['label'], 'language': df['language'],
+                         'source': source, 'split': split, 'group_id': ids, 'writer': df['writer']})
+    return pd.concat([data, rows], ignore_index=True)
+
+
+def drop_near_duplicates(data: pd.DataFrame, threshold: float = 0.85) -> tuple[pd.DataFrame, int]:
+    """Remove train rows whose character n-gram cosine to any test row is >= threshold.
+
+    Exact duplicates are caught by normalize(); this also catches the same sentence with one word changed.
+    """
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    train, test = data[data['split'] == 'train'], data[data['split'] != 'train']
+    if train.empty or test.empty:
+        return data, 0
+    vec = TfidfVectorizer(analyzer='char_wb', ngram_range=(3, 5)).fit(data['text'])
+    sim = (vec.transform(train['text']) @ vec.transform(test['text']).T).max(axis=1).toarray().ravel()
+    drop = train.index[sim >= threshold]
+    return data.drop(index=drop).reset_index(drop=True), int(len(drop))
 
 
 def audit(data: pd.DataFrame) -> dict:
     """Leakage and balance checks for the final file. Every *_leak value must be 0."""
     groups = data.groupby('group_id')['split'].nunique()
     keys = data.assign(key=data['text'].map(normalize)).groupby('key')['split'].nunique()
-    test = data[data['split'] == 'test']
+    test = data[data['split'] != 'train']
     return {
         'rows': int(len(data)),
         'group_leak': int((groups > 1).sum()),
         'duplicate_text_leak': int((keys > 1).sum()),
-        'non_human_in_test': int((test['source'] != 'human').sum()),
-        'test_rows': int(len(test)),
-        'synthetic_share_of_train': float((data.loc[data['split'] == 'train', 'source'] != 'human').mean()),
+        'train_sources_in_test': int((~test['source'].isin(TEST_SOURCES)).sum()),
+        'test_rows_by_source': test['source'].value_counts().to_dict(),
+        'test_rows': int((data['split'] == 'test').sum()),
+        'cv_rows': int((data['split'] == 'cv').sum()),
+        'synthetic_share_of_train': float((data.loc[data['split'] == 'train', 'source'] == 'synthetic').mean()),
+        'train_rows_by_writer': data.loc[data['split'] == 'train', 'writer'].value_counts().to_dict(),
         'labels_by_split': data.groupby(['split', 'label']).size().unstack(fill_value=0).to_dict('index'),
     }

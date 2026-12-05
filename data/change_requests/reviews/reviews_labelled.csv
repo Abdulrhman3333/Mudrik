@@ -1,0 +1,178 @@
+id,text,label_a,label_b,label,adjudicated,source
+R001,تطبيق سيء,vague,vague,vague,False,arb_appsreview
+R002,اتمنى إضافة ايقونة لعيادة السكري وصرف الدواء...,feature,feature,feature,False,arb_appsreview
+R003,سيئ جدا... وهذا المتوقع...,vague,vague,vague,False,arb_appsreview
+R004,نرجو اضافه أصحاب الزياره,feature,feature,feature,False,arb_appsreview
+R005,لماذا لا يدعم التطبيق ساعات اليد الرياضية؟ انا مجبور الان حمل الجوال في جيبي لكي يحسب الخطوات,feature,feature,feature,False,arb_appsreview
+R006,يعيب البرنامج بان الرساله التي تظهر بعد انتها الحجر تحجب الصفحه الرئيسية للبرنامج واذا احتجت مساعده لا يمكن تخطيها,structural,structural,structural,False,arb_appsreview
+R007,ايش معنى كود الدعوه ابي اعرف الحين,question,question,question,False,arb_appsreview
+R008,سيء ويحتاج لتطوير,vague,vague,vague,False,arb_appsreview
+R009,عيادة الأمراض المزمنة لا يمكن حجزها من هنا. أرجوا إضافتها وتيسير أمور المرضى.,feature,feature,feature,False,arb_appsreview
+R010,ممتاز لكن لا يوجد ايقونة تحديث,structural,feature,structural,True,arb_appsreview
+R011,تطبيق جميل ومريح لك يحتاج للتطوير بوضع ايقونه تنبيه او ارسال رساله للشخص صاحب الموعد عند غياب او عدم وجود الطبيب تخبره بذلك كي لا يأتي ويتفاجأ بعدم وجود الطبيب,feature,feature,feature,False,arb_appsreview
+R012,ممتاز ونتمنى زيادة الوقت بنصف ساعة على الأقل,feature,feature,feature,False,arb_appsreview
+R013,حجزة موعد ولكن جاتني رساله الموعد بلانقليزي مع اننا دوله عربيه واخترت التطبيق باللغة العربيه 🙃,content,content,content,False,arb_appsreview
+R014,ممتاز واستجابه سريعه ..لاكن اذا خلصت الجلسه ما تستطيع تصفحها لاحقا ..,feature,feature,feature,False,arb_appsreview
+R015,يجب إضافة المستشفيات والعيادات الخارجية,feature,feature,feature,False,arb_appsreview
+R016,تطبيق رائع نشكر القائمين عليه . نرجو اضافة حجز للانتظار,feature,feature,feature,False,arb_appsreview
+R017,التطبيق جيد ولكن يجب إضافة التنقل من منطقه إلى منطقه سواء للعمل أو للظروف العائليه أو الحالات الإنسانية الطارئه,feature,feature,feature,False,arb_appsreview
+R018,يا ريت يكون فيه مجال لرقم الحدود,feature,feature,feature,False,arb_appsreview
+R019,كيف أضيف خادمه في اعتمرنا,question,question,question,False,arb_appsreview
+R020,اتمنى استخدام تقنية GPS بدلا عن البلوتوث لجودة الخدمة اكثر,feature,feature,feature,False,arb_appsreview
+R021,تطبيق سي جدا جدا جدا.. مصطلحات انجليزي ومثلي لا يفهمها..المفروض التطبيق بالعربي.التطبيق بحاجة الى علاج7,content,content,content,False,arb_appsreview
+R022,تطبيق ممتاز ويختصر علينا كثرة التطبيقات ونتمنى اضافة بيانات اعتمرنا في تطبيق توكلنا شكرا للعاملين عليه يستحق اقصى نجوم دون تردد,feature,feature,feature,False,arb_appsreview
+R023,ممتاز بس ياليت يتم تسهيل عملية الدخول وليس عن طريق أبشر كل مرة الدخول عن طريق البصمة لم تفعل بالشكل المطلوب,feature,feature,feature,False,arb_appsreview
+R024,لايوجد ف التطبيق ايقونة اضافة الزوجة؟,feature,feature,feature,False,arb_appsreview
+R025,سيء ومعقد وباللغة الإنجليزية,content,content,content,False,arb_appsreview
+R026,رائع ويحتاج مزيد من التحسين... لكن بشكل عام رائع ونحن راضين,vague,vague,vague,False,arb_appsreview
+R027,تطبيق ممتاز لكن عانيت في بداية التسجيل لكون الخط عريض فيحسن التنبيه بتقليل حجم الخط عند التسجليل ثم إعادته بعده,cosmetic,cosmetic,cosmetic,False,arb_appsreview
+R028,جميل ونسأل الله التوفيق للقائمين على هذا العمل واتمنى توفير ايقونة تحديث بيانات المواطن لتغيير الجوال وطرق التواصل,feature,feature,feature,False,arb_appsreview
+R029,ارجو اضافه خانه التصاريح بين المناطق ولتكن عن طريق التطبيق وليس عن طريق الرابط ..,feature,feature,feature,False,arb_appsreview
+R030,ممتاز ويحتاج زيادة في اختيار صلة القرابة وتحديث لاسماء العائلة,content,content,content,False,arb_appsreview
+R031,عيادات الأسنان لايوجد فيها مواعيد ابدا هل هي مغلقة ؟,question,question,question,False,arb_appsreview
+R032,سيئ جدا وغير مرتب,structural,structural,structural,False,arb_appsreview
+R033,التطبيق سيء جداً جداً,vague,vague,vague,False,arb_appsreview
+R034,التطبيق جيد لكن لو يكون فيه إمكانية الإلغاء,feature,feature,feature,False,arb_appsreview
+R035,برنامج متعب ٤احيانا,vague,vague,vague,False,arb_appsreview
+R036,معقد جداً بشكل عام,vague,vague,vague,False,arb_appsreview
+R037,في ملاحظة بسيطة في صفحة البداية يا ريت يكون أيقونة الدخول تكون بارزة وواضحة ، بشكل عام التطبيق ممتاز,cosmetic,cosmetic,cosmetic,False,arb_appsreview
+R038,اتمنى اضافة. عيادة الجلدية جزاكم الله خير,feature,feature,feature,False,arb_appsreview
+R039,ممتاز ويحتاج إضافة بقية التصاريح كازيارة الوالدين والمشي عاجلا وشكر اااا,feature,feature,feature,False,arb_appsreview
+R040,هل يعمل خارج السعودية ؟,question,question,question,False,arb_appsreview
+R041,كيف اتواصل مع الدعم الفني,question,question,question,False,arb_appsreview
+R042,ما استفدت منه اتمنى تخلونه يعلمنا اللي جنبه أنه فيه شيء,feature,feature,feature,False,arb_appsreview
+R043,للأسف باللغة الإنجليزية مقدر اسجل بياناتي المفروض التطبيق منذ بدايته الي نهاية عربي ماهو كل الناس تعرف انجليزي,content,content,content,False,arb_appsreview
+R044,تطبيق فوق الممتاز اقترح اضافة خدمة مراقب تحركات الابناء ومعرفة الابوين بذلك وشكرا,feature,feature,feature,False,arb_appsreview
+R045,كيف أطلع تصريح للزوجة برجاء الإفادة,question,question,question,False,arb_appsreview
+R046,فكرة جميلة ،،، واتمنى يكون فيه تحديث يربط التطبيق الجوال بالساعة الذكية .,feature,feature,feature,False,arb_appsreview
+R047,لايمكن تسجيل الدخول . ولا محاولة استعادة كلمة المرور. ارجو إضافة ايقونه لإلغاء التصريح,feature,feature,feature,False,arb_appsreview
+R048,لو يضاف ايضا الى التطبيق الملف الصحي للمريض يكون ممتاز جدا بحيث كل مصاب تكون محدده نسبه الخطوره لديه خصوصا من لديهم امراض مزمنه,feature,feature,feature,False,arb_appsreview
+R049,خدمة جميلة ومريحة اتمنى اظافة المستشفيات لتكتمل المنظومة الرقمية,feature,feature,feature,False,arb_appsreview
+R050,متى يبدأ البرنامج بالعمل,question,question,question,False,arb_appsreview
+R051,التطبيق ممتاز ارجو تفعيله مع تطبيق صحتي,feature,feature,feature,False,arb_appsreview
+R052,يبدو جيدا ولكن أتمنى إضافة إمكانية السفر بين مناطق المملكة خاصة إن الشخص سيكون بمفرده وإذا سمح له بمرافق فهو شيء جميل شكرا,feature,feature,feature,False,arb_appsreview
+R053,خدمه حلوة ياليت يكون في تصاريح تنقل بين المناطق,feature,feature,feature,False,arb_appsreview
+R054,أرجو إضافة بنوك الدم المتنقلة وضم تطبيق وتين لموعد بحيث تستفيد بنوك الدم من شهرة موعد.,feature,feature,feature,False,arb_appsreview
+R055,اش يعني سبب حجز موعد؟؟ يعني اش في المركز الصحي غير رؤية طبيب. سؤال غريب.,question,question,question,False,arb_appsreview
+R056,ممتازه الخدمه وسهله للجميع حتى لغير المتعلم للتقنية ويحتاج الموقع بمظهر افضل,cosmetic,cosmetic,cosmetic,False,arb_appsreview
+R057,ممتاز و خدمه عظيمه ياريت بس يصدر اصوات مع اقتراب نهاية الوقت قبل 10 دقايق مثلا,feature,feature,feature,False,arb_appsreview
+R058,جميل جدا ونرجو السماح بإضافة تابع زياره,feature,feature,feature,False,arb_appsreview
+R059,ياليت توفرون خدمة إن الطبيب ينبة المراجعين ما يجو في حال عطل فني أو عدم توفر المعدات الازمة لو قبل بساعتين عشان ما نضرب مشاوير ع الفاضي,feature,feature,feature,False,arb_appsreview
+R060,ممتازة أتمنى إضافة زيادة الوالدين مدةساعتين,feature,feature,feature,False,arb_appsreview
+R061,يحتاج الى تطوير ومعالجة مشكلات المستخدمين بشكل أسرع,vague,vague,vague,False,arb_appsreview
+R062,ماشاء الله كل مرة أجد تحسن في التطبيق من حسن إلى أحسن . حبذا يتم إضافة التابعين إلكترونيا من أبشر,feature,feature,feature,False,arb_appsreview
+R063,متميز لكنه يحتاج إلى إضافة تصاريح ثانوية للتابعين ؛ لأن ليس كل التابعين لديهم أجهزة ! .,feature,feature,feature,False,arb_appsreview
+R064,هل استطيع ان اسافر بالطائرة بهذا البرنامج . لان بعض الخطوط الدولية تطلب شهادة فحص خلو من كوفيد ١٩ قبل ركوب الطائره ... وشكرا,question,question,question,False,arb_appsreview
+R065,رائع ارجوا اضافه مراجعه في حالات المرض خاصه للأطفال لمركز صحي أو مستشفى وقت الحضر,feature,feature,feature,False,arb_appsreview
+R066,يحتاج للتطبيق عمل أكثر في الأيقونات وتوضيحها,cosmetic,cosmetic,cosmetic,False,arb_appsreview
+R067,متميز ياليت يكون في ربط بين التطبيق والساعات الذكية,feature,feature,feature,False,arb_appsreview
+R068,تطبيق سيء وغير مفيد حاليا,vague,vague,vague,False,arb_appsreview
+R069,ممتاز في وقت الحظر ولكن أتمنى زيادة خيارات التصاريح,feature,feature,feature,False,arb_appsreview
+R070,كيف يتم ادخال رقم جوال,question,question,question,False,arb_appsreview
+R071,البرنامج جميل بس عندي سؤال ايش فايدة خانه تغيير موعد حبذا لو يكون في علامات توضيحية او شرح بسيط لايقونات البرنامج,content,content,content,False,arb_appsreview
+R072,سيء للغايه.. لايستفاد منه على هذه الحاله,vague,vague,vague,False,arb_appsreview
+R073,تم التسجيل بكل سهوله، فقط التصريح للتنقل بين المناطق غير موجود وهو جدا للبعض ضروري يجب اضافته للتطبيق,feature,feature,feature,False,arb_appsreview
+R074,ارجو ان يتم التحويل من المركز إلى المستشفى بشكل إلكتروني ايضا,feature,feature,feature,False,arb_appsreview
+R075,سيء جدا وطويل الخطوات,structural,structural,structural,False,arb_appsreview
+R076,البرنامج كان يقبل من ابشر وسهل الان معقد,structural,feature,feature,True,arb_appsreview
+R077,كيف أنشط الحساب . كل ما ادخل يقول الحساب موقف نرجو مراسله خدمه العملاء,question,question,question,False,arb_appsreview
+R078,فاشل وخدماته غير مكتملة ولا يمكن اكمال البيانات بسبب النقص والتناقض في الأيقونات,vague,structural,vague,True,arb_appsreview
+R079,تم عمل اللازم ولم يقبل الدخول وايضا تم الدخول بيوزر ابشر وكذلك لم يقبل .... هل من طريقة لكيفية الدخول ؟,question,question,question,False,arb_appsreview
+R080,ممتاز سهل اتمنى يكون هناك خيار لكبار السن بحيث اول ما يخش الموقع يتم التواصل معة هاتفين لاكمات اجرائتة,feature,feature,feature,False,arb_appsreview
+R081,كيف يمكنني التسجيل,question,question,question,False,arb_appsreview
+R082,هل صحيح إذا انتهاء الوقت البرنامج يعطيك ١٠ الف ولا اشاعات ياليت تفيدوني,question,question,question,False,arb_appsreview
+R083,تطبيق رائع ونتمنى اضافة الزائرين,feature,feature,feature,False,arb_appsreview
+R084,هل التطبيق للمواطن والمقيم ولا المواطن فقط ؟,question,question,question,False,arb_appsreview
+R085,ليش ماتضيفون خدمة استخراج تصاريح التنقل بين المدن في نفس التطبيق مره وحده,feature,feature,feature,False,arb_appsreview
+R086,كيف الي هنه زيارة يسجلون فيه احد يساعدني لو سمحتوا,question,question,question,False,arb_appsreview
+R087,يحتاج اضافة ساعة مع التاريخ لمعرفة الوقت,feature,structural,structural,True,arb_appsreview
+R088,برنامج جميل والشكر موصول للقائمين على البرنامج بس عندي ملاحظة الا وهيه يحتاج البرنامج لربط التابعين في البرنامج مزامنةً مع أبشر دون اضافت تابع يدوياً,feature,feature,feature,False,arb_appsreview
+R089,شكرا وزارة الصحة لكن ياليت عند وجود مشكلة بالمركز الصحي يتم ارسال تنبيه للمراجع,feature,feature,feature,False,arb_appsreview
+R090,طيب يشتغل ب نت او لا؟,question,question,question,False,arb_appsreview
+R091,جميل و سهل و لن فيه بعض الخانات بالإنجليزي فقط,content,content,content,False,arb_appsreview
+R092,التطبيق ممتاز جدا ولكن تنقصه بعض الأيقونات وإجراءات الإعتماد فيه تأخذ وقت أكثر من اللازم,vague,structural,vague,True,arb_appsreview
+R093,كل عام وانتم بخير. اشكر المملكه العربيه السعوديه عكل شي حكومه وشعب. بس حبيت اسال ان كان ممكن اعمل تصريح على رقم الحدود حيث انني فيزا زياره. شاكرا لكم,question,question,question,False,arb_appsreview
+R094,أرجو إضافة تصريح العمل لكي يتم تنقل أثناء منع التجوال الكلي,feature,feature,feature,False,arb_appsreview
+R095,التطبيق سهل الاستخدام .. ويمكن إضافة تابعين بدل ما يضطر كل شخص تحميل البرنامج وحجز لنفسه موعد,feature,feature,feature,False,arb_appsreview
+R096,في الإستبانه للحصول على لقاح كورونا لم يتم إدراج أولوية أو تحديد خيار للمصابين بمتلازمة داون,content,content,content,False,arb_appsreview
+R097,اتمنى اضافة التحكم في مواعيد المستشفيات الحكومية,feature,feature,feature,False,arb_appsreview
+R098,المفروض المفروض انو يكون في خيارات اكثر لوصف حالتك المرضيه 👎,content,content,content,False,arb_appsreview
+R099,هل يستطيع شخص من خارج السعودية الحجز للعمره,question,question,question,False,arb_appsreview
+R100,تطبيق جميل ورائع وأقترح يكون الدخول عن طريق نفاذ للمرة الأولى فقط بعد تثبيت التطبيق .. بعدها يكون الدخول عن طريق البصمة بشكل دائما ..,feature,feature,feature,False,arb_appsreview
+R101,يجب ربطه بأبشر 👌,feature,feature,feature,False,arb_appsreview
+R102,صعب وغير واضح,vague,vague,vague,False,arb_appsreview
+R103,تسجيل الدخول.. معقد,structural,structural,structural,False,arb_appsreview
+R104,ارجو تطويره و اضافة له بعض الاشياء و اقترحات الشكاوي,vague,feature,feature,True,arb_appsreview
+R105,ايش اكتب في كود الدعوة افيدوني ضروري,question,question,question,False,arb_appsreview
+R106,ارجو تطوير التطبيق من ناحيه استعاده كلمه المرور بحيث يمكن الاستعاده بسهوله واضافه الاستعاده بالرسائل النصيه واضافه دعم خدمه العملاء وشكرا,feature,feature,feature,False,arb_appsreview
+R107,اتمنى اضافة خانة فحص تجديد رخصة القيادة,feature,feature,feature,False,arb_appsreview
+R108,أتمنى إضافة صرف العلاج وإعداد التقارير عن طريق التطبيق,feature,feature,feature,False,arb_appsreview
+R109,سيئه جداً,vague,vague,vague,False,arb_appsreview
+R110,رائع جدا أتمنى أن يطور البرنامج أكثر بحيث أستطيع حجز مواعيد المستشفى من خلاله... للقائمين والمسؤولين في وزارة الصحة شكرا لكم بحجم المملكة العربية السعودية.,feature,feature,feature,False,arb_appsreview
+R111,التطعيمات ماتتوفر الا كل يوم احد؟,question,question,question,False,arb_appsreview
+R112,جدا سيء بالله عليكم شلون يدخل المستخدم العادي يبي له متخصص بالحاسب,vague,structural,vague,True,arb_appsreview
+R113,ارجو اختصار وتسهيل البرنامج وتعريب المواعيد والتواريخ هجرية,content,structural,structural,True,arb_appsreview
+R114,سيء جدًا,vague,vague,vague,False,arb_appsreview
+R115,البرمج ممتاز لكن اتمنى مراجعة التابعين عند الاختيار صلتك بالتابع اضافتهم بالعربي والانجليزي وشكرا لكم,content,content,content,False,arb_appsreview
+R116,معقد بالتسجيل والمفروض يربطونه بافضل برنامج Samsung Health,feature,feature,feature,False,arb_appsreview
+R117,ممتاز ياليت تظيفوا خانه للمشي وممارسه الرياضه... خاصه لمرضي السكري لازم يمشي نصف ساعه يوميا,feature,feature,feature,False,arb_appsreview
+R118,اتمنى ينزلون تحديث تقدر تغير الموقع,feature,feature,feature,False,arb_appsreview
+R119,المفروض يضيفون ايقونة الغاء التصريح اذا لم تستفيد منه أكثر من النص او اذا تغير رأيك,feature,feature,feature,False,arb_appsreview
+R120,التطبيق ما يسجل اي شخص مولود قبل عام 1356 ولا أدري ما هي الأسباب؟ هل هي غلطه ويمكن تداركها أو لهم رأي آخر .,question,question,question,False,arb_appsreview
+R121,رائع بسيط وسهل الاستخدام.. واقترح توضيح تخصص طب الاسرة,content,content,content,False,arb_appsreview
+R122,حملتيالبرنامج و التسجيل غير متاح ياريت تدلونا كيف نستخدمه.,question,question,question,False,arb_appsreview
+R123,ممتاز واتمنى ان يتم اضافة خدمة التسجيل الكترونيا بدلا من التسجيل في المركز,feature,feature,feature,False,arb_appsreview
+R124,ممتاز لكن يحتاج وضع معدل للخطوات (يومي، شهري، سنوي),feature,feature,feature,False,arb_appsreview
+R125,ارجو إضافة الزوجه في تطبيق صحتي,feature,feature,feature,False,arb_appsreview
+R126,اتمنى دعم الربط مع برنامج الصحه من هواوي و برنامج الصحه من سامسونج وشكرا على المبادرة الجميلة,feature,feature,feature,False,arb_appsreview
+R127,ليه النسخة إنجلش.؟ ما قدرت أغير إلى اللغة العربية . كيف اقدر أبدل اللغة.؟ أفيدونا مشكورين,question,question,question,False,arb_appsreview
+R128,تطبيق ممتاز وعندي ملاحظة اشتغل التطبيق واعطى اللون الأخضر وقبل الخروج من المنزل اعطا اللون الاحمر بس احد يوضح وشكرا,question,question,question,False,arb_appsreview
+R129,ممتاز لكن حبذا لو يضاف له ميزة التذكير بالموعد قبل يوم مثلاً..,feature,feature,feature,False,arb_appsreview
+R130,غير واضح,vague,vague,vague,False,arb_appsreview
+R131,يجب أن يكون فيه مرونه في تحديد الموقع لو كل أسبوع افضل انا عندي بيتين ما العمل وشكراً,feature,feature,feature,False,arb_appsreview
+R132,رفض تسجيلي لين اسجل في ابشر . اتمنى ازالة هذا الخيار ونكتفي برقم الهويه والجوال . لان موب كل الناس مسجله في ابشر .,feature,feature,feature,False,arb_appsreview
+R133,موقع موميز بس المواعيد بعيده وياليت يكون مبسط اكثر من كذا.......,vague,structural,structural,True,arb_appsreview
+R134,لو يكون الوقت ساعتين بايقونة مستقلة و ساعة بايقونة أخرى,structural,structural,structural,False,arb_appsreview
+R135,هل الاستشارة بفلوس ولا مجانا ؟,question,question,question,False,arb_appsreview
+R136,فيه اعطال قليلا يعني جيد بالخدمه لكن يحتاج لتطوير,vague,vague,vague,False,arb_appsreview
+R137,كيف احدث التطبيق 😭😭😭😭😭😭😭,question,question,question,False,arb_appsreview
+R138,سيء جداً جداً,vague,vague,vague,False,arb_appsreview
+R139,مميز ورائع جدا اذا ممكن ان تكون هناك أيقونة لمواعيد التحاليل جزاكم الله خيرا وبارك الله في جهودكم,feature,feature,feature,False,arb_appsreview
+R140,جيده جيده تطبيق جميل الانه ينقصه بعض التوضيحات وان يكون لكل تابع حساب مستقل ولايجب ان يرتبط بحساب رب الاسره,feature,feature,feature,False,arb_appsreview
+R141,ممتاز لكن في ملاحظه عند إضافة التابع نوع العلاقه مكتوب باللغه الانجليزيه يبدوا ان المبرمج ليس سعوديا,content,content,content,False,arb_appsreview
+R142,تطبيق غير جيد يحتاج تطوير,vague,vague,vague,False,arb_appsreview
+R143,البرنامج يحتاج لتطوير اكثر واكثر . لايوجد به اضافة الزوجة من خيار اضافة تابع فقط حاليا ابن أو بنت لماذا لم يتم خيار اضافة الزوجة الى الان !!!!!!!!!!!!!,feature,feature,feature,False,arb_appsreview
+R144,لا يزال يحتاج تطوير + اضافة تصريح زيارة الوالدين,feature,feature,feature,False,arb_appsreview
+R145,التحديث الجديد مو حلو مره,vague,vague,vague,False,arb_appsreview
+R146,احتاجه عربي حاولت اغير اللغه ما نفع تجربه سيئه,content,content,content,False,arb_appsreview
+R147,خدمة جميله بس يا ريت تكون فيها تنقل بين المدن,feature,feature,feature,False,arb_appsreview
+R148,اتمنى تفعيل عيادات الأسنان,feature,feature,feature,False,arb_appsreview
+R149,وش معنى كود الدعوة,question,question,question,False,arb_appsreview
+R150,ممتاز للمستوصف ونتمنى ربطه بالمستشفيات قريباً,feature,feature,feature,False,arb_appsreview
+R151,رووووووعة ... واضح جداً وسهل الاستخدام .. اتمنى فقط اضافة خيار يوضح نطاق وحدود الحي الممكن التنقل داخلها.,feature,feature,feature,False,arb_appsreview
+R152,جميل جدا ويحتاج إلى إضافة عيادة الأسنان,feature,feature,feature,False,arb_appsreview
+R153,تطبيق اسوء من السيئ,vague,vague,vague,False,arb_appsreview
+R154,هل التطبيق متاح للزيارة العائلية وكيفية اضافة التابعين الذين ليس لديهم اقامة؟,question,question,question,False,arb_appsreview
+R155,هل التطبيق يكشف حامل الجوال أنه مصاب؟؟,question,question,question,False,arb_appsreview
+R156,كيف استطيع ان احجز موعد فحص,question,question,question,False,arb_appsreview
+R157,الصفحه مغلقه ع الاستبيان لماذا ؟ واريد تغيير موقع العزل المنزلي كيف ؟,question,question,question,False,arb_appsreview
+R158,عمل جبار بس ياليت يكون في امكانية اضافة للساكنين في نفس المسكن يعني التابعين والوالد والوالدة والاخوان لان في كثير اشخاص يسكن معه غير التابعين,feature,feature,feature,False,arb_appsreview
+R159,ممتاز البرنامج واتمنى تضيف مميزات ثانيه,vague,vague,vague,False,arb_appsreview
+R160,برنامج سيء جداً,vague,vague,vague,False,arb_appsreview
+R161,يجيب أن يضاف إسم الشخص المصاب إلى صفحة نتيجة الفحص حتى يتمكن من تصوير الشاشة لتبليغ من يهمه الأمر,content,content,content,False,arb_appsreview
+R162,شكرآ على التطور ويجب اضافة بعض الاختيارات,vague,vague,vague,False,arb_appsreview
+R163,يحتاج تطوير واجهة التطبيق,structural,cosmetic,cosmetic,True,arb_appsreview
+R164,برنامج ممتاز نرجو زيارة مدة التصريح ساعة لاتكفي ساعة ونصف جيده وشكرا لكل القائمين عليه.,feature,feature,feature,False,arb_appsreview
+R165,كيف اطلع منصة مدرستي,question,question,question,False,arb_appsreview
+R166,ممتاز .. اتمنى إضافة خاصية تمديد وقت التصريح,feature,feature,feature,False,arb_appsreview
+R167,ياليت تضيفون خيار رقم الحدود للزائرين مثل تطبيق تطمن وصحتي,feature,feature,feature,False,arb_appsreview
+R168,تطبيق ممتاز جدا وسلس لكن لو ترجمت بعض الكلمات وهي قليله جدا صله الغرابه,content,content,content,False,arb_appsreview
+R169,اتمنى إضافة خيار عيادة الأمراض المزمنة,feature,feature,feature,False,arb_appsreview
+R170,برنامج سلس في التعامل وحبذا تضاف الأبناء بشكل تلقائي بدل من أن تتم إضافتهم,feature,feature,feature,False,arb_appsreview
+R171,كيف اطبع التقرير الطبي,question,question,question,False,arb_appsreview
+R172,جيداً جداً ولاكن يحتاج الربط معا المستشفيات والمراكز,feature,feature,feature,False,arb_appsreview
+R173,جميل في بداياته ونتمنى فتح ايقونة للطلبات والملاحظات,feature,feature,feature,False,arb_appsreview
+R174,تطبيق ممتاز ولكن أرجوا تطويره بحيث يكون فيه خانة لإعادة صرف العلاج بدون الذهاب للمركز بإرسال رسالة على الجوال المسجل به ويتم الصرف مباشرة من صيدلية الدواء,feature,feature,feature,False,arb_appsreview
+R175,رائع جدا واتمنى ان تضاف له خاصية التنقل بين المدن,feature,feature,feature,False,arb_appsreview
+R176,يحتاج إضافة سجلي الصحي من خلاله يستطيع المستخدم مراجعة كامل سجلة الصحي في جميع المستشفيات مثل الحالات المرضيه حتى إذا زار اي عياده يقدر يفيده بالسجل الصحي له,feature,feature,feature,False,arb_appsreview
+R177,اذا عندي اكثر من بيت للإقامة،، كيف احدد موقع المنزل؟؟,question,question,question,False,arb_appsreview
