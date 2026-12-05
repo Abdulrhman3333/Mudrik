@@ -126,6 +126,29 @@ def add_synthetic(data: pd.DataFrame, synthetic: pd.DataFrame) -> pd.DataFrame:
     return out[~out['id'].isin(rows.loc[leaked, 'id'])].reset_index(drop=True)
 
 
+def add_generated(data: pd.DataFrame, generated: pd.DataFrame) -> pd.DataFrame:
+    """Append stand-alone synthetic messages (no human parent): train only, each its own group.
+
+    Rows that repeat a test message are dropped, so synthetic text can never leak into test.
+    """
+    gen = generated.copy()
+    for col in ('text', 'label', 'language'):
+        gen[col] = gen[col].astype(str).str.strip()
+    gen['label'], gen['language'] = gen['label'].str.lower(), gen['language'].str.lower()
+    gen['writer'] = 'llm'
+    issues = problems_in(gen)
+    if issues:
+        raise ValueError('fix these generated rows first:\n' + '\n'.join(issues[:20]))
+    test_keys = set(data.loc[data['split'] == 'test', 'text'].map(normalize))
+    seen = set(data['text'].map(normalize))
+    keep = [k not in test_keys and k not in seen for k in gen['text'].map(normalize)]
+    gen = gen[keep].drop_duplicates('text').reset_index(drop=True)
+    ids = [f'g{i:05d}' for i in range(len(gen))]
+    rows = pd.DataFrame({'id': ids, 'text': gen['text'], 'label': gen['label'], 'language': gen['language'],
+                         'source': 'synthetic', 'split': 'train', 'group_id': ids, 'writer': 'llm'})
+    return pd.concat([data, rows], ignore_index=True)
+
+
 def audit(data: pd.DataFrame) -> dict:
     """Leakage and balance checks for the final file. Every *_leak value must be 0."""
     groups = data.groupby('group_id')['split'].nunique()

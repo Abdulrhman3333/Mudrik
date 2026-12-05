@@ -1,0 +1,37 @@
+{
+ "model_version": "change_clf-20261205-97059cda",
+ "model": "tfidf_logreg",
+ "threshold": 0.5,
+ "threshold_rule": "lowest threshold with >= 85% precision on validation",
+ "labels": [
+  "content",
+  "cosmetic",
+  "feature",
+  "question",
+  "structural",
+  "vague"
+ ],
+ "train_rows": 229,
+ "synthetic_share_of_train": 1.0,
+ "human_test_rows": 0,
+ "validation": {
+  "majority": {
+   "macro_f1": 0.02666666666666667,
+   "missed_feature_rate": 0.0
+  },
+  "tfidf_logreg": {
+   "macro_f1": 0.6987692046515576,
+   "missed_feature_rate": 0.09090909090909091
+  },
+  "tfidf_svm": {
+   "macro_f1": 0.676142376142376,
+   "missed_feature_rate": 0.18181818181818182
+  }
+ },
+ "validation_note": "validation rows come from train; if train is synthetic, these are NOT test scores",
+ "test": null,
+ "python": "3.13.18",
+ "sklearn": "1.9.1",
+ "sha256": "8c802f601fcdddd3c93ba9e2a9fcf14b7a0f93aeaf377f8d03f3b753af1aab38",
+ "trained_or_pretrained": "trained from scratch (TF-IDF features)"
+}
