@@ -2,7 +2,7 @@
 
 **Goal:** turn the problem in `docs/problem.md` from our opinion into evidence, and get real quotes for slide 1.
 **Done when:** at least 5 interviews are logged and the "What we learned" paragraph below is written from them.
-**Status: 0 of 5 done.**
+**Status: 0 of 5 done.** Until interviews happen, we rely on the hypotheses and desk research below, clearly labelled.
 
 ## Who and how
 - Each member contacts **2** small app studios or freelance developers (LinkedIn, Tuwaiq network, people you know). Target: 5 to 8 interviews in total.
@@ -50,5 +50,31 @@
 ## Log
 One row per interview in `data/interviews.template.csv` format (copy it to the Drive sheet). Keep only anonymous summary rows in Git.
 
+## Our hypotheses (not interview data)
+These are **what the team expects studios to say**. They are assumptions to test, not findings. Never present them as quotes or as "studios told us".
+
+| # | We expect | We are wrong if |
+|---|---|---|
+| H1 | Requirements take 2 to 4 meetings or calls before building starts, run by the owner or a developer, not an analyst | Most studios start after one call or a written brief |
+| H2 | What the client wants lives in WhatsApp messages, voice notes and screenshots, not a written spec | Most studios use a requirements document or Figma for every project |
+| H3 | The client sees the first real screens after about 1 to 3 weeks of work | Clients see a mockup within the first few days |
+| H4 | The first version gets significant changes in most projects, and studios absorb much of that rework unpaid | First builds are usually accepted with small tweaks, or every change is billed |
+| H5 | Studios meet clients who arrive with a goal but no feature list, and fill the gaps with guesses | Clients usually arrive with a clear feature list |
+| H6 | Studios would try a tool that gives a clickable prototype tied to their own prices, but worry about setup time and clients' patience | They say Figma plus WhatsApp is good enough, or they won't share their prices |
+
+## Desk research (published evidence)
+Real sources we can cite until interviews happen. They are about software projects in general, not Saudi studios specifically, so say that on the slide.
+
+| Finding | Source |
+|---|---|
+| 47% of unsuccessful projects miss their goals mainly because of inaccurate requirements management; for every dollar spent, 5.1% is wasted on poor requirements management (survey of 2,000+ practitioners) | PMI, *Pulse of the Profession: Requirements Management* (2014), pmi.org |
+| Requirement errors consume roughly 70 to 85% of all project rework costs | Leffingwell, *Calculating the ROI from More Effective Requirements Management* (1997), summarised by Karl Wiegers and IBM Rational |
+| 40 to 60% of defects in a software project trace back to errors made during requirements | Wiegers, summarising multiple studies (Davis 1993 and others) |
+| 57% of agencies lose USD 1,000 to 5,000 a month to unbilled out-of-scope work | Ignition agency survey, as reported by Martech Zone (secondary source; cite carefully) |
+| In a study of student teams building mobile apps, paper prototyping helped teams revise or clarify functional requirements, and some clients added or changed core features after seeing the prototype | Abad et al., *Loud and Interactive Paper Prototyping in Requirements Elicitation* (2018), arXiv:1807.07662 |
+| A controlled comparison found paper prototyping the most suitable method for eliciting functional requirements; unstructured interviews were fastest but gave poor quality | *Requirements elicitation* empirical study, Information and Software Technology (2020) |
+
+**Watch out:** popular blog statistics about freelancers and scope creep often have no traceable survey behind them. Only use figures from the table above.
+
 ## What we learned
-*Written after at least 5 interviews. Until then, slide 1 uses no numbers and no quotes.*
+*Written after at least 5 real interviews.* Until then, slide 1 uses the illustrative story plus the cited desk research above, and no invented quotes.
