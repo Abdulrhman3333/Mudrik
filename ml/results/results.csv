@@ -5,3 +5,5 @@ change_clf,M3,tfidf_svm,holdout test (240),ar/en/mixed,macro_f1,0.875,0.048,chan
 change_clf,M3,tfidf_svm,holdout test (240),ar/en/mixed,missed_feature_rate,0.0,0.0,change_clf-20261205-3846fda4,change_requests v2 (synthetic train + real reviews),before diff guard
 change_clf,M3,tfidf_svm,real reviews 5-fold CV (177),ar,macro_f1,0.52,0.111,change_clf-20261205-3846fda4,change_requests v2 (synthetic train + real reviews),baseline = majority class
 change_clf,M3,tfidf_svm,real reviews 5-fold CV (177),ar,missed_feature_rate,0.0,0.0,change_clf-20261205-3846fda4,change_requests v2 (synthetic train + real reviews),before diff guard
+ui_detector,M3,yolov8s fine-tuned,"RICO test (CLAY, 2999 screens)",,map50,0.52,,ui_detector-bd827419,"CLAY+RICO 20000 screens + mined TabBar/SearchBar + VINS Android; 30 epochs, 640px",12 classes
+ui_detector,M3,yolov8s fine-tuned,"modern test (VINS iPhone, 1207 screens)",,map50,0.677,,ui_detector-bd827419,"CLAY+RICO 20000 screens + mined TabBar/SearchBar + VINS Android; 30 epochs, 640px",6 classes with labels in VINS iPhone; SearchBar counted as TextInput
