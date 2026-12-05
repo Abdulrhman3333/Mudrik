@@ -1,5 +1,8 @@
 # Mudrik — master task assignments (AI-agent handoff)
 
+> **Owners changed on 5 Dec 2026.** `docs/source_plan.html` is the source of truth for who owns what: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone. The M1 to M4 codes below and in `docs/members/` are the original split.
+
+
 You are implementing one member's assigned tasks in the shared Mudrik repository. Mudrik is a B2B pre-development agreement tool: intake → clickable simulated prototype → edit → locked submission → company decision. The LLM edits a validated JSON App Spec only; deterministic rules/trained models decide, fixed Next.js components render. Never generate app code, real customer-app backend, real payments or login. Work from the repository root. Before changing files, read README.md, AGENTS.md, docs/INTEGRATION.md and the canonical backend/schemas.py + contracts/example_spec.json. All task paths below already exist in the ZIP. Follow dependencies and coordinate support tasks with their owner. No fabricated scores, fake live predictions, raw data, model weights, secrets or personal data in Git. Use one task branch, small commits, tests, and a teammate-reviewed PR; schema changes require lead approval. For unimplemented pieces use explicit TODO/stub, not silent success. Do not mark tasks complete without actual acceptance evidence.
 
 ## Members
