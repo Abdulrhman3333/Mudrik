@@ -8,21 +8,27 @@ Images, labels and exports are **not in Git**. Notebook: `ml/notebooks/modern_ui
 | VINS iPhone (Bunian et al., CHI 2021, github.com/sbunian/VINS) | Repo Apache 2.0; cite the paper | ~1,200 | **Modern test set**, never trained on |
 | VINS new Android | same | ~740 | Optional fine-tuning (train 85% / val 15%) |
 | VINS from RICO, design sites, wireframes | same | ~2,860 | Not used: RICO overlaps CLAY training; the rest are not real app screens |
-| Hand-labelled modern set | Our screenshots; each source in `sources.csv` | ~40 (planned) | Test for the 6 classes VINS lacks |
+| Hand-labelled modern set | Our screenshots; each source in `sources.csv` | optional | Extra test for SearchBar and ListItem |
 | Roboflow "App Elements", "UI element detection" | CC BY 4.0 | | Not used yet. Classes are noisy (75 short-video app classes; many numeric junk classes). Training only, after a 20-image review per class. Never test. |
 
 ## Class coverage
-| Our class | VINS class | In VINS? |
-|---|---|---|
-| Button | TextButton | yes |
-| TextInput | EditText | yes |
-| Image | Image | yes |
-| Icon | Icon | yes |
-| Text | Text | yes |
-| Toggle | Switch, CheckedTextView | yes |
-| AppBar, BottomNav, TabBar, ListItem, Card, SearchBar | none | **no**: hand-labelled set only |
+The raw VINS files hold 21 class names (more than the paper lists). They cover **10 of our 12** classes.
 
-Dropped VINS classes: BackgroundImage, UpperTaskBar (phone status bar), Drawer, Modal, PageIndicator, Spinner. Any other VINS class stops the export until someone maps or drops it.
+| Our class | VINS class |
+|---|---|
+| Button | TextButton |
+| TextInput | EditText |
+| Image | Image |
+| Icon | Icon |
+| Text | Text |
+| Toggle | Switch, CheckedTextView, CheckBox, Checkbox, Remember |
+| TabBar | Multi_Tab |
+| AppBar | Toolbar |
+| BottomNav | Bottom_Navigation |
+| Card | Card |
+| SearchBar, ListItem | **none**: not scored on VINS. SearchBar training labels are mined from RICO view hierarchies (4.1) |
+
+Dropped VINS classes: BackgroundImage, UpperTaskBar (phone status bar), Drawer, Modal, PageIndicator, Spinner, Map. Any other VINS class stops the export until someone maps or drops it. In VINS a search field is labelled EditText, so when scoring on VINS, SearchBar predictions count as TextInput.
 
 ## Box rules for hand labelling
 - Use **exactly** our 12 class names in Roboflow. The notebook remaps Roboflow's alphabetical ids to our fixed order.
