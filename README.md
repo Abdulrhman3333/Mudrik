@@ -3,7 +3,7 @@ Mudrik lets small studios and their clients agree on an app through a simulated,
 
 ## Team, deadline and plan
 - **M1 Reham** (lead, backend), **M2 Rawan** (frontend), **M3 Omar** (computer vision), **M4 Abdulrhman** (NLP and ML).
-- **Final deadline: 9 Dec 2026.** We follow a cut-down compressed plan: walking skeleton, change classifier, UI detector, one estimator experiment, submit and review. Full scope, cuts and the day-by-day plan: `docs/kickoff.md`.
+- **Final deadline: 9 Dec 2026.** Scope: the full plan, all 35 tasks. Order of work, data decisions and working rules: `docs/kickoff.md`.
 
 ## Start here
 1. Read `TASK_ASSIGNMENTS.md` (all 35 original tasks, owners, dependencies and paths).
