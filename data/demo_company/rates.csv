@@ -1,1 +1,6 @@
-role,hourly_rate_sar,minimum_project_sar
+role,hourly_rate_sar
+project_manager,180
+ui_ux_designer,160
+mobile_developer,200
+backend_developer,200
+qa_engineer,140
