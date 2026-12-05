@@ -1,1 +1,3 @@
 model_id,owner,variant,split,language,metric,value,baseline_value,artifact_version,data_version,notes
+scope_optimizer,M3,ILP,30 gold over-budget,,constraint_violations,0,,ilp-pulp-cbc,gold_scenarios v1 + demo catalog,
+scope_optimizer,M3,ILP,30 gold over-budget,,value_kept,0.625,0.625,ilp-pulp-cbc,gold_scenarios v1 + demo catalog,baseline = greedy value per SAR
