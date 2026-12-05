@@ -95,5 +95,5 @@ You are implementing one member's assigned tasks in the shared Mudrik repository
 - Everyone can explain the whole system, not only their part.
 - Blocked for a day? Raise it immediately and the lead reshuffles.
 
-## Unresolved decisions
-Confirm deadline, scope (full vs two-week), actual member names, data access, LLM provider, deployment, target routing rate and model counting convention. The plan headline says nine models but lists several grouped experiments and ILP; agree which trained approaches count before reporting. See docs/kickoff.md and docs/INTEGRATION.md.
+## Decisions
+Deadline, team names, scope cuts, check-in and storage are decided in `docs/kickoff.md` (5 Dec 2026). Still open there: LLM provider, gold-scenario owner.

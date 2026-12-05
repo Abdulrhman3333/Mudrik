@@ -1,10 +1,14 @@
 # Mudrik | مدرك — capstone starter
 Mudrik lets small studios and their clients agree on an app through a simulated, clickable prototype before real development. The JSON App Spec is the single source of truth. This is a **starter scaffold**, not a completed MVP: the runnable API uses memory and a coffee fixture; frontend includes a basic three-screen fixture, and ML modules/notebooks are intentionally unfinished. No trained weights, datasets, real auth, persistence, live LLM or actual estimates are included. Local only until security and deployment tasks are finished.
 
+## Team, deadline and plan
+- **M1 Reham** (lead, backend), **M2 Rawan** (frontend), **M3 Omar** (computer vision), **M4 Abdulrhman** (NLP and ML).
+- **Final deadline: 9 Dec 2026.** We follow a cut-down compressed plan: walking skeleton, change classifier, UI detector, one estimator experiment, submit and review. Full scope, cuts and the day-by-day plan: `docs/kickoff.md`.
+
 ## Start here
 1. Read `TASK_ASSIGNMENTS.md` (all 35 original tasks, owners, dependencies and paths).
 2. Read your brief: `docs/members/M1.md`, `M2.md`, `M3.md` or `M4.md`; upload that Markdown to your AI coding agent. Agents read `AGENTS.md` and `docs/INTEGRATION.md` before editing.
-3. Confirm team names, actual deadline, full vs compressed plan and shared storage in `docs/kickoff.md`. Source default dates are not confirmed. Shared Drive/artifact URL: TODO.
+3. Read `docs/kickoff.md` for scope, the day plan and working rules. Datasets and weights live in the shared Drive folder `mudrik_data/`.
 
 ## Repository layout
 - `backend/` FastAPI, Pydantic, state machine, services/rules, DB drafts and tests.
