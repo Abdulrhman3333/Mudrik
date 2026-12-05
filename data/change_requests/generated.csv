@@ -1,0 +1,230 @@
+text,label,language
+اللون البني مو حلو غيره لأزرق غامق,cosmetic,ar
+خل الخط أعرض شوي في العناوين,cosmetic,ar
+الأزرار مدورة زيادة خلها حادة شوي,cosmetic,ar
+ابي الخلفية بيضاء بدل الرمادي,cosmetic,ar
+كبر أيقونات الشريط اللي تحت,cosmetic,ar
+المسافات بين الكروت كبيرة صغرها,cosmetic,ar
+خل لون السعر أحمر عشان يبان,cosmetic,ar
+الصور صغيرة مرة كبرها,cosmetic,ar
+ابي ثيم داكن للتطبيق كله,cosmetic,ar
+الخط صغير ما أقدر أقراه,cosmetic,ar
+زر الحجز خله أعرض ياخذ الشاشة كلها,cosmetic,ar
+غير الفونت لشي أنعم,cosmetic,ar
+خلي حواف الصور دائرية,cosmetic,ar
+اللون الذهبي فاقع شوي خففه,cosmetic,ar
+make the header green like our logo,cosmetic,en
+the buttons look too thin make them bolder,cosmetic,en
+can the cards have a soft shadow,cosmetic,en
+reduce the padding on the home screen,cosmetic,en
+use a rounded font please,cosmetic,en
+the price text is too small,cosmetic,en
+make the search box a bit taller,cosmetic,en
+switch the accent color to orange,cosmetic,en
+icons in the tab bar are tiny,cosmetic,en
+i want the background darker,cosmetic,en
+the corners on the images should be sharper,cosmetic,en
+make the book button purple,cosmetic,en
+lighter grey for the borders,cosmetic,en
+خل الـ button لونه navy,cosmetic,mixed
+ابي dark theme للتطبيق,cosmetic,mixed
+الـ font size في المنيو صغير,cosmetic,mixed
+كبر الـ icons شوي,cosmetic,mixed
+الـ cards ابيها rounded أكثر,cosmetic,mixed
+غير الـ primary color لأخضر زيتي,cosmetic,mixed
+الـ spacing بين العناصر كثير,cosmetic,mixed
+خل الـ header شفاف,cosmetic,mixed
+الـ shadow تحت الكرت قوي خففه,cosmetic,mixed
+ابي الـ images أكبر في صفحة الشقة,cosmetic,mixed
+الـ text لونه باهت خله أغمق,cosmetic,mixed
+خل زر add to cart بارز أكثر باللون,cosmetic,mixed
+الـ bottom bar ابيه أبيض,cosmetic,mixed
+اكتب اسم الفرع حي النرجس بدل العليا,content,ar
+السعر غلط الكابتشينو بـ17,content,ar
+غير صورة الغلاف لصورة المحل من برا,content,ar
+بدل كلمة سلة خلها عربة,content,ar
+اكتب ساعات الدوام من 6 الصبح,content,ar
+حط وصف للشقة إنها مفروشة,content,ar
+اسم الحلاق محمد مو أحمد,content,ar
+غير العنوان فوق لـ أهلا فيك,content,ar
+خل رسالة الترحيب أقصر,content,ar
+حط رقم التواصل تحت في الصفحة,content,ar
+الصورة اللي في البانر قديمة غيرها,content,ar
+اكتب إن التوصيل مجاني فوق 50 ريال,content,ar
+غير كلمة احجز لـ احجز موعدك,content,ar
+عدل وصف الخدمة صبغة كاملة مع غسيل,content,ar
+change the title to Fresh Brews,content,en
+the flat white is 19 not 15,content,en
+replace the banner photo with our new cup,content,en
+the button should say Order now not Buy,content,en
+add the address King Fahd Road under the name,content,en
+rename Services to Treatments,content,en
+put our opening hours on the profile page,content,en
+the description of the villa is wrong it has 5 rooms,content,en
+change the welcome text to Hi there,content,en
+swap the second photo for the pool picture,content,en
+the doctor name should be Dr Sara,content,en
+write free parking in the listing details,content,en
+use our real menu items not placeholder ones,content,en
+غير الـ title لـ مقهى السحاب,content,mixed
+الـ price حق اللاتيه 18,content,mixed
+حط الـ logo الجديد بدل القديم,content,mixed
+الـ label حق الزر خله تأكيد الحجز,content,mixed
+اكتب في الـ description إنها قريبة من المترو,content,mixed
+غير الـ banner text لـ عرض الويكند,content,mixed
+اسم الـ tab الثاني خله طلباتي,content,mixed
+حط الـ photos الحقيقية للشاليه,content,mixed
+الـ placeholder في البحث خله وش تبي تشرب,content,mixed
+الـ phone number غلط في صفحة التواصل,content,mixed
+اكتب الـ working hours كاملة,content,mixed
+انقل البحث تحت البانر,structural,ar
+ابي القائمة تطلع كشبكة مو قائمة,structural,ar
+شيل صفحة العروض ما نحتاجها,structural,ar
+خل التبويبات تحت بدل ما تكون فوق,structural,ar
+ابي صفحة المفضلة تكون تبويب لحالها,structural,ar
+رتب الأقسام القهوة أول بعدين الحلا,structural,ar
+خل زر السلة يطلع في كل الصفحات,structural,ar
+افصل التفاصيل والصور في صفحتين,structural,ar
+حط الفلاتر فوق القائمة مو في صفحة ثانية,structural,ar
+شيل البانر الثاني من الرئيسية,structural,ar
+ابي صفحة الحساب تكون آخر تبويب,structural,ar
+بعد ما يحجز يرجع للرئيسية مو لصفحة الحجوزات,structural,ar
+خل الصور قبل السعر في صفحة السيارة,structural,ar
+ادمج صفحة الملف الشخصي مع الإعدادات,structural,ar
+move the cart icon to the top right,structural,en
+show listings in two columns,structural,en
+remove the onboarding screens,structural,en
+put the reviews section above the description,structural,en
+i want the search on its own tab,structural,en
+after checkout go back to the menu,structural,en
+make categories a horizontal row at the top,structural,en
+merge the orders and history tabs,structural,en
+swap the order of the bottom tabs,structural,en
+the map should be on the listing page not separate,structural,en
+add a second button for call next to whatsapp,structural,en
+drop the splash screen,structural,en
+put the time slots right under the calendar,structural,en
+خل الـ search bar فوق الـ banner,structural,mixed
+الـ menu ابيه grid مو list,structural,mixed
+شيل الـ onboarding,structural,mixed
+انقل الـ cart للـ tab bar,structural,mixed
+الـ profile خله آخر tab,structural,mixed
+ابي الـ filters في نفس الصفحة,structural,mixed
+رتب الـ tabs الرئيسية ثم طلباتي ثم حسابي,structural,mixed
+الـ reviews تكون قبل الـ details,structural,mixed
+بعد الـ payment يروح لصفحة الـ status,structural,mixed
+شيل الـ banner الثاني,structural,mixed
+خل الـ gallery فوق في صفحة الشقة,structural,mixed
+ضيف الدفع بمدى,feature,ar
+ابي توصيل للبيت مو بس استلام,feature,ar
+نبي نظام نقاط للعملاء,feature,ar
+العميل يقدر يحجز لأكثر من شخص,feature,ar
+ابي تذكير قبل الموعد بيوم,feature,ar
+ضيف شات بين المشتري والبائع,feature,ar
+نبي الدخول بالإيميل كمان,feature,ar
+خل العميل يتتبع السواق على الخريطة,feature,ar
+ابي كوبونات خصم,feature,ar
+شيلوا الدفع كاش خلوه أونلاين بس,feature,ar
+نبي لوحة تحكم نشوف فيها الطلبات,feature,ar
+ابي المالك يقدر ينزل إعلانه بنفسه,feature,ar
+نبي تنبيه إذا نزل سعر الشقة,feature,ar
+ضيف تقييم بالنجوم بعد الطلب,feature,ar
+add stc pay as a payment option,feature,en
+customers should be able to schedule orders for later,feature,en
+we need a waitlist when slots are full,feature,en
+let users save their favorite listings,feature,en
+add push notifications when the order is ready,feature,en
+can we have a loyalty stamp card,feature,en
+we want a web dashboard for the staff,feature,en
+add google login,feature,en
+remove the delivery option we only do pickup now,feature,en
+users should get alerts for new listings in their area,feature,en
+add a deposit payment when booking,feature,en
+let clients pick a specific barber,feature,en
+we need in app chat with support,feature,en
+ضيف apple pay,feature,mixed
+ابي feature الـ reorder بضغطة,feature,mixed
+نبي push notifications لما يجهز الطلب,feature,mixed
+ضيف login بالجوال,feature,mixed
+ابي الـ booking يكون فيه deposit,feature,mixed
+نبي loyalty points,feature,mixed
+ضيف live tracking للسواق,feature,mixed
+ابي admin dashboard للفروع,feature,mixed
+نبي saved searches مع تنبيهات,feature,mixed
+شيلوا الـ delivery وخلوه pickup بس,feature,mixed
+ضيف promo codes في الـ checkout,feature,mixed
+ابي recurring booking كل أسبوع,feature,mixed
+مدري شكله مو مثل ما تخيلت,vague,ar
+حسيته عادي مرة,vague,ar
+فيه شي غلط بس ما أعرف وشو,vague,ar
+ما عجبني الإحساس العام,vague,ar
+ابيه يكون أحلى,vague,ar
+كأنه ناقص روح,vague,ar
+مو مقتنع فيه,vague,ar
+ابيه يشبه البراند حقنا أكثر,vague,ar
+الشكل ممل شوي,vague,ar
+ما أدري حاس فيه شي ناقص,vague,ar
+مو هذا الستايل اللي أبيه,vague,ar
+ابيه فخم أكثر,vague,ar
+حسه مزحوم,vague,ar
+it just feels off,vague,en
+not really what i had in mind,vague,en
+make it better somehow,vague,en
+it looks too basic,vague,en
+something is missing,vague,en
+i dont love it,vague,en
+can it feel more modern,vague,en
+it doesnt feel like us,vague,en
+hmm not convinced,vague,en
+it looks cheap,vague,en
+feels cluttered but not sure why,vague,en
+needs more personality,vague,en
+the vibe is wrong,vague,en
+مو عاجبني الـ design بشكل عام,vague,mixed
+حسيت الـ app مو professional,vague,mixed
+ابيه modern أكثر,vague,mixed
+الـ vibe مو مثل البراند,vague,mixed
+فيه شي مو راكب في الـ UI,vague,mixed
+مدري ابيه يكون wow,vague,mixed
+الشكل basic مرة,vague,mixed
+مو feeling it,vague,mixed
+حسه old style,vague,mixed
+ابيه premium أكثر,vague,mixed
+الـ experience مو مريحة بس مدري ليش,vague,mixed
+كم مدة التنفيذ تقريبا؟,question,ar
+هل التطبيق يشتغل على الآيباد؟,question,ar
+وش يصير لو العميل ما دفع؟,question,ar
+كم بتزيد التكلفة لو ضفنا التوصيل؟,question,ar
+هل نقدر نعدل الأسعار بنفسنا بعدين؟,question,ar
+التطبيق يدعم الإنجليزي؟,question,ar
+مين يستضيف السيرفر؟,question,ar
+هل فيه صيانة بعد التسليم؟,question,ar
+كم عدد الصفحات بالضبط؟,question,ar
+هل الدفع آمن؟,question,ar
+وش الفرق بين الخطتين؟,question,ar
+متى أقدر أشوف النسخة الأولى؟,question,ar
+هل يوصل إشعار للعميل لما يتأكد الحجز؟,question,ar
+how much will this cost in total,question,en
+does it work offline,question,en
+can we update the menu ourselves later,question,en
+how long until launch,question,en
+is the payment real or just a demo,question,en
+what happens if a customer cancels,question,en
+do you publish it on the app store for us,question,en
+how many users can it handle,question,en
+is arabic the default language,question,en
+will i own the source code,question,en
+what does needs review mean on this feature,question,en
+can i see this on my phone,question,en
+do you offer support after launch,question,en
+كم الـ price النهائي؟,question,mixed
+هل الـ app يشتغل على android و ios؟,question,mixed
+مين يسوي الـ hosting؟,question,mixed
+الـ payment هنا حقيقي ولا demo؟,question,mixed
+هل نقدر نغير الـ menu بنفسنا؟,question,mixed
+كم الـ timeline تقريبا؟,question,mixed
+هل فيه support بعد الـ launch؟,question,mixed
+الـ source code يكون لي؟,question,mixed
+الـ estimate هذا نهائي؟,question,mixed
+هل الـ data محفوظة؟,question,mixed
+وش معنى الـ needs review؟,question,mixed
