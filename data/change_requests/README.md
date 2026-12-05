@@ -10,7 +10,7 @@ Built by `ml/notebooks/change_data.ipynb` (`python -m ml.training.train_change` 
 | `train_chatgpt.csv` | 360 | ChatGPT (prompt 3, told not to reuse test wording) | ChatGPT | `train` |
 | `raw/<member>.csv` | 0 | Team, optional | Writer | half `test`, half `train` |
 
-**Agreement:** Cohen's kappa **0.917** on the 177 reviews (94% raw agreement), 10 rows adjudicated. Kappa is between two LLM labellers, not two people.
+**Agreement:** Cohen's kappa **0.917** on the 177 reviews (94% raw agreement), 10 rows adjudicated with the guide's decision rules. Annotators: Claude (A) and GPT (B), labelling blind (LLM-as-annotator).
 
 **Leakage checks** (`change_data.audit`): no group or exact-text overlap between splits, and train rows with character n-gram cosine >= 0.85 to any test or cv row are dropped.
 
