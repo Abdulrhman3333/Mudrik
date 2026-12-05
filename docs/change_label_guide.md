@@ -82,8 +82,9 @@ text,label,language
 ## Agreement check (kappa)
 After building, 200 human messages are sent to a **second person** who labels them blind (`data/agreement_200.csv`, column `label_b`, without seeing `label_a`). Target: Cohen's kappa of at least **0.7**. If lower, look at the top confusions, fix the rules above, and re-label.
 
-## Splits and data sources
-- **Half of the human messages (at most 300) go to test** before anything is generated. Test is human-only and never paraphrased.
-- LLM paraphrases are made from **train messages only**. A person checks every row (`checked = yes`). A paraphrase keeps its parent's group, so it never ends up in test.
-- AURA (Arabic app reviews, MIT) and Maalej (English app reviews) are app reviews, not prototype change requests. If used, they are **extra training data only**, mostly for `feature`. Report their share.
-- `ml/training/change_data.py` builds the file; `ml/notebooks/change_data.ipynb` runs it and reports kappa, leakage checks and the synthetic share.
+## Splits and data sources (final, Dec 2026)
+The team-written messages were replaced by real public data plus synthetic sets. Full table: `data/change_requests/README.md`.
+- **Real human text:** 177 Arabic app reviews (Arb-AppsReview) relabelled into the 6 classes by two blind annotators, kappa 0.917. Scored by 5-fold CV, then used for training.
+- **Test:** 240 prototype-style messages, 40 per label, never trained on.
+- **Train:** 619 synthetic messages in two sets. Near duplicates of any test row are removed.
+- Members can still add messages in `raw/<name>.csv`; half go to test automatically.

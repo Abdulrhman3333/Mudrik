@@ -1,7 +1,7 @@
 {
- "model_version": "change_clf-20261205-97059cda",
- "model": "tfidf_logreg",
- "threshold": 0.5,
+ "model_version": "change_clf-20261205-3846fda4",
+ "model": "tfidf_svm",
+ "threshold": 0.4,
  "threshold_rule": "lowest threshold with >= 85% precision on validation",
  "labels": [
   "content",
@@ -11,27 +11,105 @@
   "structural",
   "vague"
  ],
- "train_rows": 229,
- "synthetic_share_of_train": 1.0,
- "human_test_rows": 0,
+ "train_rows": 796,
+ "synthetic_share_of_train": 0.7776381909547738,
+ "test_rows": 240,
+ "cv_rows": 177,
  "validation": {
   "majority": {
-   "macro_f1": 0.02666666666666667,
+   "macro_f1": 0.05405405405405406,
    "missed_feature_rate": 0.0
   },
   "tfidf_logreg": {
-   "macro_f1": 0.6987692046515576,
-   "missed_feature_rate": 0.09090909090909091
+   "macro_f1": 0.7971268136864283,
+   "missed_feature_rate": 0.0
   },
   "tfidf_svm": {
-   "macro_f1": 0.676142376142376,
-   "missed_feature_rate": 0.18181818181818182
+   "macro_f1": 0.8018912529550827,
+   "missed_feature_rate": 0.0
   }
  },
  "validation_note": "validation rows come from train; if train is synthetic, these are NOT test scores",
- "test": null,
+ "test": {
+  "macro_f1": 0.8754487695906904,
+  "accuracy": 0.875,
+  "missed_feature_rate": 0.0,
+  "confusion_matrix": [
+   [
+    36,
+    1,
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    2,
+    33,
+    1,
+    3,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    37,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    36,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    38,
+    1
+   ],
+   [
+    0,
+    1,
+    3,
+    6,
+    0,
+    30
+   ]
+  ],
+  "labels": [
+   "cosmetic",
+   "content",
+   "structural",
+   "feature",
+   "vague",
+   "question"
+  ]
+ },
+ "test_by_source": {
+  "human_review_cv5": {
+   "macro_f1": 0.519556466924888,
+   "accuracy": 0.7457627118644068,
+   "missed_feature_rate": 0.0,
+   "rows": 177
+  },
+  "holdout": {
+   "macro_f1": 0.8754487695906904,
+   "accuracy": 0.875,
+   "missed_feature_rate": 0.0,
+   "rows": 240
+  }
+ },
+ "test_note": "holdout = prototype-style messages, never trained on. human_review_cv5 = real Arabic app reviews (Arb-AppsReview), two blind annotators (kappa in data/change_requests/README.md), scored by 5-fold CV; they are in the final model's training data",
  "python": "3.13.18",
  "sklearn": "1.9.1",
- "sha256": "8c802f601fcdddd3c93ba9e2a9fcf14b7a0f93aeaf377f8d03f3b753af1aab38",
+ "sha256": "31aa0eba0f7b93cac74ef4fe467b3295fbe8806dac751045897af9a8db52ca7b",
  "trained_or_pretrained": "trained from scratch (TF-IDF features)"
 }

@@ -1,0 +1,241 @@
+﻿text,label,language
+جدول المقاسات أبيه بنفس صفحة المنتج مو بصفحة ثانية,structural,ar
+يصير العميل يحجز موعد معاينة من داخل التطبيق؟,feature,ar
+خريطة العقار ألوانها غامقة شوي خففوها,cosmetic,ar
+أحسه ناقص بس ما أعرف وش,vague,ar
+كم مدة الـ free trial؟,question,mixed
+Too many screens just to order. Put the order summary and address together,structural,en
+فيه توصيل خارج المملكة؟,question,ar
+ماني مرتاح له,vague,ar
+More space between appointment cards please,cosmetic,en
+في عرض العقارات خل الـ list قبل الـ map,structural,mixed
+هل الـ checkout يحتاج تسجيل دخول؟,question,mixed
+قسم الحصص فوق الاشتراكات,structural,ar
+بصراحة ما حسيت انه متعوب عليه,vague,ar
+Why is insurance on a separate page? Put the existing options with the rental details,structural,en
+Notify buyers when a matching property gets listed,feature,en
+الحجز يحتاج حساب؟,question,ar
+صراحة الـ demo مو مقنعني,vague,mixed
+إذا عندي تأمين هل أدفع مبلغ الكشف؟,question,ar
+How does membership renewal work?,question,en
+خلوا الملخص قبل الدفع,structural,ar
+نقدر نخلي الواحد يحدد وقت استلام قهوته؟,feature,ar
+أبي الـ theme داكن,cosmetic,mixed
+احس مو مضبوط,vague,ar
+خلو الـ app يحسب رسوم التأخير تلقائي,feature,mixed
+العضوية تشمل كل الفروع؟,question,ar
+سعر الفلات وايت مو صح. المفروض ١٦ ريال,content,ar
+Are all the products in stock?,question,en
+بيانات الـ profile تبان للطبيب؟,question,mixed
+Needs a rethink,vague,en
+بصفحة الـ home قسمين لنفس السيارات. ادمجوهم,structural,mixed
+الوصف يقول قماش صيفي وهو شتوي. غيروا هالمعلومة بس,content,ar
+Make the membership badge less flashy,cosmetic,en
+Something feels off. I just can't put my finger on it,vague,en
+كذا ما ينفع الصراحة,vague,ar
+اذا المطعم مقفل الحين اقدر اطلب ولا لا؟,question,ar
+شيلوا تبويب المفضلة المكرر,structural,ar
+المواعيد الماضية والقادمة بصفحات منفصلة ليه؟ اجمعوها بصفحة المواعيد,structural,ar
+ما اقتنعت فيه,vague,ar
+غير اسم وجبة العايلة,content,ar
+قدموا قسم المقبلات,structural,ar
+The listing cards look cramped. Give them more breathing room,cosmetic,en
+أضيفوا تفصيل حسب الطلب,feature,ar
+وسعوا المسافة بين المواعيد,cosmetic,ar
+يبغاله إعادة نظر,vague,ar
+Use softer corners on doctor cards,cosmetic,en
+إذا الحلاق تأخر أبي تنبيه يروح للعميل,feature,ar
+سعر العقار أبيه يلفت النظر أكثر. خلوه بخط أثقل,cosmetic,ar
+نبي تجميد الاشتراك,feature,ar
+ليش العنوان في صفحة مستقلة؟ خلوه مع بيانات التوصيل,structural,ar
+بخانة الـ size اكتب عادي وكبير بدل الأرقام,content,mixed
+ودي المشروبات الباردة تكون قبل الحارة في المنيو,structural,ar
+Could the price be a little bolder?,cosmetic,en
+Put the appointment history under the profile instead of the home screen,structural,en
+وسعوا صور العقارات,cosmetic,ar
+مدري ليش ما دخل مزاجي التطبيق,vague,ar
+حط اختيار الفرع قبل الدكتور وسموه الموقع,structural,ar
+غيروا اسم الباقة لاشتراك شهري,content,ar
+"Who receives the order first, the kitchen or the driver?",question,en
+How is the security deposit returned?,question,en
+للأمانة الـ app مو ذاك الزود. توقعته أحسن,vague,mixed
+Can customers split the bill? We'd like that built in,feature,en
+انقل الـ search فوق قائمة الأقسام,structural,mixed
+ترجمة عيادة الجلدية غلط هنا,content,ar
+لو قفلت التطبيق وفتحته ثاني وش يصير؟ ودي أعرف بس,question,ar
+Use a real photo of the iced latte. That one looks like a milkshake,content,en
+شيل شاشة الـ welcome. خلنا نخش على الحجز على طول,structural,mixed
+أبي الـ calendar يتزامن مع تقويم الحلاق,feature,mixed
+بعض الزباين يطلبون نفس القهوة كل يوم. أبيهم يقدرون يعيدون طلبهم السابق بضغطة,feature,ar
+Are the time slots shown in local time?,question,en
+Add scheduled pickup orders,feature,en
+توقعت quality أحسن من كذا,vague,mixed
+I thought we'd be further along. Hard to say what's missing though,vague,en
+لو طلبت عباية وطلع المقاس غلط هل أقدر أرجعها؟ أسأل عن السياسة الحالية,question,ar
+غمقوا لون الشريط,cosmetic,ar
+صور الوجبات هذي قديمة استخدموا الصور الجديدة,content,ar
+كيف اطلب قهوتي؟,question,ar
+عندنا دخول للنادي بالبطاقة حاليا. أبغى العميل يدخل عن طريق رمز من التطبيق,feature,ar
+Replace that product photo with the back view,content,en
+وسط الشريط حط الـ workout tab,structural,mixed
+Remove the walk-in option,feature,en
+أرقام مدة الاشتراك مره صغيرة كأنها ملاحظة,cosmetic,ar
+الاستبدال الحين يتم يدوي عندنا. نبي العميلة ترفع طلب استبدال من حسابها,feature,ar
+اللون الرمادي للنص باهت ارفعوا التباين,cosmetic,ar
+ضيفوا حاسبة تمويل عقاري,feature,ar
+نهائيا ما جاز لي مدري ليه,vague,ar
+لون زر الحجز نفس الخلفية تقريبا. خلوا التباين أعلى,cosmetic,ar
+صور السيارات بحجم كبير زيادة خلوها أصغر,cosmetic,ar
+للأسف ما عجبني,vague,ar
+That red is too harsh. Can we use a softer shade instead?,cosmetic,en
+Add installment payments to checkout,feature,en
+غيروا الـ label من Daily إلى Per day,content,mixed
+بالـ cards ما ابغى shadow,cosmetic,mixed
+مكتوب استلام المركبة أبيها استلام السيارة,content,ar
+ما أحس الـ prototype جاهز. فيه شي مو راكب,vague,mixed
+الأيقونة حق المقص شكلها ثقيل مرة صغروها,cosmetic,ar
+مو كل واحد يقدر يجي للعيادة. نبي خيار زيارة منزلية,feature,ar
+Do I need an account to book?,question,en
+مكتوب تكفي شخصين وهي تكفي أربعة. عدلوا الوصف,content,ar
+خففوا سماكة الحدود,cosmetic,ar
+أحس الـ icons مره نحيفة. خلها أوضح شوي,cosmetic,mixed
+اختيار الفرع بعد اختيار الباقة مو مناسب. عكسوا الترتيب,structural,ar
+مشوار الـ booking طويل. ادمج اختيار التاريخ والوقت مع بعض,structural,mixed
+Is pickup available at all branches?,question,en
+خلوا الخط أنعم,cosmetic,ar
+Is this just a demo? I want to know if the displayed slots are actual appointments,question,en
+كبروا صور العبايات,cosmetic,ar
+نبي حجز لأكثر من شخص,feature,ar
+نقاط الـ loyalty تنتهي ولا تبقى؟,question,mixed
+مدة الـ rental تنحسب باليوم ولا بالساعة؟,question,mixed
+بالنسبة لي الـ prototype عادي جدا,vague,mixed
+اكتب حلاقة ذقن بدل لحية,content,ar
+الحجز هذا يعتبر نهائي؟ ولا ينتظر موافقة المكتب؟,question,ar
+أحاول أتقبله بس مو قادر. مادري وش أقول غير كذا,vague,ar
+النموذج ما أقنعني الصراحة. ما عندي ملاحظات محددة للحين,vague,ar
+خل وصف الـ beans بالعربي,content,mixed
+عدل الـ FAQ بالعربي. الترجمة الحالية حرفية,content,mixed
+هذا مب المستوى اللي توقعته. خلونا نعيد التفكير فيه كله,vague,ar
+كبروا صورة الكوب شوي,cosmetic,ar
+الـ demo أقل من توقعاتي. ما عندي شي معين أقوله,vague,mixed
+Make the swatches a bit larger,cosmetic,en
+Change sides to add-ons,content,en
+Move the return date above the car list,structural,en
+حسيت فيه شي ناقص. بس ماني عارف وش بالضبط,vague,ar
+اسم تخصص الدكتور مكتوب جراحة عامة. المفروض طب أسرة,content,ar
+زر الرجوع مكانه مو مريح. انقلوه فوق وصغروه شوي,structural,ar
+Put saved listings before the account tab,structural,en
+Move the pickup tab to the first spot,structural,en
+Can we do better overall?,vague,en
+نبغى virtual tours للعقارات. مو بس الصور الحالية,feature,mixed
+خل الـ offers tab آخر شي,structural,mixed
+نحتاج ربط مع نظام العقود عندنا. ما نبي الموظف يدخل البيانات مرتين,feature,ar
+أحيانًا العميل يطلب لوقت الغدا وهو الصبح. خلوا فيه إمكانية يجدول التوصيل,feature,ar
+ممكن نسوي تنبيه للعميلة إذا رجع مقاسها متوفر؟,feature,ar
+لون الـ book now مو واضح أبيه أغمق,cosmetic,mixed
+قسم التخفيضات آخر شي بالقائمة حاليا. قدموه فوق الأقسام الثانية,structural,ar
+I can barely see the selected date. Make the highlight darker,cosmetic,en
+خففوا ظل الكروت,cosmetic,ar
+سموه قهوة اليوم بس,content,ar
+بدل أسود اكتبوا فحمي,content,ar
+Replace the stock gym photos,content,en
+Is the trial free? I'm just checking before I show this to anyone,question,en
+أقدر أستأجر وعمري أقل من خمسة وعشرين؟,question,ar
+زر الـ checkout مكانه غلط. خله تحت ملخص الطلب,structural,mixed
+أيقونة الـ wishlist خلوها قلب مفرغ مو معبي,cosmetic,mixed
+من وين تجي أسعار العقارات الموجودة؟,question,ar
+العقارات هذي تجريبية؟,question,ar
+Could we add deposits for long salon sessions? Just call it a booking fee on screen,feature,en
+I expected a bit more,vague,en
+لازم نضيف رفع صورة الرخصة,feature,ar
+Finding the map takes too long. Give the existing map its own tab,structural,en
+توقعت شي مختلف تماما. ما أعرف كيف أوصفه لكم,vague,ar
+الخلفية ودي تكون بيج. الأسود مخلي المقهى كأنه محل ثاني,cosmetic,ar
+نحتاج login بالهوية الرقمية. شيلوا تسجيل الدخول بكلمة المرور,feature,mixed
+صفحة تأكيد بعد كل فلتر مالها داعي. جمعوها بمكان واحد,structural,ar
+خلفية عرض المنتجات ودي تكون أفتح. لونها الحالي يغطي على تفاصيل العباية,cosmetic,ar
+لون زر الطلب فاقع مره خلوه أهدى,cosmetic,ar
+انقلوا الفلاتر فوق,structural,ar
+كم يوم تستغرق الشحنة عادة؟,question,ar
+هل الـ listing له مدة صلاحية؟,question,mixed
+وش الفرق بين الحجز المؤكد والمعلق؟,question,ar
+This needs more work,vague,en
+إذا انتهى اشتراكي هل يظل حسابي موجود؟,question,ar
+بدل ما صفحة لكل حلاق حطوهم كلهم بقائمة وحدة,structural,ar
+خل المريض يقدر يحجز لأمه من حسابه,feature,ar
+Not what I had in mind,vague,en
+Rename stylists to barbers,content,en
+أسماء الـ services كلها خلها بالعربي. حتى أسماء القصات,content,mixed
+Show actual interior photos. Those are renderings,content,en
+فيه عملاء يبون يرجعون السيارة بمدينة ثانية. أبي الخيار هذا موجود بالحجز,feature,ar
+حواف البطاقات حادة شوي. ودي تكون دائرية أكثر,cosmetic,ar
+صححوا سعر التأمين,content,ar
+يربط مع الساعة الذكية عشان يحسب نشاط المشترك,feature,ar
+خط المنيو صغير مرة. كبر الـ font درجتين,cosmetic,mixed
+الصراحة مو مقتنع بالـ concept. أحسه ما وصل للي ببالي,vague,mixed
+Haircuts take forty minutes not thirty. Correct the duration shown,content,en
+بعد الـ booking يطلع الموعد للموظف مباشرة؟,question,mixed
+السيارة هذي سبعة ركاب مو خمسة. صححوا العدد المكتوب,content,ar
+بالتصنيف اكتب فيلا مو منزل,content,ar
+Show the consultation price as SAR 150,content,en
+Move the existing renew button into the membership page,structural,en
+وين الـ wow اللي توقعته؟ يمكن المشكلة مني بس,vague,mixed
+التأمين إجباري ولا اختياري؟,question,ar
+بالـ filter حق نوع العقار خلو الخيارات شقة وفيلا ودوبلكس,content,mixed
+Let members share a guest pass,feature,en
+خلفية الـ app أبيها أبيض مو سكري,cosmetic,mixed
+الحي الظاهر هنا غلط. المفروض مكتوب شمال المدينة,content,ar
+فيه شي مب مريحني فيه مدري وش,vague,ar
+Support hourly rentals too,feature,en
+لو الحلاق ما حضر وش يصير بالحجز؟ هذا اللي ودي أفهمه,question,ar
+المسافات بين صور الأكل كبيرة شوي قللوها,cosmetic,ar
+الخط العربي مو حلو على هالتصميم غيروا نوعه,cosmetic,ar
+Are these prices negotiable?,question,en
+Can you make the mileage text easier to read?,cosmetic,en
+المواعيد تتأكد تلقائي؟,question,ar
+اكتب المساحة بالمتر المربع,content,ar
+Make the delivery fee text bigger,cosmetic,en
+Use photos of the actual rental fleet,content,en
+عندي زرين يفتحون نفس المنيو. شيلوا اللي فوق وغيروا لون الثاني,structural,ar
+كلمة patient استبدلوها بالمراجع. أحسها أنسب عندنا,content,mixed
+محتاج تطوير واجد,vague,ar
+It doesn't feel ready yet,vague,en
+سموه الملف الصحي,content,ar
+Please remove cash payments. We only accept card payments at the counter,feature,en
+Put the contact button in the footer,structural,en
+ودي بشي أفضل من كذا بكثير,vague,ar
+الطلب بعد ما ينقبل اقدر ألغيه؟ بس أبي أفهم النظام,question,ar
+ودي أضيف auto renewal للباقات. العميل يقدر يطفيه متى ما بغى,feature,mixed
+مو زي اللي تخيلته,vague,ar
+Allow patients to upload their lab results before the appointment,feature,en
+ابغى نقاط ولاء,feature,ar
+Pretty underwhelming overall,vague,en
+مو هذا اللي طلبناه,vague,ar
+Annual plan says 2400. It should say 2100,content,en
+نبي الـ app يوصي بالمقاس بناء على قياسات العميلة,feature,mixed
+بدل مشروب بارد اكتبوا قهوة باردة,content,ar
+كنت متحمس له قبل أشوفه. الحين ما أدري وش أقول,vague,ar
+حط السلة تحت,structural,ar
+حطوا صور الكراسي الحقيقية بدال الصور اللي موجودة,content,ar
+Keep the existing size selector next to the add-to-cart button,structural,en
+ترتيب القائمة ملخبط قدموا صفحة العضوية على الملف الشخصي,structural,ar
+This isn't quite it,vague,en
+احس يبغاله شغل اكثر بكثير,vague,ar
+نحتاج mobile wallet payments. مو كل الناس معها البطاقة وقت الطلب,feature,mixed
+العقار إذا انباع هل يظل ظاهر؟ أبي أعرف كيف النظام يتعامل معه,question,ar
+أضيفوا استشارة عن بعد,feature,ar
+صغروا الـ map pins شوي,cosmetic,mixed
+المواعيد تكون أول تبويب,structural,ar
+نقلوا التقويم فوق,structural,ar
+اكتب الـ shipping policy بالعربي. وخلو صياغتها أبسط,content,mixed
+ما نبغى الدفع عند الاستلام شيلوا هالخيار,feature,ar
+شاشة بيانات المستأجر طويلة. وزعوا الخانات الحالية على صفحتين,structural,ar
+أبي الـ order يروح للمطبخ تلقائي بعد الدفع,feature,mixed
+أسماء الأطباء طالعة بخط صغير. خلوا حجمها أكبر,cosmetic,ar
+رسوم الـ delivery ثابتة؟,question,mixed
+اكتبوا أيام عمل النادي بشكل كامل,content,ar
+كم رسوم التوصيل؟,question,ar
+هل سعر القهوة شامل الضريبة؟,question,ar
+المقاسات لازم تعرضونها بالأرقام بدل الحروف,content,ar
+صفحة اختيار الحجم لحالها مالها داعي. خلو الاختيار بنفس صفحة المشروب,structural,ar
+ضيفوا تتبع للمندوب,feature,ar

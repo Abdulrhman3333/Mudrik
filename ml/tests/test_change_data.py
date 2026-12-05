@@ -18,7 +18,7 @@ def test_build_splits_half_stratified_and_human_only():
     assert len(data) == 60
     assert (data['split'] == 'test').sum() == 30
     assert set(data.groupby('label')['split'].apply(lambda s: (s == 'test').sum())) == {5}
-    assert cd.audit(data)['non_human_in_test'] == 0
+    assert cd.audit(data)['train_sources_in_test'] == 0
 
 
 def test_test_size_caps_at_300():

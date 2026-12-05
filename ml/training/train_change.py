@@ -24,7 +24,7 @@ from sklearn.calibration import CalibratedClassifierCV
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import GroupShuffleSplit, StratifiedKFold
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
@@ -33,21 +33,41 @@ from ml.training import change_data as cd
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'data' / 'change_requests' / 'raw'
-GENERATED = ROOT / 'data' / 'change_requests' / 'generated.csv'
+CR = ROOT / 'data' / 'change_requests'
+GENERATED = CR / 'generated.csv'               # synthetic, train only
+GENERATED_B = CR / 'generated_b.csv'           # synthetic, train only
+REVIEWS = CR / 'reviews' / 'reviews_labelled.csv'  # real app reviews, 2 annotators, 5-fold CV
+TEST_HOLDOUT = CR / 'test_prototype.csv'       # prototype-style messages, test only, never trained on
+BUILT = ROOT / 'data' / 'change_requests.csv'
 ARTIFACT = ROOT / 'models' / 'change_clf'
 DEFAULT_THRESHOLD = 0.6
 
 
-def load_dataset(raw_dir=RAW, generated=GENERATED, seed=42) -> pd.DataFrame:
-    """Human messages (split train/test) + synthetic train-only messages."""
+def load_dataset(raw_dir=RAW, generated=GENERATED, seed=42, verbose=False) -> pd.DataFrame:
+    """Test slices first (so nothing generated can collide with them), then train-only messages.
+
+    Test: team messages' test half (if any), the prototype-style hold-out; real app reviews are scored by CV.
+    Train: team messages' train half and the synthetic sets. Near duplicates of
+    any test row are removed from train.
+    """
     try:
         data = cd.build(cd.load_raw(raw_dir), seed=seed)
     except (FileNotFoundError, ValueError) as e:
         if 'fix these rows' in str(e):
             raise
         data = pd.DataFrame(columns=cd.COLUMNS)
+    if REVIEWS.exists():
+        rev = pd.read_csv(REVIEWS, dtype=str).assign(language='ar', writer='app_review')
+        data = cd.add_test_slice(data, rev[['text', 'label', 'language', 'writer']], 'human_review', 'r', split='cv')
+    if TEST_HOLDOUT.exists():
+        data = cd.add_test_slice(data, pd.read_csv(TEST_HOLDOUT, dtype=str).assign(writer='holdout'), 'holdout', 't')
     if Path(generated).exists():
-        data = cd.add_generated(data, pd.read_csv(generated, dtype=str))
+        data = cd.add_generated(data, pd.read_csv(generated, dtype=str), writer='synthetic', prefix='gc')
+    if GENERATED_B.exists():
+        data = cd.add_generated(data, pd.read_csv(GENERATED_B, dtype=str), writer='synthetic', prefix='gg')
+    data, dropped = cd.drop_near_duplicates(data)
+    if verbose:
+        print(f'dropped {dropped} train rows too close to a test row')
     return data
 
 
@@ -97,6 +117,19 @@ def evaluate(model, frame):
     return out
 
 
+def cross_val_predict_slice(model_name, base, part, k=5, seed=42):
+    """Predict each row of `part` with a model trained on `base` + the other k-1 folds of `part`."""
+    pred = np.empty(len(part), dtype=object)
+    strat = part['label'].where(part['label'].map(part['label'].value_counts()) >= k, 'rare')
+    for fit_idx, pred_idx in StratifiedKFold(k, shuffle=True, random_state=seed).split(part, strat):
+        m = candidates(seed)[model_name]
+        m.fit(pd.concat([base['text'], part['text'].iloc[fit_idx]]), pd.concat([base['label'], part['label'].iloc[fit_idx]]))
+        pred[pred_idx] = m.predict(part['text'].iloc[pred_idx])
+    out = metrics.classification_metrics(part['label'], pred, cd.LABELS)
+    out['missed_feature_rate'] = metrics.missed_feature_rate(part['label'], pred)
+    return out
+
+
 def train(data: pd.DataFrame, out_dir=ARTIFACT, seed=42) -> dict:
     tr, va = split_train_val(data, seed=seed)
     results = {}
@@ -108,11 +141,18 @@ def train(data: pd.DataFrame, out_dir=ARTIFACT, seed=42) -> dict:
     best.fit(tr['text'], tr['label'])
     proba = best.predict_proba(va['text'])
     threshold, rule = choose_threshold(proba, va['label'], list(best.classes_))
-    best.fit(pd.concat([tr, va])['text'], pd.concat([tr, va])['label'])  # final model uses all train rows
+    base = pd.concat([tr, va])
+    cv_part = data[data['split'] == 'cv'].reset_index(drop=True)
+    by_source = {}
+    if len(cv_part) >= 25:  # real reviews: honest score by 5-fold CV, then they join training
+        by_source[cv_part['source'].iloc[0] + '_cv5'] = cross_val_predict_slice(best_name, base, cv_part, seed=seed)
+    final_rows = pd.concat([base, cv_part])
+    best.fit(final_rows['text'], final_rows['label'])  # final model: all train rows + cv rows
 
     test = data[data['split'] == 'test']
     test_result = evaluate(best, test) if len(test) else None
-    train_rows = data[data['split'] == 'train']
+    by_source |= {src: evaluate(best, part) for src, part in test.groupby('source')}
+    train_rows = final_rows
     version = f"change_clf-{date.today():%Y%m%d}-{hashlib.sha256(pd.util.hash_pandas_object(train_rows[['text', 'label']]).values.tobytes()).hexdigest()[:8]}"
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -120,27 +160,34 @@ def train(data: pd.DataFrame, out_dir=ARTIFACT, seed=42) -> dict:
     manifest = {
         'model_version': version, 'model': best_name, 'threshold': threshold, 'threshold_rule': rule,
         'labels': list(best.classes_),
-        'train_rows': int(len(train_rows)), 'synthetic_share_of_train': float((train_rows['source'] != 'human').mean()),
-        'human_test_rows': int(len(test)),
+        'train_rows': int(len(train_rows)), 'synthetic_share_of_train': float((train_rows['source'] == 'synthetic').mean()),
+        'test_rows': int(len(test)), 'cv_rows': int(len(cv_part)),
         'validation': {n: {'macro_f1': r['macro_f1'], 'missed_feature_rate': r['missed_feature_rate']} for n, r in results.items()},
         'validation_note': 'validation rows come from train; if train is synthetic, these are NOT test scores',
         'test': None if test_result is None else {k: test_result[k] for k in ('macro_f1', 'accuracy', 'missed_feature_rate', 'confusion_matrix', 'labels')},
+        'test_by_source': {src: {k: r[k] for k in ('macro_f1', 'accuracy', 'missed_feature_rate')} | {'rows': int(np.sum(r['confusion_matrix']))}
+                           for src, r in by_source.items()},
+        'test_note': ('holdout = prototype-style messages, never trained on. '
+                      'human_review_cv5 = real Arabic app reviews (Arb-AppsReview), two blind annotators '
+                      '(kappa in data/change_requests/README.md), scored by 5-fold CV; they are in the final model\'s training data'),
         'python': platform.python_version(), 'sklearn': sklearn.__version__,
         'sha256': hashlib.sha256((out_dir / 'model.joblib').read_bytes()).hexdigest(),
         'trained_or_pretrained': 'trained from scratch (TF-IDF features)',
     }
     (out_dir / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
-    return {'manifest': manifest, 'validation': results, 'test': test_result}
+    return {'manifest': manifest, 'validation': results, 'test': test_result, 'test_by_source': by_source}
 
 
 def main():
-    data = load_dataset()
+    data = load_dataset(verbose=True)
+    data.to_csv(BUILT, index=False)
     print(cd.audit(data) | {'labels_by_split': '...'})
     out = train(data)
     m = out['manifest']
     print(json.dumps({k: m[k] for k in ('model_version', 'model', 'threshold', 'threshold_rule', 'train_rows',
-                                        'synthetic_share_of_train', 'human_test_rows', 'validation')}, indent=1))
-    print('human test:', 'not available yet' if out['test'] is None else {k: out['test'][k] for k in ('macro_f1', 'missed_feature_rate')})
+                                        'synthetic_share_of_train', 'test_rows', 'cv_rows', 'validation')}, indent=1))
+    print('test (all):', 'not available yet' if out['test'] is None else {k: out['test'][k] for k in ('macro_f1', 'missed_feature_rate')})
+    print('test by source:', json.dumps(m['test_by_source'], indent=1))
 
 
 if __name__ == '__main__':

@@ -1,3 +1,7 @@
 model_id,owner,variant,split,language,metric,value,baseline_value,artifact_version,data_version,notes
-scope_optimizer,M3,ILP,30 gold over-budget,,constraint_violations,0,,ilp-pulp-cbc,gold_scenarios v1 + demo catalog,
+scope_optimizer,M3,ILP,30 gold over-budget,,constraint_violations,0.0,,ilp-pulp-cbc,gold_scenarios v1 + demo catalog,
 scope_optimizer,M3,ILP,30 gold over-budget,,value_kept,0.625,0.625,ilp-pulp-cbc,gold_scenarios v1 + demo catalog,baseline = greedy value per SAR
+change_clf,M3,tfidf_svm,holdout test (240),ar/en/mixed,macro_f1,0.875,0.048,change_clf-20261205-3846fda4,change_requests v2 (synthetic train + real reviews),baseline = majority class
+change_clf,M3,tfidf_svm,holdout test (240),ar/en/mixed,missed_feature_rate,0.0,0.0,change_clf-20261205-3846fda4,change_requests v2 (synthetic train + real reviews),before diff guard
+change_clf,M3,tfidf_svm,real reviews 5-fold CV (177),ar,macro_f1,0.52,0.111,change_clf-20261205-3846fda4,change_requests v2 (synthetic train + real reviews),baseline = majority class
+change_clf,M3,tfidf_svm,real reviews 5-fold CV (177),ar,missed_feature_rate,0.0,0.0,change_clf-20261205-3846fda4,change_requests v2 (synthetic train + real reviews),before diff guard
