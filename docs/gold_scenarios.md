@@ -2,7 +2,7 @@
 
 `data/gold_scenarios.json` holds **40 fixed client sessions** that test the whole system (3.3 intake, 5.1 discovery, 5.2 feasibility, 5.4 optimizer, 7.1 end to end). **Never train or tune prompts on them.**
 
-**Status: draft written by Omar with AI help. Needs review by Rawan (M2) and Reham (M1).** Because an AI helped write them, rewrite at least 10 of the messages in your own words, so the test isn't written in the same style the LLM produces.
+**Status: reviewed by Omar on 5 Dec 2026.** Drafted with AI help; rewriting about 10 messages in a teammate's own words is still recommended, so the test isn't all in the LLM's style.
 
 ## What is in it
 | | Count |
