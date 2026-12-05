@@ -1,1 +1,1441 @@
-[]
+[
+ {
+  "id": "G001",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "السلام عليكم، عندي كوفي في الرياض وأبي تطبيق الناس يطلبون منه ويستلمون من الفرع",
+   "يسجلون برقم الجوال، يشوفون المنيو وتفاصيل كل مشروب، يضيفون للسلة ويدفعون مدى",
+   "وأبي العميل يعرف حالة طلبه: انستلم، يتجهز، جاهز. الميزانية حدود 50,000 ريال وأبيه خلال شهرين، آيفون وأندرويد"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "cart",
+   "checkout_pickup",
+   "mada_payment",
+   "phone_otp_login",
+   "order_tracking_status",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_pickup"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 50000,
+  "deadline_weeks": 8,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G002",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "We run a burger place with delivery across Riyadh and want our own app instead of paying aggregator commission.",
+   "Menu with photos, item options like extra cheese or no onions, cart, delivery to the customer address with a map pin, and a live map of the driver.",
+   "Payment by mada and Apple Pay. Login with phone number. Budget is about 55,000 SAR, we would like it in 3 months, iOS and Android."
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "product_options",
+   "cart",
+   "checkout_delivery",
+   "mada_payment",
+   "apple_pay",
+   "order_tracking_live_map",
+   "phone_otp_login",
+   "location_picker",
+   "google_maps_view",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_delivery",
+   "order_tracking_live_map"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 55000,
+  "deadline_weeks": 12,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G003",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "mixed",
+  "messages": [
+   "هلا، عندي محل عصيرات صغير وأبي app بسيط",
+   "منيو، cart، يطلب ويستلم من المحل والدفع كاش عند الاستلام. وأهم شي stamp card: كل 10 عصيرات الحادي عشر مجاني",
+   "الدخول برقم الجوال. budget تقريبا 45,000 ريال، خلال 6 أسابيع"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_pickup",
+   "cash_payment",
+   "loyalty_stamps",
+   "phone_otp_login",
+   "user_profile",
+   "order_history"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart",
+   "loyalty_stamps"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 45000,
+  "deadline_weeks": 6,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G004",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "عندي مخبز كيك وحلويات، الطلبات أغلبها مناسبات وتنحجز قبل بيوم أو يومين",
+   "أبي العميل يختار الكيكة ويحدد الحجم والكتابة اللي عليها، ويختار يوم ووقت الاستلام",
+   "الدفع STC Pay، والتسجيل بالإيميل عادي. معي 50,000 ريال والمدة شهرين ونص"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "product_options",
+   "cart",
+   "scheduled_orders",
+   "checkout_pickup",
+   "stc_pay",
+   "email_login"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "product_options",
+   "scheduled_orders"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 50000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G005",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "Shawarma restaurant, two branches, we do delivery only.",
+   "Customers should log in with their phone, order from the menu, pay cash on delivery, use promo codes we send on Instagram, and reorder their last order in one tap.",
+   "Our budget is 35,000 SAR and we hope to launch in 10 weeks."
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_delivery",
+   "cash_payment",
+   "promo_codes",
+   "phone_otp_login",
+   "reorder",
+   "location_picker",
+   "order_history",
+   "google_maps_view",
+   "user_profile"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_delivery"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 35000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G006",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "احنا سلسلة كوفيهات، عندنا 6 فروع في الرياض والخرج",
+   "العميل يختار الفرع ويشوف منيو الفرع وأوقاته، يطلب ويستلم، ويجمع نقاط مع كل طلب ويستبدلها",
+   "نحتاج لوحة تحكم ويب للإدارة نعدل فيها المنيو ونشوف الطلبات. الدفع مدى. الميزانية 55,000 ريال، حدود 3 شهور ونص"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "cart",
+   "checkout_pickup",
+   "mada_payment",
+   "multi_branch",
+   "loyalty_points_basic",
+   "phone_otp_login",
+   "admin_dashboard_basic",
+   "user_profile",
+   "order_history"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "multi_branch",
+   "loyalty_points_basic",
+   "admin_dashboard_basic"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 55000,
+  "deadline_weeks": 14,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G007",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "mixed",
+  "messages": [
+   "مطعم ramen، الطلب من الجوال والاستلام من المطعم",
+   "المهم عندي kitchen display: شاشة في المطبخ تطلع فيها الطلبات أول بأول بدل الورق",
+   "الدفع mada، login بالجوال. budget 75,000 وتقريبا شهرين"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "cart",
+   "checkout_pickup",
+   "mada_payment",
+   "kitchen_display",
+   "phone_otp_login",
+   "admin_dashboard_basic"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart",
+   "kitchen_display"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 75000,
+  "deadline_weeks": 8,
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G008",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "أبي تطبيق مثل هنقرستيشن بس لمطعمي: منيو، إضافات لكل وجبة، سلة، توصيل مع خريطة السواق مباشرة",
+   "ونقاط ولاء، ودفع مدى وآبل باي، والدخول بالجوال",
+   "ميزانيتي 21,000 ريال بس، وأبيه خلال شهر"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "product_options",
+   "cart",
+   "checkout_delivery",
+   "mada_payment",
+   "apple_pay",
+   "order_tracking_live_map",
+   "loyalty_points_basic",
+   "phone_otp_login",
+   "location_picker",
+   "google_maps_view",
+   "push_notifications",
+   "user_profile",
+   "order_history"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_delivery",
+   "order_tracking_live_map"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 21000,
+  "deadline_weeks": 4,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "over_budget"
+  ]
+ },
+ {
+  "id": "G009",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "Bakery chain with 4 branches. We need ordering with pickup, a points program, a web admin and sales analytics per branch.",
+   "Phone login and mada payment.",
+   "We can only spend 18,000 SAR this year. Six weeks would be ideal."
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "cart",
+   "checkout_pickup",
+   "mada_payment",
+   "multi_branch",
+   "loyalty_points_basic",
+   "admin_dashboard_basic",
+   "analytics_basic",
+   "phone_otp_login",
+   "user_profile",
+   "order_history"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "multi_branch",
+   "admin_dashboard_basic",
+   "analytics_basic"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 18000,
+  "deadline_weeks": 6,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "over_budget"
+  ]
+ },
+ {
+  "id": "G010",
+  "category": "ordering",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "عندنا مطبخ سحابي ونبي تطبيق للعملاء يطلبون ويتتبعون السواق على الخريطة، الدفع مدى أو كاش",
+   "ونبي كمان تطبيق ثاني للسواقين نفسهم، يستلمون فيه الطلبات ويحدثون حالتها",
+   "الميزانية 50,000 ريال، والمدة 3 شهور"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "cart",
+   "checkout_delivery",
+   "cash_payment",
+   "mada_payment",
+   "order_tracking_live_map",
+   "phone_otp_login",
+   "location_picker",
+   "google_maps_view",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_delivery"
+  ],
+  "expected_unsupported": [
+   {
+    "catalog_id": "driver_app",
+    "title": "Driver app",
+    "expected_status": "not_offered"
+   }
+  ],
+  "budget_sar_max": 50000,
+  "deadline_weeks": 12,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "unsupported_feature"
+  ]
+ },
+ {
+  "id": "G011",
+  "category": "ordering",
+  "brief_type": "vague",
+  "language": "ar",
+  "messages": [
+   "عندي مطعم وأبي الزباين يطلبون بدون ما يتصلون علينا، التلفون ما يوقف وقت الذروة",
+   "ما أدري وش لازم يكون في التطبيق، أنتم أخبر"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_pickup",
+   "phone_otp_login"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": null,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G012",
+  "category": "ordering",
+  "brief_type": "vague",
+  "language": "en",
+  "messages": [
+   "I own a coffee shop. I want customers to come back more often. Maybe an app?",
+   "Not sure what features. Something modern. Budget around 50,000 SAR."
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "cart",
+   "checkout_pickup",
+   "loyalty_points_basic",
+   "phone_otp_login",
+   "user_profile",
+   "order_history"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "loyalty_points_basic"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 50000,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G013",
+  "category": "ordering",
+  "brief_type": "vague",
+  "language": "mixed",
+  "messages": [
+   "أبي app لمحل الحلويات حقي، الناس دايم يسألون بالواتساب هل توصلون",
+   "ما عندي فكرة واضحة، بس أبي شي مرتب ويخفف علي الواتساب"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "cart",
+   "checkout_delivery",
+   "phone_otp_login",
+   "location_picker",
+   "google_maps_view"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "checkout_delivery"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": null,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G014",
+  "category": "ordering",
+  "brief_type": "vague",
+  "language": "ar",
+  "messages": [
+   "أفكر أسوي تطبيق لمحمصة القهوة حقتي",
+   "شفت محامص ثانية عندها تطبيقات وأبي مثلهم، الميزانية مو مشكلة كبيرة، تقريبا 40,000"
+  ],
+  "expected_feature_ids": [
+   "menu_catalog",
+   "product_detail",
+   "cart",
+   "checkout_pickup",
+   "mada_payment",
+   "phone_otp_login"
+  ],
+  "must_have_ids": [
+   "menu_catalog",
+   "cart"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 40000,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G015",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "عندي صالون حلاقة رجالي، 5 حلاقين",
+   "أبي العميل يختار الخدمة: حلاقة، دقن، تنظيف بشرة، ويختار الحلاق اللي يبيه، ويشوف الأوقات الفاضية ويحجز",
+   "ويوصله تذكير قبل الموعد بساعة. الدخول بالجوال. معي 45,000 ريال وأبيه خلال شهرين"
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "staff_selection",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "booking_reminders",
+   "phone_otp_login",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "service_list",
+   "staff_selection",
+   "time_slot_picker"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 45000,
+  "deadline_weeks": 8,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G016",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "Car detailing studio. Customers book a slot, pay a 50 SAR deposit by mada to confirm, and can cancel or reschedule up to 24 hours before.",
+   "Phone login. Budget 30,000 SAR, 10 weeks."
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "deposit_payment",
+   "booking_cancellation",
+   "phone_otp_login",
+   "mada_payment"
+  ],
+  "must_have_ids": [
+   "booking_calendar",
+   "deposit_payment",
+   "booking_cancellation"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 30000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G017",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "mixed",
+  "messages": [
+   "عندنا studio للـ fitness classes: يوغا وكروس فت",
+   "الأعضاء يشترون packages، مثلا 10 حصص، ويحجزون الكلاس. إذا الكلاس full يدخلون waitlist",
+   "وبعضهم يبي يحجز نفس الكلاس كل أسبوع تلقائي. الدخول بالجوال. budget 45,000 ريال، 3 شهور"
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "packages_memberships",
+   "waitlist",
+   "recurring_bookings",
+   "phone_otp_login",
+   "mada_payment",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "packages_memberships",
+   "waitlist",
+   "recurring_bookings"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 45000,
+  "deadline_weeks": 12,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G018",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "احنا مكتب استشارات قانونية، 4 محامين",
+   "العميل يحجز استشارة مع محامي معين، والحجز ينزل تلقائي في تقويم قوقل حق المحامي",
+   "ونبي لوحة ويب للسكرتارية. التسجيل بالإيميل. ميزانيتنا 40,000 ريال والمدة 3 شهور"
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "staff_selection",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "calendar_sync",
+   "admin_dashboard_basic",
+   "email_login"
+  ],
+  "must_have_ids": [
+   "staff_selection",
+   "booking_calendar",
+   "calendar_sync"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 40000,
+  "deadline_weeks": 12,
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G019",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "Small dental clinic, one dentist. Patients should pick a service and a time, get a confirmation and a reminder the day before.",
+   "Phone number login. We have 40,000 SAR and would like it in 6 weeks."
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "booking_reminders",
+   "phone_otp_login",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_reminders"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 40000,
+  "deadline_weeks": 6,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G020",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "عندي مركز تدريب شخصي، 6 مدربين",
+   "العميل يختار المدرب ويحجز جلسة، وبعد الجلسة يقيم المدرب بالنجوم ويكتب رأيه",
+   "الدخول بالجوال، الميزانية 45,000 ريال وخلال شهرين"
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "staff_selection",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "ratings_reviews",
+   "phone_otp_login",
+   "user_profile"
+  ],
+  "must_have_ids": [
+   "service_list",
+   "staff_selection",
+   "ratings_reviews"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 45000,
+  "deadline_weeks": 8,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G021",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "mixed",
+  "messages": [
+   "spa بثلاث فروع، نبي حجز مع اختيار الموظفة، deposit بمدى، packages، وsync مع تقويم الموظفات، ولوحة admin",
+   "الدخول بالجوال",
+   "الميزانية المتاحة 18,000 ريال وأبيه جاهز خلال شهر"
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "staff_selection",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "deposit_payment",
+   "packages_memberships",
+   "calendar_sync",
+   "admin_dashboard_basic",
+   "phone_otp_login",
+   "mada_payment"
+  ],
+  "must_have_ids": [
+   "booking_calendar",
+   "deposit_payment",
+   "packages_memberships",
+   "calendar_sync"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 18000,
+  "deadline_weeks": 4,
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "tags": [
+   "over_budget"
+  ]
+ },
+ {
+  "id": "G022",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "Tutoring center: parents book weekly lessons, buy lesson packages, join waitlists and chat with the tutor inside the app.",
+   "Phone login, reminders before each lesson.",
+   "Budget is 19,000 SAR, five weeks."
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "booking_reminders",
+   "waitlist",
+   "recurring_bookings",
+   "packages_memberships",
+   "in_app_chat",
+   "phone_otp_login",
+   "push_notifications",
+   "mada_payment",
+   "user_profile"
+  ],
+  "must_have_ids": [
+   "recurring_bookings",
+   "packages_memberships",
+   "in_app_chat"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 19000,
+  "deadline_weeks": 5,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "over_budget"
+  ]
+ },
+ {
+  "id": "G023",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "عندي مغسلة سيارات متنقلة، العميل يحجز موعد ونجيه لبيته",
+   "وأبي نظام دعوة: العميل يرسل كود لصاحبه، وإذا حجز صاحبه ياخذون الاثنين غسلة مجانية",
+   "الدخول بالجوال، معي 30,000 ريال، شهرين ونص"
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "phone_otp_login"
+  ],
+  "must_have_ids": [
+   "booking_calendar",
+   "time_slot_picker"
+  ],
+  "expected_unsupported": [
+   {
+    "catalog_id": "referral_program",
+    "title": "Referral program",
+    "expected_status": "not_offered"
+   }
+  ],
+  "budget_sar_max": 30000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "unsupported_feature"
+  ]
+ },
+ {
+  "id": "G024",
+  "category": "booking",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "We organise desert camping trips. Customers book a trip date and get reminders.",
+   "Our guides work in the desert with no signal, so the app must work fully offline and sync later.",
+   "Phone login. Budget 25,000 SAR, 10 weeks."
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "booking_reminders",
+   "phone_otp_login",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "booking_calendar",
+   "time_slot_picker"
+  ],
+  "expected_unsupported": [
+   {
+    "catalog_id": "offline_mode",
+    "title": "Offline mode",
+    "expected_status": "not_offered"
+   }
+  ],
+  "budget_sar_max": 25000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "unsupported_feature"
+  ]
+ },
+ {
+  "id": "G025",
+  "category": "booking",
+  "brief_type": "vague",
+  "language": "ar",
+  "messages": [
+   "عندي عيادة تجميل والمواعيد عندنا فوضى، نضيع وقت بالاتصالات والواتساب",
+   "أبي حل، ما أعرف وش بالضبط"
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "phone_otp_login"
+  ],
+  "must_have_ids": [
+   "booking_calendar",
+   "time_slot_picker"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": null,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G026",
+  "category": "booking",
+  "brief_type": "vague",
+  "language": "mixed",
+  "messages": [
+   "نادي padel، الملاعب تنحجز بالواتساب وكثير ناس ما يجون",
+   "أبي شي يقلل الـ no-shows، budget تقريبا 40,000"
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "booking_reminders",
+   "phone_otp_login",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "booking_calendar",
+   "booking_reminders"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 40000,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G027",
+  "category": "booking",
+  "brief_type": "vague",
+  "language": "en",
+  "messages": [
+   "I am a photographer and I want clients to book sessions more easily.",
+   "Honestly I do not know what the app should have."
+  ],
+  "expected_feature_ids": [
+   "service_list",
+   "booking_calendar",
+   "time_slot_picker",
+   "booking_confirmation",
+   "phone_otp_login"
+  ],
+  "must_have_ids": [
+   "service_list",
+   "booking_calendar"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": null,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G028",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "مكتب عقار في الرياض، نبي تطبيق نعرض فيه الشقق اللي للإيجار",
+   "كل شقة لها صور وتفاصيل، والعميل يفلتر بالحي والسعر وعدد الغرف، ويحفظ المفضلة، ويتصل أو يكلمنا واتساب بضغطة",
+   "الدخول بالجوال. الميزانية 45,000 ريال وخلال شهرين"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_filters",
+   "contact_owner_call",
+   "favorites",
+   "phone_otp_login",
+   "search_basic",
+   "user_profile"
+  ],
+  "must_have_ids": [
+   "listing_feed",
+   "listing_filters",
+   "contact_owner_call"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 45000,
+  "deadline_weeks": 8,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G029",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "We list chalets and rest houses for weekend rent around Riyadh.",
+   "Users browse a feed or a map, filter by area, price and pool, see photo galleries, and save searches to get alerts for new listings.",
+   "Phone login. Budget 35,000 SAR, 10 weeks."
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_map_view",
+   "listing_filters",
+   "saved_searches",
+   "phone_otp_login",
+   "google_maps_view",
+   "search_basic",
+   "push_notifications"
+  ],
+  "must_have_ids": [
+   "listing_map_view",
+   "listing_filters",
+   "saved_searches"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 35000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G030",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "mixed",
+  "messages": [
+   "marketplace للسيارات المستعملة: البائع ينزل إعلان سيارته مع الصور",
+   "احنا نراجع الإعلانات من لوحة web قبل النشر، والمشتري يكلم البائع بـ chat داخل التطبيق",
+   "login بالجوال. budget 60,000 ريال، تقريبا 3 شهور ونص"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_submission",
+   "listing_moderation",
+   "contact_owner_chat",
+   "phone_otp_login",
+   "user_profile",
+   "admin_dashboard_basic",
+   "in_app_chat"
+  ],
+  "must_have_ids": [
+   "listing_submission",
+   "listing_moderation",
+   "contact_owner_chat"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 60000,
+  "deadline_weeks": 14,
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G031",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "تطبيق إعلانات لمعدات المطاعم المستعملة",
+   "البائع يقدر يدفع عشان إعلانه يطلع فوق، والمشتري يحفظ الإعلان ويجيه تنبيه إذا نزل السعر",
+   "فيه فلاتر وصور. الدخول بالجوال. ميزانيتي 40,000 ريال و10 أسابيع"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_filters",
+   "featured_listings",
+   "price_alerts",
+   "phone_otp_login",
+   "search_basic",
+   "mada_payment",
+   "favorites",
+   "push_notifications",
+   "user_profile"
+  ],
+  "must_have_ids": [
+   "featured_listings",
+   "price_alerts"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 40000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G032",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "Pet adoption listings for a Riyadh shelter network. Each pet has photos and details, users search and filter by type and age, and call the shelter.",
+   "Phone login. Budget 35,000 SAR, 8 weeks."
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "search_basic",
+   "search_filters",
+   "contact_owner_call",
+   "phone_otp_login"
+  ],
+  "must_have_ids": [
+   "listing_feed",
+   "search_filters",
+   "contact_owner_call"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 35000,
+  "deadline_weeks": 8,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G033",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "أبي تطبيق يعرض محلات للتقبيل في الرياض",
+   "كل محل له صور وموقعه على الخريطة، والمهتم يتصل على صاحب المحل مباشرة",
+   "التسجيل بالجوال، الميزانية 40,000 ريال وأبيه خلال شهرين"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_map_view",
+   "contact_owner_call",
+   "phone_otp_login",
+   "google_maps_view"
+  ],
+  "must_have_ids": [
+   "listing_map_view",
+   "contact_owner_call"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 40000,
+  "deadline_weeks": 8,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G034",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "mixed",
+  "messages": [
+   "منصة لإعلانات الوظائف الجزئية للطلاب في الرياض",
+   "الشركات تنزل الإعلان، واحنا نراجعه من web dashboard، والطالب يفلتر حسب المجال والحي",
+   "login بالجوال. budget 45,000 ريال، 10 أسابيع"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_filters",
+   "listing_submission",
+   "listing_moderation",
+   "phone_otp_login",
+   "search_basic",
+   "user_profile",
+   "admin_dashboard_basic"
+  ],
+  "must_have_ids": [
+   "listing_submission",
+   "listing_moderation",
+   "listing_filters"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 45000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "tags": []
+ },
+ {
+  "id": "G035",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "ar",
+  "messages": [
+   "أبي منصة عقارات كاملة: إعلانات بصور، خريطة، فلاتر، بحث محفوظ، الملاك ينزلون إعلاناتهم ونراجعها",
+   "شات بين المشتري والمالك، وإعلانات مميزة مدفوعة. الدخول بالجوال",
+   "الميزانية 29,000 ريال، وأبيه خلال 3 أسابيع"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_map_view",
+   "listing_filters",
+   "saved_searches",
+   "listing_submission",
+   "listing_moderation",
+   "contact_owner_chat",
+   "featured_listings",
+   "phone_otp_login",
+   "google_maps_view",
+   "search_basic",
+   "push_notifications",
+   "user_profile",
+   "admin_dashboard_basic",
+   "in_app_chat",
+   "mada_payment"
+  ],
+  "must_have_ids": [
+   "listing_map_view",
+   "listing_submission",
+   "contact_owner_chat",
+   "featured_listings"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 29000,
+  "deadline_weeks": 3,
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "tags": [
+   "over_budget"
+  ]
+ },
+ {
+  "id": "G036",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "en",
+  "messages": [
+   "Luxury villa listings in north Riyadh. Feed, photo galleries, filters, and a call button.",
+   "The key feature: a 3D virtual tour of each villa so buyers can walk through it from their phone.",
+   "Phone login. Budget 20,000 SAR, 12 weeks."
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_filters",
+   "contact_owner_call",
+   "phone_otp_login",
+   "search_basic"
+  ],
+  "must_have_ids": [
+   "listing_feed",
+   "listing_gallery"
+  ],
+  "expected_unsupported": [
+   {
+    "catalog_id": "virtual_tour",
+    "title": "3D virtual tour",
+    "expected_status": "not_offered"
+   }
+  ],
+  "budget_sar_max": 20000,
+  "deadline_weeks": 12,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "unsupported_feature"
+  ]
+ },
+ {
+  "id": "G037",
+  "category": "listings",
+  "brief_type": "clear",
+  "language": "mixed",
+  "messages": [
+   "app لإعلانات الأثاث المستعمل: صور، فلاتر، وزر اتصال بالبائع",
+   "وأبي ميزة AR: المشتري يوجه الكاميرا على غرفته ويشوف الكنبة كيف بتطلع في المكان",
+   "login بالجوال. budget 20,000 ريال، 10 أسابيع"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_filters",
+   "contact_owner_call",
+   "phone_otp_login",
+   "search_basic"
+  ],
+  "must_have_ids": [
+   "listing_feed",
+   "listing_filters"
+  ],
+  "expected_unsupported": [
+   {
+    "catalog_id": null,
+    "title": "AR furniture preview in the room",
+    "expected_status": "needs_review"
+   }
+  ],
+  "budget_sar_max": 20000,
+  "deadline_weeks": 10,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "unsupported_feature"
+  ]
+ },
+ {
+  "id": "G038",
+  "category": "listings",
+  "brief_type": "vague",
+  "language": "ar",
+  "messages": [
+   "أنا وسيط عقاري، أعرض العقارات حاليا بالواتساب والسناب",
+   "أبي شي أحسن، بس ما عندي تصور"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_filters",
+   "contact_owner_call",
+   "phone_otp_login",
+   "search_basic"
+  ],
+  "must_have_ids": [
+   "listing_feed",
+   "contact_owner_call"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": null,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G039",
+  "category": "listings",
+  "brief_type": "vague",
+  "language": "en",
+  "messages": [
+   "People in my neighbourhood sell used items in a WhatsApp group and it is chaos.",
+   "I want to build something better. Budget is around 40,000 SAR. No idea about features."
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_submission",
+   "phone_otp_login",
+   "user_profile"
+  ],
+  "must_have_ids": [
+   "listing_feed",
+   "listing_submission"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": 40000,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ },
+ {
+  "id": "G040",
+  "category": "listings",
+  "brief_type": "vague",
+  "language": "mixed",
+  "messages": [
+   "أبي app يعرض أماكن الكشتات والمخيمات حول الرياض",
+   "ما أدري وش الـ features المفروض، أبي شي يساعد الناس يلقون مكان"
+  ],
+  "expected_feature_ids": [
+   "listing_feed",
+   "listing_detail",
+   "listing_gallery",
+   "listing_map_view",
+   "phone_otp_login",
+   "google_maps_view"
+  ],
+  "must_have_ids": [
+   "listing_feed",
+   "listing_map_view"
+  ],
+  "expected_unsupported": [],
+  "budget_sar_max": null,
+  "deadline_weeks": null,
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "tags": [
+   "discovery"
+  ]
+ }
+]
