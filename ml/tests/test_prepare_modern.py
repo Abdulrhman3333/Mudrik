@@ -37,6 +37,9 @@ def test_voc_to_yolo_maps_and_drops():
 def test_unknown_class_stops_the_run():
     with pytest.raises(ValueError, match='Unmapped'):
         pm.check_classes(['Text', 'FloatingActionButton'])
+    pm.check_classes(['Multi_Tab', 'Toolbar', 'Bottom_Navigation', 'Card', 'CheckBox', 'Checkbox', 'Remember', 'Map'])
+    lines, _ = pm.voc_to_yolo({'width': 100, 'height': 200, 'objects': [('Multi_Tab', [0, 30, 100, 50])]})
+    assert lines[0].startswith(f'{CLASS_NAMES.index("TabBar")} ')
 
 
 def test_export_keeps_iphone_as_test_and_skips_rico(tmp_path):

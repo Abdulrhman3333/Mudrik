@@ -8,11 +8,12 @@ Sources (checked 5 Dec 2026):
   * new Android -> optional fine-tuning data.
   * RICO / design sites / wireframes -> not used: RICO overlaps CLAY training, the others are
     not real app screens.
-- A small hand-labelled set (Roboflow or CVAT, exported as YOLO with our 12 classes) for the
-  6 classes VINS does not have: AppBar, BottomNav, TabBar, ListItem, Card, SearchBar.
+- SearchBar training labels come from RICO view hierarchies (prepare_ui mining), not VINS.
 
-VINS has 13 classes. Only 6 of ours exist in it, so on VINS the detector is scored on those 6
-classes only (metrics.detection_metrics gives None for classes with no ground truth).
+The raw VINS files hold 21 class names (more than the paper lists). They cover 10 of our 12
+classes; SearchBar and ListItem have no VINS data, so on VINS the detector is not scored on them
+(metrics.detection_metrics gives None for classes with no ground truth). In VINS a search field
+is an EditText, so when scoring on VINS, SearchBar predictions are merged into TextInput.
 """
 from __future__ import annotations
 
@@ -35,11 +36,18 @@ VINS_TO_MUDRIK = {
     'Text': 'Text',
     'Switch': 'Toggle',
     'CheckedTextView': 'Toggle',  # VINS merged checkboxes and radio buttons into this class
+    'CheckBox': 'Toggle',
+    'Checkbox': 'Toggle',         # same class, spelled two ways in the raw files
+    'Remember': 'Toggle',         # the "remember me" checkbox on login screens
+    'Multi_Tab': 'TabBar',
+    'Toolbar': 'AppBar',
+    'Bottom_Navigation': 'BottomNav',
+    'Card': 'Card',
 }
 VINS_DROP = {
     'BackgroundImage',  # full-screen backdrop, not a component we render
     'UpperTaskBar',     # the phone's status bar (clock, battery), not part of the app
-    'Drawer', 'Modal', 'PageIndicator', 'Spinner',  # no renderer component for these
+    'Drawer', 'Modal', 'PageIndicator', 'Spinner', 'Map',  # no renderer component for these
 }
 # Folder-name keywords -> VINS subset
 SUBSETS = {'iphone': 'iphone', 'rico': 'rico', 'android': 'android_new',
