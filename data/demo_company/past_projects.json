@@ -1,1 +1,279 @@
-[]
+[
+  {
+    "id": "p01",
+    "title": "Specialty coffee pickup app",
+    "category": "ordering",
+    "description": "Order-ahead coffee for 3 branches with points",
+    "features": [
+      "phone_otp_login",
+      "menu_catalog",
+      "product_detail",
+      "product_options",
+      "cart",
+      "checkout_pickup",
+      "mada_payment",
+      "apple_pay",
+      "order_tracking_status",
+      "loyalty_points_basic",
+      "order_history",
+      "multi_branch",
+      "push_notifications",
+      "bilingual_ar_en",
+      "user_profile"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "actual_hours": 370,
+    "duration_weeks": 7,
+    "demo_data": true
+  },
+  {
+    "id": "p02",
+    "title": "Burger delivery app",
+    "category": "ordering",
+    "description": "Delivery with live tracking and promo codes",
+    "features": [
+      "phone_otp_login",
+      "menu_catalog",
+      "product_detail",
+      "product_options",
+      "cart",
+      "checkout_delivery",
+      "location_picker",
+      "google_maps_view",
+      "mada_payment",
+      "cash_payment",
+      "order_tracking_live_map",
+      "push_notifications",
+      "promo_codes",
+      "order_history",
+      "reorder",
+      "admin_dashboard_basic",
+      "user_profile"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "actual_hours": 500,
+    "duration_weeks": 10,
+    "demo_data": true
+  },
+  {
+    "id": "p03",
+    "title": "Bakery pre-order app",
+    "category": "ordering",
+    "description": "Scheduled cake orders with pickup",
+    "features": [
+      "email_login",
+      "menu_catalog",
+      "product_detail",
+      "product_options",
+      "cart",
+      "checkout_pickup",
+      "scheduled_orders",
+      "stc_pay",
+      "order_history",
+      "bilingual_ar_en",
+      "user_profile"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "actual_hours": 210,
+    "duration_weeks": 3,
+    "demo_data": true
+  },
+  {
+    "id": "p04",
+    "title": "Juice bar stamp card",
+    "category": "ordering",
+    "description": "Simple menu with a digital stamp card",
+    "features": [
+      "phone_otp_login",
+      "menu_catalog",
+      "cart",
+      "checkout_pickup",
+      "cash_payment",
+      "loyalty_stamps",
+      "order_history",
+      "push_notifications",
+      "user_profile"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "actual_hours": 170,
+    "duration_weeks": 3,
+    "demo_data": true
+  },
+  {
+    "id": "p05",
+    "title": "Barbershop booking app",
+    "category": "booking",
+    "description": "Book a barber and pay a deposit",
+    "features": [
+      "phone_otp_login",
+      "service_list",
+      "staff_selection",
+      "booking_calendar",
+      "time_slot_picker",
+      "booking_confirmation",
+      "booking_reminders",
+      "booking_cancellation",
+      "deposit_payment",
+      "mada_payment",
+      "push_notifications",
+      "ratings_reviews",
+      "user_profile"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "actual_hours": 250,
+    "duration_weeks": 4,
+    "demo_data": true
+  },
+  {
+    "id": "p06",
+    "title": "Fitness studio classes",
+    "category": "booking",
+    "description": "Class booking with memberships and waitlist",
+    "features": [
+      "phone_otp_login",
+      "service_list",
+      "booking_calendar",
+      "time_slot_picker",
+      "booking_confirmation",
+      "waitlist",
+      "packages_memberships",
+      "mada_payment",
+      "push_notifications",
+      "recurring_bookings",
+      "admin_dashboard_basic"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "actual_hours": 330,
+    "duration_weeks": 7,
+    "demo_data": true
+  },
+  {
+    "id": "p07",
+    "title": "Clinic appointment app",
+    "category": "booking",
+    "description": "Doctor appointments with reminders",
+    "features": [
+      "phone_otp_login",
+      "nafath_verification",
+      "service_list",
+      "staff_selection",
+      "booking_calendar",
+      "time_slot_picker",
+      "booking_confirmation",
+      "booking_reminders",
+      "push_notifications",
+      "bilingual_ar_en",
+      "calendar_sync",
+      "admin_dashboard_basic"
+    ],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "actual_hours": 390,
+    "duration_weeks": 8,
+    "demo_data": true
+  },
+  {
+    "id": "p08",
+    "title": "Apartment rentals listings",
+    "category": "listings",
+    "description": "Rental listings with map and filters",
+    "features": [
+      "phone_otp_login",
+      "listing_feed",
+      "listing_detail",
+      "listing_gallery",
+      "listing_filters",
+      "search_basic",
+      "listing_map_view",
+      "google_maps_view",
+      "contact_owner_call",
+      "favorites",
+      "user_profile"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "actual_hours": 210,
+    "duration_weeks": 3,
+    "demo_data": true
+  },
+  {
+    "id": "p09",
+    "title": "Used car marketplace",
+    "category": "listings",
+    "description": "Owners post cars, buyers chat",
+    "features": [
+      "phone_otp_login",
+      "user_profile",
+      "listing_feed",
+      "listing_detail",
+      "listing_gallery",
+      "listing_filters",
+      "search_basic",
+      "listing_submission",
+      "listing_moderation",
+      "admin_dashboard_basic",
+      "contact_owner_chat",
+      "in_app_chat",
+      "featured_listings",
+      "mada_payment",
+      "push_notifications"
+    ],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "actual_hours": 520,
+    "duration_weeks": 7,
+    "demo_data": true
+  },
+  {
+    "id": "p10",
+    "title": "Office space finder",
+    "category": "listings",
+    "description": "Small listings app with saved searches",
+    "features": [
+      "email_login",
+      "listing_feed",
+      "listing_detail",
+      "listing_gallery",
+      "listing_filters",
+      "search_basic",
+      "saved_searches",
+      "push_notifications",
+      "favorites",
+      "user_profile",
+      "price_alerts"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "actual_hours": 180,
+    "duration_weeks": 4,
+    "demo_data": true
+  }
+]

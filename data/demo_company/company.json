@@ -1,0 +1,19 @@
+{
+  "name": "Demo Studio (استوديو تجريبي)",
+  "minimum_project_sar": 20000,
+  "typical_timeline_weeks": [
+    6,
+    14
+  ],
+  "integrations": [
+    "mada",
+    "Apple Pay",
+    "STC Pay",
+    "Google Maps",
+    "Nafath",
+    "FCM/APNs push"
+  ],
+  "estimate_visibility": "budget_fit_and_range",
+  "max_clarification_rounds": 2,
+  "demo_data": true
+}
