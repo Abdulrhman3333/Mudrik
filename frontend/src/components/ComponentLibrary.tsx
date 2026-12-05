@@ -1,7 +1,7 @@
 'use client';
 // M2 3.2/3.5: fixed registry only. Add all 10 planned components and safe mock actions.
-import type {Component} from '../lib/contracts';
-export function RenderComponent({component,onAction}:{component:Component;onAction:(a:Record<string,unknown>)=>void}){
+import type {Action,Component} from '../lib/contracts';
+export function RenderComponent({component,onAction}:{component:Component;onAction:(a:Action)=>void}){
  const label=typeof component.props?.label==='string'?component.props.label:'';
  switch(component.type){
  case 'AppBar':return <h2>{label}</h2>;

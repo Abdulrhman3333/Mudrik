@@ -1,5 +1,20 @@
 {
   "$defs": {
+    "BackAction": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "back",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "BackAction",
+      "type": "object"
+    },
     "Component": {
       "additionalProperties": false,
       "properties": {
@@ -8,6 +23,27 @@
           "type": "string"
         },
         "type": {
+          "enum": [
+            "AppBar",
+            "BottomTabs",
+            "TabBar",
+            "Banner",
+            "Text",
+            "Image",
+            "ProductGrid",
+            "ProductCard",
+            "ListItem",
+            "EmptyState",
+            "PrimaryButton",
+            "TextField",
+            "OTPInput",
+            "SearchBar",
+            "Toggle",
+            "QuantityStepper",
+            "CartSummary",
+            "PaymentSheet",
+            "OrderStatusTimeline"
+          ],
           "title": "Type",
           "type": "string"
         },
@@ -19,8 +55,25 @@
         "action": {
           "anyOf": [
             {
-              "additionalProperties": true,
-              "type": "object"
+              "discriminator": {
+                "mapping": {
+                  "back": "#/$defs/BackAction",
+                  "mock": "#/$defs/MockAction",
+                  "navigate": "#/$defs/NavigateAction"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/NavigateAction"
+                },
+                {
+                  "$ref": "#/$defs/BackAction"
+                },
+                {
+                  "$ref": "#/$defs/MockAction"
+                }
+              ]
             },
             {
               "type": "null"
@@ -35,6 +88,53 @@
         "type"
       ],
       "title": "Component",
+      "type": "object"
+    },
+    "Constraints": {
+      "additionalProperties": false,
+      "properties": {
+        "budget_sar_min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Sar Min"
+        },
+        "budget_sar_max": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Sar Max"
+        },
+        "deadline_weeks": {
+          "anyOf": [
+            {
+              "maximum": 104,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deadline Weeks"
+        }
+      },
+      "title": "Constraints",
       "type": "object"
     },
     "Feature": {
@@ -55,6 +155,18 @@
           ],
           "default": null,
           "title": "Catalog Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
         },
         "priority": {
           "default": "should",
@@ -112,6 +224,164 @@
       "title": "Feature",
       "type": "object"
     },
+    "Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "ordering",
+            "booking",
+            "listings"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "users": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Users",
+          "type": "array"
+        },
+        "platforms": {
+          "items": {
+            "enum": [
+              "ios",
+              "android",
+              "web"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Platforms",
+          "type": "array"
+        },
+        "languages": {
+          "items": {
+            "enum": [
+              "ar",
+              "en"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Languages",
+          "type": "array"
+        },
+        "direction": {
+          "default": "rtl",
+          "enum": [
+            "rtl",
+            "ltr"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "purpose",
+        "platforms"
+      ],
+      "title": "Meta",
+      "type": "object"
+    },
+    "MockAction": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "mock",
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "enum": [
+            "login",
+            "verify_otp",
+            "add_to_cart",
+            "remove_from_cart",
+            "checkout",
+            "pay",
+            "advance_order"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "then_screen_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Then Screen Id"
+        }
+      },
+      "required": [
+        "type",
+        "name"
+      ],
+      "title": "MockAction",
+      "type": "object"
+    },
+    "NavigateAction": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "navigate",
+          "title": "Type",
+          "type": "string"
+        },
+        "screen_id": {
+          "title": "Screen Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "screen_id"
+      ],
+      "title": "NavigateAction",
+      "type": "object"
+    },
+    "Navigation": {
+      "additionalProperties": false,
+      "properties": {
+        "initial_screen_id": {
+          "title": "Initial Screen Id",
+          "type": "string"
+        },
+        "tabs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Tabs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "initial_screen_id"
+      ],
+      "title": "Navigation",
+      "type": "object"
+    },
     "Screen": {
       "additionalProperties": false,
       "properties": {
@@ -120,8 +390,44 @@
           "type": "string"
         },
         "template": {
+          "default": "generic",
+          "enum": [
+            "generic",
+            "login",
+            "otp",
+            "catalog_home",
+            "product_detail",
+            "cart",
+            "checkout",
+            "order_status",
+            "orders_list",
+            "profile",
+            "booking_calendar",
+            "booking_confirmation",
+            "listing_detail",
+            "search_results"
+          ],
           "title": "Template",
           "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "feature_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Ids",
+          "type": "array"
         },
         "components": {
           "items": {
@@ -132,10 +438,73 @@
         }
       },
       "required": [
-        "id",
-        "template"
+        "id"
       ],
       "title": "Screen",
+      "type": "object"
+    },
+    "Theme": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "light",
+          "enum": [
+            "light",
+            "dark"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "primary": {
+          "default": "#416A51",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Primary",
+          "type": "string"
+        },
+        "background": {
+          "default": "#F6F6F2",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Background",
+          "type": "string"
+        },
+        "radius": {
+          "default": 12,
+          "maximum": 32,
+          "minimum": 0,
+          "title": "Radius",
+          "type": "integer"
+        },
+        "font": {
+          "default": "default",
+          "enum": [
+            "default",
+            "rounded",
+            "serif"
+          ],
+          "title": "Font",
+          "type": "string"
+        },
+        "nav": {
+          "default": "bottom_tabs",
+          "enum": [
+            "bottom_tabs",
+            "top_tabs",
+            "none"
+          ],
+          "title": "Nav",
+          "type": "string"
+        },
+        "density": {
+          "default": "comfortable",
+          "enum": [
+            "comfortable",
+            "compact"
+          ],
+          "title": "Density",
+          "type": "string"
+        }
+      },
+      "title": "Theme",
       "type": "object"
     }
   },
@@ -147,19 +516,13 @@
       "type": "integer"
     },
     "meta": {
-      "additionalProperties": true,
-      "title": "Meta",
-      "type": "object"
+      "$ref": "#/$defs/Meta"
     },
     "constraints": {
-      "additionalProperties": true,
-      "title": "Constraints",
-      "type": "object"
+      "$ref": "#/$defs/Constraints"
     },
     "theme": {
-      "additionalProperties": true,
-      "title": "Theme",
-      "type": "object"
+      "$ref": "#/$defs/Theme"
     },
     "features": {
       "items": {
@@ -172,12 +535,18 @@
       "items": {
         "$ref": "#/$defs/Screen"
       },
+      "minItems": 1,
       "title": "Screens",
       "type": "array"
     },
     "navigation": {
-      "additionalProperties": true,
-      "title": "Navigation",
+      "$ref": "#/$defs/Navigation"
+    },
+    "mock_data": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Mock Data",
       "type": "object"
     },
     "assumptions": {
@@ -186,13 +555,18 @@
       },
       "title": "Assumptions",
       "type": "array"
+    },
+    "open_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
     }
   },
   "required": [
     "spec_version",
     "meta",
-    "constraints",
-    "theme",
     "features",
     "screens",
     "navigation"
