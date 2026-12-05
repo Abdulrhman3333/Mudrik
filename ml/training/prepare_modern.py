@@ -100,9 +100,12 @@ def find_vins(vins_root: Path) -> pd.DataFrame:
     """One row per annotated screen: subset, xml path, image path (None if missing)."""
     rows = []
     for xml in Path(vins_root).rglob('*.xml'):
+        if '__MACOSX' in xml.parts or xml.name.startswith('._'):
+            continue  # macOS zip junk: '._name.xml' resource forks, not real annotations
         subset = subset_of(xml.relative_to(vins_root))
         stem = xml.stem
-        images = [p for p in xml.parent.parent.rglob(f'{stem}.*') if p.suffix.lower() in {'.jpg', '.jpeg', '.png'}]
+        images = [p for p in xml.parent.parent.rglob(f'{stem}.*')
+                  if p.suffix.lower() in {'.jpg', '.jpeg', '.png'} and '__MACOSX' not in p.parts]
         rows.append({'subset': subset, 'xml': xml, 'image': images[0] if images else None, 'stem': stem})
     return pd.DataFrame(rows)
 
