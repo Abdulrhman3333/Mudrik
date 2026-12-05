@@ -1,6 +1,13 @@
 # Mudrik | مدرك — capstone starter
 Mudrik lets small studios and their clients agree on an app through a simulated, clickable prototype before real development. The JSON App Spec is the single source of truth. This is a **starter scaffold**, not a completed MVP: the runnable API uses memory and a coffee fixture; frontend includes a basic three-screen fixture, and ML modules/notebooks are intentionally unfinished. No trained weights, datasets, real auth, persistence, live LLM or actual estimates are included. Local only until security and deployment tasks are finished.
 
+## The problem
+**Mudrik lets a small app studio and its client agree on the app through a clickable prototype, linked to what the studio actually builds and what it costs, before anyone writes code.**
+
+Small app studios (about 3 to 50 people) and freelancers gather requirements in meetings that produce notes and WhatsApp screenshots, not a shared picture. The client sees the app for the first time after a week or more of building, and often it isn't what they imagined. For a small studio that means unpaid rework, an argument about what was agreed, or a lost client. Many clients also arrive without a clear idea: a business goal, no feature list, so the studio's guesses become the next disagreement.
+
+Their real alternative today is a free Figma mockup plus WhatsApp. Mudrik beats it by linking every screen to the studio's own feature catalog, showing an effort range, tracking every change, and ending in one locked version both sides approved. The client app's database, security and payments stay out of scope: the prototype simulates them. These claims are still the team's view; interviews (task 1.2) will confirm or correct them. Full statement: `docs/problem.md`.
+
 ## Team, deadline and plan
 - **M1 Reham** (lead, backend), **M2 Rawan** (frontend), **M3 Omar** (computer vision), **M4 Abdulrhman** (NLP and ML).
 - **Final deadline: 9 Dec 2026.** Scope: the full plan, all 35 tasks. Order of work, data decisions and working rules: `docs/kickoff.md`.
