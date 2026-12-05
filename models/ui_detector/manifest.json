@@ -1,0 +1,142 @@
+{
+ "model_version": "ui_detector-bd827419",
+ "classes": [
+  "Button",
+  "TextInput",
+  "Image",
+  "Icon",
+  "Text",
+  "AppBar",
+  "BottomNav",
+  "TabBar",
+  "ListItem",
+  "Card",
+  "Toggle",
+  "SearchBar"
+ ],
+ "data": "CLAY+RICO 20000 screens with mined TabBar/SearchBar + VINS Android; yolov8s.pt, 30 epochs, 640px",
+ "results": {
+  "rico_test": {
+   "map50": 0.5197615987259013,
+   "images": 2999,
+   "per_class": {
+    "Button": {
+     "RICO test AP50": 0.513,
+     "RICO recall": 0.671
+    },
+    "TextInput": {
+     "RICO test AP50": 0.413,
+     "RICO recall": 0.665
+    },
+    "Image": {
+     "RICO test AP50": 0.417,
+     "RICO recall": 0.707
+    },
+    "Icon": {
+     "RICO test AP50": 0.597,
+     "RICO recall": 0.821
+    },
+    "Text": {
+     "RICO test AP50": 0.561,
+     "RICO recall": 0.827
+    },
+    "AppBar": {
+     "RICO test AP50": 0.865,
+     "RICO recall": 0.946
+    },
+    "BottomNav": {
+     "RICO test AP50": 0.577,
+     "RICO recall": 0.752
+    },
+    "TabBar": {
+     "RICO test AP50": 0.614,
+     "RICO recall": 0.887
+    },
+    "ListItem": {
+     "RICO test AP50": 0.712,
+     "RICO recall": 0.903
+    },
+    "Card": {
+     "RICO test AP50": 0.354,
+     "RICO recall": 0.629
+    },
+    "Toggle": {
+     "RICO test AP50": 0.583,
+     "RICO recall": 0.737
+    },
+    "SearchBar": {
+     "RICO test AP50": 0.029,
+     "RICO recall": 0.184
+    }
+   }
+  },
+  "modern_test": {
+   "map50": 0.6773714366856386,
+   "images": 1207,
+   "per_class": {
+    "Button": {
+     "modern AP50": 0.93,
+     "modern recall": 0.977
+    },
+    "TextInput": {
+     "modern AP50": 0.708,
+     "modern recall": 0.744
+    },
+    "Image": {
+     "modern AP50": 0.649,
+     "modern recall": 0.707
+    },
+    "Icon": {
+     "modern AP50": 0.693,
+     "modern recall": 0.866
+    },
+    "Text": {
+     "modern AP50": 0.753,
+     "modern recall": 0.912
+    },
+    "AppBar": {
+     "modern AP50": null,
+     "modern recall": null
+    },
+    "BottomNav": {
+     "modern AP50": null,
+     "modern recall": null
+    },
+    "TabBar": {
+     "modern AP50": null,
+     "modern recall": null
+    },
+    "ListItem": {
+     "modern AP50": null,
+     "modern recall": null
+    },
+    "Card": {
+     "modern AP50": null,
+     "modern recall": null
+    },
+    "Toggle": {
+     "modern AP50": 0.331,
+     "modern recall": 0.478
+    },
+    "SearchBar": {
+     "modern AP50": null,
+     "modern recall": null
+    }
+   },
+   "scored_classes": [
+    "Button",
+    "TextInput",
+    "Image",
+    "Icon",
+    "Text",
+    "Toggle"
+   ],
+   "note": "VINS iPhone has labels for 6 of our 12 classes; the others are null (no ground truth). SearchBar predictions count as TextInput."
+  }
+ },
+ "sha256": "bd827419c27acf17b3bc9310988f464c5d748dd84ddf9b9af4137492fe54fa78",
+ "python": "3.13.16",
+ "ultralytics": "8.4.227",
+ "trained_or_pretrained": "fine-tuned from COCO-pretrained YOLOv8",
+ "artifact_url": "Google Drive: mudrik_data/models/ui_detector/weights.pt"
+}
