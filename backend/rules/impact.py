@@ -61,14 +61,15 @@ def scope_options(spec, catalog):
     rows = {r['id']: r for r in catalog}
     included = [f for f in spec['features'] if f['status'] == 'included' and f['source'] != 'suggested']
     by_catalog = {f['catalog_id']: f['id'] for f in included}
+    priced_ids = set(by_catalog.values())
     budget = spec['constraints']['budget_sar_max']
     if budget is None:
         return {'status': 'no_budget'}
     rate = mean_rate()
     inputs = []
     for f in included:
-        row = rows[f['catalog_id']]
-        if any(d not in by_catalog for d in row['requires']):
+        row = rows.get(f['catalog_id'])
+        if row is None or set(f['requires']) - priced_ids or any(d not in by_catalog for d in row['requires']):
             return {'status': 'unresolved_dependencies'}
         requires = sorted(set(f['requires']) | {by_catalog[d] for d in row['requires']})
         inputs.append(dict(id=f['id'], priority=f['priority'], requires=requires,

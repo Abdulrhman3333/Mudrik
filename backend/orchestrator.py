@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from typing import Callable
 
 from backend.rules.change_router import route_change
@@ -15,7 +16,7 @@ from backend.api_models import MessageView
 from backend.repository import Repository, VersionConflict
 from backend.schemas import MessageIn
 from backend.services.llm import LLMError, LLMNotConfigured, LLMService, get_llm
-from backend.services.spec_builder import SpecBuildError, assemble, extract_draft, load_catalog
+from backend.services.spec_builder import CATALOG_CSV, SpecBuildError, assemble, extract_draft, load_catalog
 from backend.services.patch import EDITABLE_PROPS, PatchRejected, apply_edit, find_component, summarize
 from backend.state_machine import LOCKED, State
 
@@ -75,7 +76,12 @@ def _intake(repo, sid, message, llm_factory):
                 try:
                     suggestions = recommend(draft.category, known)
                 except (NotImplementedError, ImportError, FileNotFoundError):
-                    suggestions = []
+                    # A catalog example is a conversation prompt, not a recommender prediction.
+                    projects = json.loads((CATALOG_CSV.parent / 'past_projects.json').read_text(encoding='utf-8'))
+                    example = next((project for project in projects if project['category'] == draft.category), None)
+                    suggestions = [] if example is None else [
+                        {'catalog_id': cid, 'reason': 'example from demo project ' + example['id']}
+                        for cid in example['features'] if cid not in known][:3]
                 names = {r['id']: r['name'] for r in catalog}
                 offered = [f"{names[r['catalog_id']]} ({r['reason']})" for r in suggestions if r['catalog_id'] in names]
                 if offered:
