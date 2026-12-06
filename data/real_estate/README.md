@@ -70,7 +70,8 @@ Issues and how they were handled:
 - `ppm2` only when `n_props == 1` and area > 0. Flags (rows kept): multi_property 1,566 · price_lt_10k 61 · area_le_0 1 · ppm2_outlier 3,361 (outside the 1st–99th percentile of its own district and year). `flag` is an empty string when the row is clean; several flags are joined with `;`.
 - `district_id` match rate 95.1%. `type_2023` exists only up to 2023-Q3.
 - Plan check reproduced exactly: 2025-Q1 has 65,729 rows nationwide, 14,425 Riyadh single-property residential deals, median 2,272 SAR/m².
-- Not done yet: matching two quarters against open.data.gov.sa by hand (the portal needs a browser).
+- **Checked against the official portal (6 Dec 2026):** the 2024-Q1 and 2025-Q1 CSVs downloaded from open.data.gov.sa (MOJ datasets "الصفقات العقارية 2024 الربع الأول" and "2025 الربع الأول") have the same SHA256 and size as our raw files (7,737,267 and 8,629,226 bytes; 59,099 and 65,729 rows). The mirror's files are the government files, unchanged.
+- **The real 2025-Q2 exists on the portal** (dataset `ad218919-2014-4917-a85d-d4ec1a43c050`): 42,518 rows dated 2025-04-01 to 2025-06-30, SHA256 `de0d53a1…8b97`. The mirror's `MOJ-Sales-2025-Q2.csv` is a different file (the 2024-Q2 copy). The portal also has 2026-Q2 and 2026-Q3. Not added yet.
 
 Example row:
 ```
@@ -195,6 +196,6 @@ Example row:
 
 ## Still to do by hand
 
-- Match two MOJ quarters against open.data.gov.sa (row count and checksum).
+- Add the real 2025-Q2, 2026-Q2 and 2026-Q3 MOJ files from open.data.gov.sa and rerun scripts 01–05 and the notebook.
 - Second person checks `zoning_rules.json` against the PDF pages and the 15 manual district aliases.
 - Team lead decides what to do about Bayut (HTTP 401).
