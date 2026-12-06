@@ -1,2 +1,107 @@
-# M2 · 7.1 end-to-end evaluation
-Not run. Record data version, test protocol, actual counts and metrics, user study results and limitations.
+# 7.1 End-to-end evaluation
+
+Status: **partly measured.** Every number below was produced by a run recorded in this file. Anything
+not yet run says **Not run**, with what it needs. Do not add numbers that were not measured.
+
+## Environment of the recorded runs
+| Item | Value |
+|---|---|
+| Date | 2026-12-06 |
+| Machine | Windows 11, Intel i7-1255U, 16 GB RAM, no GPU |
+| Backend | Python 3.11.4, FastAPI app `backend.main`, in-memory repository, no LLM provider set |
+| Frontend | Node 26.14.0, Next 15.5.29 (`next build` + `next start`), React 19.1.4 |
+| Browser | Chrome 158 headless, driven over DevTools (`frontend/tests/e2e/cdp.mjs`) |
+| Code | branch `m2/task-3.3-chat-to-spec` (base `fa15e45`) plus uncommitted 7.1 work |
+| Data | `data/scripted_edits.json` sha256 `f90c085249a9…`, `data/gold_scenarios.json` `b2c9458edb10…`, `contracts/example_spec.json` `ce01eef9d102…` |
+
+## 1. 100 scripted edits: applied correctly, and how fast
+Tool: `python -m scripts.replay_edits` (`--in-process` or `--base-url`).
+Data: `data/scripted_edits.json`, 100 edits on the coffee fixture: 50 cosmetic, 40 content,
+10 structural; 62 Arabic, 33 English, 5 mixed.
+
+Protocol, per edit: new fixture session → `POST /sessions/{id}/patch` with the edit's reference patch
+(timed: the request round trip) → check (a) the expected props are set, (b) nothing else in the spec
+changed, (c) the new version records the edit's `change_type`, (d) Undo restores the component. An edit
+counts as correct only if all four hold.
+
+| Run | Correct | Cosmetic | Content | Structural | Under 3 s | Median | p90 | Max |
+|---|---|---|---|---|---|---|---|---|
+| HTTP, live API on :8000 | 100/100 | 50/50 | 40/40 | 10/10 | 100/100 | 14.1 ms | 40.6 ms | 111.4 ms |
+| In-process (TestClient) | 100/100 | 50/50 | 40/40 | 10/10 | 100/100 | 15.4 ms | 17.1 ms | 69.9 ms |
+
+What this measures: the edit pipeline (allowlist, validation, versioning, change label, undo) applied
+to known-correct patches. What it does **not** measure: whether an LLM turns the edit's text into the
+right patch. That needs a provider and is listed under section 5.
+
+Browser check of the same path (`edit.e2e.mjs`, live frontend + backend): a colour edit re-rendered in
+172 ms and a text edit in 170 ms after the request, recorded as `cosmetic` and `content`.
+
+## 2. Browser tests (3.2–3.5)
+Run: `npm run test:e2e` from `frontend/` against `next start` on :3000. Details:
+`frontend/tests/e2e/README.md`.
+
+| File | What it covers | Result |
+|---|---|---|
+| `renderer.e2e.mjs` | Example spec renders RTL with theme tokens and the Arabic font; 3+ clickable screens; English toggle | PASS |
+| `components.e2e.mjs` | All 19 component types render; tabs and product card respond; cosmetic props show | PASS (19/19) |
+| `order.e2e.mjs` | Backend stopped: login with any number, OTP 1234, cart total 36, demo payment, static map, timed order status, orders list, bidi order id, toast never blocks taps; same flow in English, toast cleared on toggle | PASS (16 + 7 checks) |
+| `edit.e2e.mjs` | Select-to-edit, colour and text edits under 3 s with labels, NL edit without a provider is explicit, Undo, restore, bidi on platform text | PASS |
+| `chat.e2e.mjs` | Chat without a provider answers `not_configured`; no prototype is invented | PASS |
+
+## 3. Automated tests
+| Suite | Command | Result |
+|---|---|---|
+| Backend | `python -m pytest backend/tests -q` | 366 passed, 1 skipped (M4 placeholder test) |
+| Frontend unit | `npm run test:unit` (Node 26) | 13/13 pass |
+| Frontend unit on Node 22 | `npx -y node@22 --experimental-strip-types --test "tests/*.test.ts"` (Node 22.23.5) | 13/13 pass |
+| Typecheck | `npm run typecheck` | no errors |
+| Build | `npm run build` | success, Next 15.5.29 |
+| Dependencies | `npm audit` (no `--force`) | 0 vulnerabilities (before: 1 critical, 2 high) |
+
+The backend tests include `test_replay_scripts.py`. It runs `replay_edits` over all 100 edits. It also
+runs `replay_gold` against a scripted test LLM that returns the gold answer, which checks the
+pipeline and the scoring code. **Those are not model results**; the scripted answers are the
+expected ones.
+
+## 4. 40 gold scenarios: spec F1, must-haves, time to first prototype
+Tool: `python -m scripts.replay_gold` (`--base-url` or `--in-process`, `--mode joined|sequential`).
+It reports valid App Spec, feature precision/recall/F1 (every included feature with a catalog id,
+dependencies too, because `expected_feature_ids` include them), must-haves captured, unsupported
+requests flagged as `needs_review`, seconds and rounds to the first prototype.
+
+**Not run.** Running it without a provider gives "Not run: the API has no LLM provider … Nothing was
+measured." (exit 2), and the script writes no numbers. Needs: a provider and its credentials
+(`MUDRIK_LLM_PROVIDER`, see README), then a run of all 40 in `joined` mode. Run `sequential` mode once
+the slot checker (5.1) decides when to generate.
+
+| Metric | Value |
+|---|---|
+| Valid App Spec | Not run |
+| Feature precision / recall / F1 | Not run |
+| Must-haves captured | Not run |
+| Unsupported requests flagged | Not run |
+| Time to first prototype (median, p90) | Not run |
+| Rounds to first prototype | Not run |
+
+## 5. Natural-language edits through the LLM
+**Not run.** It needs a provider. Section 1 measures the patch pipeline with reference patches only.
+
+## 6. User study
+**Not run.** Plan (from 7.1): 6 to 8 consented participants. Half use Mudrik, half use a form plus a
+20-minute call. Measure time to first proposal, missing requirements, revision rounds and SUS. Record
+time and errors, not only opinions. Needs: participants, consent, and the full loop (5.x proposal
+and 6.x company review) to be in place.
+
+## Deferred: needs an API key or a real LLM
+These are postponed, not complete. They need a provider and credentials, or a local model:
+- 3.3 live acceptance on 10 gold scenarios (`scripts/chat_to_spec_gold.py --n 10`).
+- Section 4: the 40 gold scenarios through `scripts/replay_gold.py`.
+- Section 5: natural-language edits through the LLM (3.4).
+- Any quality number for Qwen through Ollama (PR #30).
+
+## Limitations
+- All recorded runs use the coffee fixture and no LLM. They show that the deterministic parts work.
+  They say nothing about model quality.
+- Timings come from one laptop, with backend and frontend on the same machine.
+- The repository is in memory; Postgres persistence is not part of these runs.
+- Proposal lock and company review (6.1, 6.2) are not in place yet, so they have no browser test.
