@@ -10,7 +10,7 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const r = await fetch(base + path, {...options, headers: {'Content-Type': 'application/json', ...options?.headers}});
+  const r = await fetch(base + path, {...options, headers: {...(options?.body instanceof FormData ? {} : {'Content-Type': 'application/json'}), ...options?.headers}});
   if (!r.ok) {
     let detail = r.statusText;
     try {
@@ -23,8 +23,19 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 /** Session summary from the versioned endpoints; spec is null only before the first prototype. */
-export interface SessionView { id: string; state: string; spec: AppSpec | null; version: number | null; mode: 'fixture' | 'live' }
-export interface MessageView extends SessionView { reply: string; route: string }
+export interface ImpactDetails {
+  added_features: string[]; removed_features: string[]; changed_features: string[];
+  added_screens: string[]; removed_screens: string[]; changed_screens: string[];
+  budget_fit: string; effort_change: {hours_min: number; hours_max: number};
+  estimate: {sar_min: number; sar_max: number; unpriced: string[]};
+}
+export interface ThemeDetails {
+  theme: NonNullable<AppSpec['theme']>; warnings?: string[];
+  detections?: {image: number; components: {label: string}[] | null; palette: string[]}[];
+}
+export type Pending = {id: string} & ({kind: 'impact'; details: ImpactDetails} | {kind: 'references' | 'style'; details: ThemeDetails});
+export interface SessionView { pending?: Pending | null; id: string; state: string; spec: AppSpec | null; version: number | null; mode: 'fixture' | 'live' }
+export interface MessageView extends SessionView { reply: string; route: string; choices: string[] }
 export interface VersionInfo {
   version: number; parent_version: number | null; change_summary: string; change_type: string;
   created_by: string; restored_from: number | null; created_at: string;
@@ -49,3 +60,16 @@ export const restoreVersion = (id: string, version: number, expected_version: nu
 export const applyPatch = (id: string, selected_component_id: string, patch: PatchOp[], expected_version: number, summary?: string) =>
   request<SessionView>(`/sessions/${id}/patch`, post({selected_component_id, patch, expected_version, ...(summary ? {summary} : {})}));
 // TODO(6.1+): impact confirm/cancel, reference uploads, submit/withdraw, company review.
+
+export function uploadReferences(id: string, version: number, files: File[]) {
+  const body = new FormData();
+  body.append('expected_version', String(version));
+  files.forEach(file => body.append('files', file));
+  return request<SessionView>(`/sessions/${id}/references`, {method: 'POST', body});
+}
+export const decide = (id: string, p: Pending, version: number, action: 'confirm' | 'cancel') =>
+  request<SessionView>(`/sessions/${id}/${p.kind}/${action}`, post({proposal_id:p.id, expected_version:version}));
+type Option = {name: string; cost_max_sar: number; dropped_ids: string[]};
+export const cheaper = (id: string, p: Pending, version: number) =>
+  request<{status:string; original?:Option; best_within_budget?:Option; leanest_mvp?:Option; unpriced?:string[]}>(
+    `/sessions/${id}/impact/options`, post({proposal_id:p.id, expected_version:version}));

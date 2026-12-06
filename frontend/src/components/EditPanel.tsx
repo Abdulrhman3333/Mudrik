@@ -46,6 +46,7 @@ export interface EditPanelProps {
 }
 
 export default function EditPanel({sessionId, spec, version, editMode, onEditMode, selectedId, onClearSelection, onChange, onNote}: EditPanelProps) {
+  const [choices,setChoices] = useState<string[]>([]);
   const [versions, setVersions] = useState<VersionInfo[]>([]);
   const [text, setText] = useState('');
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -70,11 +71,11 @@ export default function EditPanel({sessionId, spec, version, editMode, onEditMod
     try { await task(); } catch (e) { onNote(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
   };
 
-  const submitMessage = () => run(async () => {
+  const submitMessage = (message=text.trim()) => run(async () => {
     const started = performance.now();
-    const r = await sendMessage(sessionId, text.trim(), selectedId);
+    const r = await sendMessage(sessionId, message, selectedId);
     if (r.spec) onChange(r, `${r.reply} (${r.route}, ${Math.round(performance.now() - started)} ms)`); else onNote(r.reply);
-    setText('');
+    setChoices(r.choices); setText('');
   });
 
   const submitDirect = () => run(async () => {
@@ -139,6 +140,7 @@ export default function EditPanel({sessionId, spec, version, editMode, onEditMod
         <button type="submit" disabled={busy || !text.trim()}>Send</button>
       </form>
 
+      {choices.map(c=><button key={c} disabled={busy} onClick={()=>submitMessage(c)}>{c}</button>)}
       <div className="edit-versions">
         <div className="edit-versions-head">
           <strong>Versions</strong>

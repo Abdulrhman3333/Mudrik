@@ -22,3 +22,15 @@ M4 routes classifier output, then independently checks candidate diff. Cosmetic/
 4. M2 evaluates end-to-end, M3/M4 report model results; M1 handles deployment and presentation.
 
 Unspecified interface details are scaffold decisions, not claims from the plan. Review them in kickoff; change via lead-reviewed PR, not independent agent rewrites.
+
+## Phase 5 implementation handoff
+
+Chat intake asks up to three questions per turn and generates after at most two clarification turns (one discovery turn). The extractor receives prior questions alongside client replies. Unconfirmed slots appear in assumptions. Requirement tagging, discovery recommendations and clustered style directions consume the phase 4 adapters when installed. The style route reports unavailable clusters to the client.
+
+In editing, the classifier's calibrated threshold selects the route. Component patches also pass the structural diff guard. The demo catalog supplies cost ranges using the budget rule in `docs/gold_scenarios.md`. Off-catalog requests awaiting review are listed separately. `GET /sessions/{id}/scope` returns feasibility with catalog evidence and the estimate.
+
+Impact and reference proposals are stored separately from spec versions. Session responses expose `pending.id`, `pending.kind` and `pending.details`. POST to `/{kind}/confirm` or `/{kind}/cancel` under the session with `proposal_id` and `expected_version`. A stale decision returns 409. `POST /sessions/{id}/impact/options` accepts the same payload and compares original, best within budget, and leanest scope. Only confirmation appends a version.
+
+`POST /sessions/{id}/references` accepts multipart `files` (1–3 PNG, JPEG or WebP screenshots) and `expected_version`. Uploads are decoded in a temporary directory. For layout detection, install CPU torch and torchvision plus the ultralytics version in `models/ui_detector/manifest.json`. The adapter verifies the weights against that manifest and also recognizes the shared `mudrik_data/models/ui_detector/weights.pt` location. Without the detector, the preview explicitly offers colors only. Pixel quantization supplies measured colors until the phase 4 palette adapter is ready. Card/list preference maps to corner radius in the frozen theme schema. No new App Spec fields are required.
+
+The change adapter accepts a trusted local artifact directory via `MUDRIK_CHANGE_MODEL_DIR`. It checks the joblib file against that directory’s manifest. For a locally reproduced classifier, set it to the directory returned by the existing phase 4 training workflow.
