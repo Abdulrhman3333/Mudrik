@@ -7,13 +7,16 @@ import type {AppSpec, Component} from '../lib/contracts';
 
 // Mirror of backend/services/patch.py EDITABLE_PROPS (the backend enforces it; this only drives the form).
 const EDITABLE: Record<string, string[]> = {
-  AppBar: ['label', 'back'], BottomTabs: ['items'], TabBar: ['items'], Banner: ['label'], Text: ['text'],
-  Image: ['alt'], ProductGrid: ['columns'], ProductCard: ['title', 'subtitle', 'price_sar'], ListItem: ['title', 'subtitle'],
-  EmptyState: ['label'], PrimaryButton: ['label', 'size'], TextField: ['label', 'placeholder'], OTPInput: ['length'],
-  SearchBar: ['placeholder'], Toggle: ['label'], QuantityStepper: ['min', 'max'], CartSummary: [], PaymentSheet: [],
+  AppBar: ['label', 'back'], BottomTabs: ['items'], TabBar: ['items'], Banner: ['label', 'size', 'color', 'radius'],
+  Text: ['text', 'size', 'color'], Image: ['alt', 'radius'], ProductGrid: ['columns', 'radius', 'spacing'],
+  ProductCard: ['title', 'subtitle', 'price_sar'], ListItem: ['title', 'subtitle', 'spacing'], EmptyState: ['label'],
+  PrimaryButton: ['label', 'size', 'color', 'radius'], TextField: ['label', 'placeholder', 'radius'], OTPInput: ['length'],
+  SearchBar: ['placeholder', 'radius'], Toggle: ['label'], QuantityStepper: ['min', 'max'], CartSummary: [], PaymentSheet: [],
   OrderStatusTimeline: ['steps'],
 };
-const NUMBER_PROPS = new Set(['columns', 'length', 'min', 'max', 'price_sar']);
+const NUMBER_PROPS = new Set(['columns', 'length', 'min', 'max', 'price_sar', 'radius']);
+const OPTIONAL_NUMBERS = new Set(['radius']); // clearing it falls back to the theme radius
+const SCALE_PROPS = new Set(['size', 'spacing']);
 const LIST_PROPS = new Set(['steps', 'items']);
 
 export function findComponent(spec: AppSpec, id: string | null): Component | null {
@@ -84,7 +87,7 @@ export default function EditPanel({sessionId, spec, version, editMode, onEditMod
       const before = component.props?.[key];
       const raw = draft[key] ?? '';
       if (raw === toInput(key, before)) continue;
-      if (raw === '' && before !== undefined && !NUMBER_PROPS.has(key)) ops.push({op: 'remove', path: `/props/${key}`});
+      if (raw === '' && before !== undefined && (!NUMBER_PROPS.has(key) || OPTIONAL_NUMBERS.has(key))) ops.push({op: 'remove', path: `/props/${key}`});
       else ops.push({op: before === undefined ? 'add' : 'replace', path: `/props/${key}`, value: fromInput(key, raw)});
     }
     if (!ops.length) { onNote('Nothing changed.'); return; }
@@ -113,7 +116,7 @@ export default function EditPanel({sessionId, spec, version, editMode, onEditMod
               {editable.map(key => (
                 <label key={key}>
                   <span>{key}</span>
-                  {key === 'size' ? (
+                  {SCALE_PROPS.has(key) ? (
                     <select value={draft[key] ?? ''} onChange={e => setDraft(d => ({...d, [key]: e.target.value}))}>
                       <option value="">—</option><option value="sm">sm</option><option value="md">md</option><option value="lg">lg</option>
                     </select>
@@ -123,6 +126,7 @@ export default function EditPanel({sessionId, spec, version, editMode, onEditMod
                     </select>
                   ) : (
                     <input dir="auto" type={NUMBER_PROPS.has(key) ? 'number' : 'text'} value={draft[key] ?? ''}
+                      placeholder={key === 'color' ? '#416A51' : undefined}
                       onChange={e => setDraft(d => ({...d, [key]: e.target.value}))} />
                   )}
                 </label>

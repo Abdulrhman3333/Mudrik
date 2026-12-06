@@ -13,7 +13,7 @@ from backend.repository import Repository, VersionConflict
 from backend.schemas import MessageIn
 from backend.services.llm import LLMError, LLMNotConfigured, LLMService, get_llm
 from backend.services.spec_builder import SpecBuildError, build_spec, load_catalog
-from backend.services.patch import EDITABLE_PROPS, PatchRejected, apply_edit, find_component, summarize
+from backend.services.patch import EDITABLE_PROPS, PatchRejected, apply_edit, change_type, find_component, summarize
 from backend.state_machine import LOCKED, State
 
 
@@ -77,7 +77,8 @@ def apply_component_patch(repo: Repository, sid: str, component_id: str, patch: 
     if latest['version'] != expected_version:
         raise VersionConflict(f"Expected version {expected_version} but latest is {latest['version']}")
     candidate = apply_edit(latest['spec'], patch, component_id)
-    return repo.append_version(sid, candidate, summary or summarize(patch, component_id), 'cosmetic', expected_version)
+    kind = change_type(latest['spec'], candidate, component_id)
+    return repo.append_version(sid, candidate, summary or summarize(patch, component_id), kind, expected_version)
 
 
 def _component_edit(repo: Repository, sid: str, message: MessageIn, llm_factory: Callable[[], LLMService]) -> MessageView:
