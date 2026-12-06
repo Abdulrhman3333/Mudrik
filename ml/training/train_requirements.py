@@ -118,7 +118,7 @@ def load_labelled(path=LABELLED) -> pd.DataFrame | None:
     if not path.exists():
         return None
     df = pd.read_csv(path, dtype=str).fillna('')
-    df = df[df['label'].str.strip() != '']
+    df = df[df['label'].str.strip() != '']  # rows the labeller marked as not a requirement (context, goal, vague)
     bad = sorted(set(df['label']) - set(LABELS))
     if bad:
         raise ValueError(f'{path.name}: unknown labels {bad}; use {LABELS}')
@@ -160,7 +160,14 @@ def evaluate(model, frame) -> dict:
 
 
 def short(r: dict) -> dict:
-    return {'macro_f1': round(r['macro_f1'], 4), 'accuracy': round(r['accuracy'], 4),
+    """macro_f1 averages all 4 labels; macro_f1_present only the labels that occur in this test set
+    (the gold clauses have no visual or non_functional rows, so the 4-label mean would count two zeros)."""
+    present = [v['f1'] for v in r['per_class'].values() if v['support'] > 0]
+    cm = np.array(r['confusion_matrix'])
+    absent = [i for i, v in enumerate(r['per_class'].values()) if v['support'] == 0]
+    return {'macro_f1': round(r['macro_f1'], 4), 'macro_f1_present': round(float(np.mean(present)), 4) if present else None,
+            'accuracy': round(r['accuracy'], 4),
+            'share_predicted_as_absent_label': round(float(cm[:, absent].sum() / cm.sum()), 4) if absent and cm.sum() else 0.0,
             'per_class_f1': {k: round(v['f1'], 3) for k, v in r['per_class'].items()},
             'support': {k: v['support'] for k, v in r['per_class'].items()},
             'confusion_matrix': r['confusion_matrix']}
@@ -206,7 +213,8 @@ def train(data: pd.DataFrame, labelled: pd.DataFrame | None, out_dir=ARTIFACT) -
         'synthetic_share_of_train': float((final_rows['source'] == 'synthetic').mean()),
         'validation_promise': {n: short(r) for n, r in validation.items()},
         'test': {k: short(r) for k, r in test.items()},
-        'arabic_test_status': ('scored on human-labelled gold clauses' if labelled is not None else
+        'arabic_test_status': ('scored on human-labelled gold clauses (1 labeller; rows marked context/goal/vague '
+                               'are not requirements and are left out)' if labelled is not None else
                                'PENDING: no human labels yet. Fill data/requirements/gold_clauses_to_label.csv, '
                                'save it as gold_clauses_labelled.csv and rerun'),
         'python': platform.python_version(), 'sklearn': sklearn.__version__,
@@ -230,7 +238,8 @@ def main():
     for k, r in m['validation_promise'].items():
         print(f'val {k:14s} macro_f1={r["macro_f1"]:.3f}')
     for k, r in m['test'].items():
-        print(f'test {k:45s} macro_f1={r["macro_f1"]:.3f} per_class={r["per_class_f1"]}')
+        print(f'test {k:45s} macro_f1={r["macro_f1"]:.3f} present={r["macro_f1_present"]} acc={r["accuracy"]:.3f} '
+              f'absent_pred={r["share_predicted_as_absent_label"]} per_class={r["per_class_f1"]} n={sum(r["support"].values())}')
 
 
 if __name__ == '__main__':
