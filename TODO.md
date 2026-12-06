@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 6 Dec 2026 (Qwen adapter PR, after merging #33 to #37)_
+_Last updated: 6 Dec 2026 (R5.3 real estate demo plots)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -37,6 +37,7 @@ _Last updated: 6 Dec 2026 (Qwen adapter PR, after merging #33 to #37)_
 - **Open:** 4.2, 4.3, 4.5, 4.6, 5.1, 5.2, 5.3, 5.5, 6.1, 6.2, 6.3, 7.2, 7.3, 7.4
 
 ## In progress
+- R5.3 real estate demo plots (this PR): 12 gold scenarios in `data/real_estate/gold/` with hand-worked rule results and land price ranges. Needs review by Abdulrhman (rules owner), including the 30 m street setback question in RE009. Owner: Reham.
 - Qwen adapter (`backend/services/llm_qwen.py`), `MUDRIK_LLM_PROVIDER=qwen`. This PR.
 
 ## Recently done
