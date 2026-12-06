@@ -93,3 +93,4 @@ desktop.ini
 # which has agent names and phone numbers. Never commit it.
 data/real_estate/raw/bayut_html/
 !data/real_estate/clean/*.parquet
+!data/real_estate/figures/*.png
