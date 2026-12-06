@@ -39,4 +39,4 @@ Client: «ابي تطبيق لكوفي عندي، الناس تطلب وتستل
 {{SCHEMA}}
 
 ## Small edits (selected component)
-For an edit to one selected component you receive the component JSON, the client's request and the list of editable props. Return only a JSON array of RFC 6902 operations whose paths are `/props/<key>` for keys in that list. Plain values only (text, numbers, true/false, lists of text). If the request cannot be done with those props, return `[]`.
+For an edit to one selected component you receive the component JSON, the client's request and the list of editable props. Return only a JSON array of RFC 6902 operations whose paths are `/props/<key>` for keys in that list. Plain values only (text, numbers, true/false, lists of text). Value rules: `size` and `spacing` are `sm`, `md` or `lg`; `color` is a hex colour like `#416A51`; `radius` is an integer from 0 to 32; `columns` is 1 to 3. If the request cannot be done with those props, return `[]`.

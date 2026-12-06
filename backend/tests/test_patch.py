@@ -1,4 +1,4 @@
-"""3.4: component patches, the allowlist, versions/undo, and the 20 scripted cosmetic edits."""
+"""3.4: component patches, the allowlist, versions/undo, and the scripted edits (at least 20 cosmetic)."""
 import json
 import time
 from pathlib import Path
@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 import backend.main as main
 from backend.repository import load_fixture_spec
 from backend.services.llm import LLMError, LLMNotConfigured, LLMService
-from backend.services.patch import PatchRejected, apply_edit, find_component
+from backend.services.patch import COSMETIC_PROPS, PatchRejected, apply_edit, change_type, find_component
 
 client = TestClient(main.app)
 ROOT = Path(__file__).resolve().parents[2]
@@ -96,8 +96,29 @@ def test_stale_patch_is_409():
 
 
 # ---- acceptance: 20 scripted cosmetic edits, each correct and < 3 s -------
-def test_scripted_edits_file_has_20_unique_edits():
-    assert len(EDITS) == 20 and len({e['id'] for e in EDITS}) == 20
+COSMETIC = [e for e in EDITS if e['change_type'] == 'cosmetic']
+
+
+def test_scripted_edits_include_20_truly_cosmetic_edits():
+    """Plan 3.4 done-when: 20 scripted cosmetic edits. Cosmetic per docs/change_label_guide.md means
+    look only (colour, size, radius, spacing); text, layout and navigation edits are labelled apart."""
+    assert len({e['id'] for e in EDITS}) == len(EDITS)
+    assert len(COSMETIC) >= 20
+
+
+def test_scripted_edits_cover_the_7_1_set_of_100():
+    """Plan 7.1: '100 scripted edits: applied correctly, and how fast' (timing: scripts/replay_edits.py)."""
+    assert len(EDITS) == 100
+    assert {e['change_type'] for e in EDITS} == {'cosmetic', 'content', 'structural'}
+    assert {e['lang'] for e in EDITS} == {'ar', 'en', 'mixed'}
+    for e in COSMETIC:
+        assert {op['path'].split('/')[2] for op in e['patch']} <= COSMETIC_PROPS, e['id']
+
+
+@pytest.mark.parametrize('edit', EDITS, ids=[e['id'] for e in EDITS])
+def test_scripted_edit_label_matches_the_change(edit):
+    after = apply_edit(FIXTURE, edit['patch'], edit['selected_component_id'])
+    assert change_type(FIXTURE, after, edit['selected_component_id']) == edit['change_type']
 
 
 @pytest.mark.parametrize('edit', EDITS, ids=[e['id'] for e in EDITS])
@@ -110,6 +131,8 @@ def test_scripted_edit_applies_correctly_and_fast(edit):
     elapsed = time.perf_counter() - started
     assert r.status_code == 200, r.text
     assert elapsed < 3.0
+    history = client.get(f'/sessions/{sid}/versions').json()['versions']
+    assert history[-1]['change_type'] == edit['change_type']  # recorded label, not a fixed 'cosmetic'
     after = r.json()['spec']
     props = component(after, edit['selected_component_id'])['props']
     for key, value in edit['expect'].items():
@@ -153,7 +176,7 @@ def test_message_edit_applies_llm_patch(monkeypatch):
     llm = ScriptedLLM([[{'op': 'replace', 'path': '/props/size', 'value': 'sm'}]])
     body = send(sid, 'خل الزر أصغر', 'c_prod_add', monkeypatch, llm)
     assert body['route'] == 'patch' and body['version'] == 2
-    assert llm.calls[0][2] == ['label', 'size']
+    assert llm.calls[0][2] == ['label', 'size', 'color', 'radius']
 
 
 def test_message_edit_repairs_once_then_gives_up(monkeypatch):
@@ -188,3 +211,19 @@ def test_llm_error_and_unknown_component(monkeypatch):
     sid = new_session()
     assert send(sid, 'x', 'c_prod_add', monkeypatch, ScriptedLLM([LLMError('timeout')]))['route'] == 'rejected'
     assert send(sid, 'x', 'c_nope', monkeypatch, ScriptedLLM([]))['route'] == 'rejected'
+
+
+def test_change_type_mixed_edit_takes_the_most_expensive_label():
+    cid = 'c_home_grid'
+    look = apply_edit(FIXTURE, [{'op': 'add', 'path': '/props/radius', 'value': 8}], cid)
+    both = apply_edit(FIXTURE, [{'op': 'add', 'path': '/props/radius', 'value': 8},
+                                {'op': 'replace', 'path': '/props/columns', 'value': 1}], cid)
+    assert change_type(FIXTURE, look, cid) == 'cosmetic' and change_type(FIXTURE, both, cid) == 'structural'
+
+
+@pytest.mark.parametrize('key, value', [('color', 'red'), ('color', '#12345'), ('radius', 40), ('radius', -1),
+                                        ('spacing', 'xl'), ('size', 'huge')])
+def test_cosmetic_values_outside_the_renderer_domain_are_rejected(key, value):
+    with pytest.raises(PatchRejected):
+        apply_edit(FIXTURE, [{'op': 'add', 'path': f'/props/{key}', 'value': value}],
+                   'c_home_banner' if key != 'spacing' else 'c_home_grid')
