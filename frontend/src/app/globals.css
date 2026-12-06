@@ -18,6 +18,19 @@ form input{flex:1}
 .phone{height:min(760px,calc(100vh - 48px));width:390px}
 @media (max-width:860px){.workspace{grid-template-columns:1fr}.workspace-phone{position:static}.phone{width:100%}}
 
+/* Edit panel (layout only) */
+.edit-toggle{display:flex;gap:8px;align-items:center}
+.edit-selected p{margin-block:8px}
+.edit-props{display:flex;flex-direction:column;gap:8px}
+.edit-props label{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center}
+.edit-props select,.edit-props input{padding:8px;font:inherit}
+.edit-versions{margin-block-start:16px}
+.edit-versions-head{display:flex;justify-content:space-between;align-items:center}
+.edit-versions ol{padding-inline-start:24px;max-height:260px;overflow-y:auto}
+.edit-versions li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:4px;font-size:.85rem}
+.edit-versions li[aria-current=true]{font-weight:600}
+.edit-versions li button{padding:4px 8px;font-size:.8rem}
+
 /* Prototype (inside the iframe). Every color/radius/font comes from spec.theme via --p-* variables. */
 .p-root{min-height:100vh;display:flex;flex-direction:column;background:var(--p-bg);color:var(--p-text);font-family:var(--p-font)}
 .p-root button{border-radius:var(--p-radius);color:inherit;background:var(--p-surface);border:1px solid rgba(127,127,127,.25)}
