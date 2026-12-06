@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="Static simulated map">
+  <!-- 3.5: static demo map. Drawn by hand, no real streets, places or location data. -->
+  <rect width="320" height="180" fill="#E9ECE6"/>
+  <rect x="18" y="16" width="70" height="44" rx="4" fill="#DDE2D8"/>
+  <rect x="112" y="16" width="86" height="44" rx="4" fill="#DDE2D8"/>
+  <rect x="222" y="16" width="80" height="44" rx="4" fill="#DDE2D8"/>
+  <rect x="18" y="84" width="70" height="80" rx="4" fill="#DDE2D8"/>
+  <rect x="112" y="84" width="86" height="34" rx="4" fill="#D3DCCD"/>
+  <rect x="112" y="130" width="86" height="34" rx="4" fill="#DDE2D8"/>
+  <rect x="222" y="84" width="80" height="80" rx="4" fill="#DDE2D8"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M0 72H320" stroke-width="12"/>
+    <path d="M100 0V180" stroke-width="10"/>
+    <path d="M210 0V180" stroke-width="10"/>
+    <path d="M100 124H210" stroke-width="6"/>
+  </g>
+  <path d="M60 150C90 140 120 100 155 101" fill="none" stroke="#416A51" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <circle cx="60" cy="150" r="6" fill="#FFFFFF" stroke="#1D2923" stroke-width="2"/>
+  <path d="M155 76c-10 0-17 7-17 16 0 12 17 27 17 27s17-15 17-27c0-9-7-16-17-16z" fill="#416A51"/>
+  <circle cx="155" cy="92" r="6" fill="#FFFFFF"/>
+</svg>
