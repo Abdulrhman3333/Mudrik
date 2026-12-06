@@ -1,20 +1,183 @@
-"""M1 · 3.1. In-memory fixture only. Replace with Postgres and transactions.
-Every version is append-only; restore copies old content into a new version.
+"""3.1. Session storage. Versions are append-only: undo and restore copy an old version into a
+new one; nothing is overwritten or deleted.
+
+``InMemoryRepository`` is the runtime store for local/demo use. A Postgres implementation of the
+same ``Repository`` protocol (schema in backend/db/001_initial.sql) is TODO for deployment (6.3).
 """
-from copy import deepcopy
-from pathlib import Path
-from uuid import uuid4
+from __future__ import annotations
+
 import json
+import threading
+from copy import deepcopy
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Protocol
+from uuid import uuid4
+
 from backend.schemas import AppSpec
-from backend.state_machine import State
+from backend.state_machine import State, can_edit, move
+
 ROOT = Path(__file__).resolve().parents[1]
-class FixtureRepository:
-    def __init__(self): self.sessions = {}
-    def create(self):
-        spec=AppSpec.model_validate(json.loads((ROOT/'contracts/example_spec.json').read_text()))
-        sid=str(uuid4())
-        self.sessions[sid]={'id':sid,'state':State.INTAKE,'versions':[spec],'messages':[]}
+FIXTURE_SPEC = ROOT / 'contracts' / 'example_spec.json'
+
+
+class UnknownSession(KeyError):
+    """No session with this id. API maps it to 404."""
+
+
+class UnknownVersion(KeyError):
+    """No such version in this session. API maps it to 404."""
+
+
+class VersionConflict(ValueError):
+    """The caller's expected version is not the latest, or the session cannot take edits. 409."""
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def load_fixture_spec() -> AppSpec:
+    return AppSpec.model_validate(json.loads(FIXTURE_SPEC.read_text(encoding='utf-8')))
+
+
+class Repository(Protocol):
+    def create(self, spec: AppSpec | None = None, mode: str = 'fixture') -> dict: ...
+    def get(self, sid: str) -> dict: ...
+    def latest_spec(self, sid: str) -> AppSpec | None: ...
+    def list_versions(self, sid: str) -> list[dict]: ...
+    def get_version(self, sid: str, version: int) -> dict: ...
+    def append_version(self, sid: str, spec: AppSpec | dict, summary: str, change_type: str,
+                       expected_version: int | None, created_by: str = 'client',
+                       require_editable: bool = True) -> dict: ...
+    def restore(self, sid: str, version: int, expected_version: int | None) -> dict: ...
+    def undo(self, sid: str, expected_version: int | None) -> dict: ...
+    def set_state(self, sid: str, target: State) -> State: ...
+    def add_message(self, sid: str, role: str, text: str,
+                    selected_component_id: str | None = None, **extra: Any) -> dict: ...
+
+
+class InMemoryRepository:
+    """Thread-safe, process-local store. Every read returns a deep copy."""
+
+    def __init__(self) -> None:
+        self._sessions: dict[str, dict] = {}
+        self._lock = threading.RLock()
+
+    # ---- sessions -------------------------------------------------------
+    def create(self, spec: AppSpec | None = None, mode: str = 'fixture') -> dict:
+        """Create a session. With a spec it starts in editing at v1; without one it starts in intake."""
+        sid = str(uuid4())
+        session = {'id': sid, 'state': State.INTAKE, 'mode': mode, 'versions': [], 'messages': [],
+                   'created_at': _now()}
+        with self._lock:
+            self._sessions[sid] = session
+            if spec is not None:
+                session['state'] = move(move(State.INTAKE, State.GENERATING), State.EDITING)
+                self._append(session, spec, 'Initial version', 'initial', 'system')
         return self.get(sid)
-    def get(self,sid): return deepcopy(self.sessions[sid])
-    # TODO(M1 3.1): add atomic state changes, append-version and message storage methods.
-    # TODO(M1 6.2): company ownership must be enforced server-side.
+
+    def _session(self, sid: str) -> dict:
+        try:
+            return self._sessions[sid]
+        except KeyError:
+            raise UnknownSession(sid) from None
+
+    def get(self, sid: str) -> dict:
+        with self._lock:
+            return deepcopy(self._session(sid))
+
+    def set_state(self, sid: str, target: State) -> State:
+        with self._lock:
+            session = self._session(sid)
+            session['state'] = move(session['state'], target)
+            return session['state']
+
+    # ---- versions -------------------------------------------------------
+    def latest_spec(self, sid: str) -> AppSpec | None:
+        with self._lock:
+            versions = self._session(sid)['versions']
+            return deepcopy(versions[-1]['spec']) if versions else None
+
+    def list_versions(self, sid: str) -> list[dict]:
+        with self._lock:
+            return [{k: v for k, v in entry.items() if k != 'spec'}
+                    for entry in self._session(sid)['versions']]
+
+    def get_version(self, sid: str, version: int) -> dict:
+        with self._lock:
+            versions = self._session(sid)['versions']
+            if not 1 <= version <= len(versions):
+                raise UnknownVersion(version)
+            return deepcopy(versions[version - 1])
+
+    def append_version(self, sid: str, spec: AppSpec | dict, summary: str, change_type: str,
+                       expected_version: int | None, created_by: str = 'client',
+                       require_editable: bool = True) -> dict:
+        """Validate and append ``spec`` as the next version. ``expected_version`` must equal the
+        current latest version (optimistic concurrency); pass None only for system writes."""
+        with self._lock:
+            session = self._session(sid)
+            self._check_writable(session, expected_version, require_editable)
+            return deepcopy(self._append(session, spec, summary, change_type, created_by))
+
+    def restore(self, sid: str, version: int, expected_version: int | None) -> dict:
+        with self._lock:
+            session = self._session(sid)
+            self._check_writable(session, expected_version, True)
+            if not 1 <= version <= len(session['versions']):
+                raise UnknownVersion(version)
+            source = session['versions'][version - 1]['spec']
+            return deepcopy(self._append(session, source, f'Restored v{version}', 'restore', 'client',
+                                         restored_from=version))
+
+    def undo(self, sid: str, expected_version: int | None) -> dict:
+        """Restore the version before the latest one, as a new version."""
+        with self._lock:
+            session = self._session(sid)
+            self._check_writable(session, expected_version, True)
+            target = session['versions'][-1]['undo_to'] if session['versions'] else None
+            if target is None:
+                raise VersionConflict('Nothing to undo')
+            source = session['versions'][target - 1]
+            entry = self._append(session, source['spec'], f'Undo (back to v{target})', 'undo', 'client',
+                                 restored_from=target)
+            entry['undo_to'] = source['undo_to']  # undoing again keeps walking back
+            return deepcopy(entry)
+
+    def _check_writable(self, session: dict, expected_version: int | None, require_editable: bool) -> None:
+        if require_editable and not can_edit(session['state']):
+            raise VersionConflict(f"Session is {session['state'].value}; edits are not allowed")
+        latest = len(session['versions'])
+        if expected_version is not None and expected_version != latest:
+            raise VersionConflict(f'Expected version {expected_version} but latest is {latest}')
+
+    @staticmethod
+    def _append(session: dict, spec: AppSpec | dict, summary: str, change_type: str, created_by: str,
+                restored_from: int | None = None) -> dict:
+        number = len(session['versions']) + 1
+        data = spec.model_dump(mode='json') if isinstance(spec, AppSpec) else deepcopy(spec)
+        data['spec_version'] = number
+        validated = AppSpec.model_validate(data)  # never store an invalid spec
+        parent = None if number == 1 else number - 1
+        # undo_to: which version Undo restores from here. undo() overrides it so repeated Undo
+        # walks back through history instead of toggling between two versions.
+        entry = {'version': number, 'spec': validated, 'parent_version': parent, 'undo_to': parent,
+                 'change_summary': summary[:200], 'change_type': change_type,
+                 'created_by': created_by, 'restored_from': restored_from, 'created_at': _now()}
+        session['versions'].append(entry)
+        return entry
+
+    # ---- messages -------------------------------------------------------
+    def add_message(self, sid: str, role: str, text: str,
+                    selected_component_id: str | None = None, **extra: Any) -> dict:
+        with self._lock:
+            session = self._session(sid)
+            message = {'id': len(session['messages']) + 1, 'role': role, 'text': text,
+                       'selected_component_id': selected_component_id, 'created_at': _now(), **extra}
+            session['messages'].append(message)
+            return deepcopy(message)
+
+
+# Backwards-compatible name used by the starter scaffold.
+FixtureRepository = InMemoryRepository
