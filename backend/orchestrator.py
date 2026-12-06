@@ -12,6 +12,7 @@ from backend.api_models import MessageView
 from backend.repository import Repository, VersionConflict
 from backend.schemas import MessageIn
 from backend.services.llm import LLMError, LLMNotConfigured, LLMService, get_llm
+from backend.services.spec_builder import SpecBuildError, build_spec, load_catalog
 from backend.services.patch import EDITABLE_PROPS, PatchRejected, apply_edit, find_component, summarize
 from backend.state_machine import LOCKED, State
 
@@ -33,7 +34,7 @@ def handle_message(repo: Repository, sid: str, message: MessageIn,
     repo.add_message(sid, 'client', message.text, message.selected_component_id)
 
     if state in (State.INTAKE, State.CLARIFYING):
-        return _intake(repo, sid, message)
+        return _intake(repo, sid, message, llm_factory)
     if state == State.EDITING:
         if message.selected_component_id:
             return _component_edit(repo, sid, message, llm_factory)
@@ -41,9 +42,28 @@ def handle_message(repo: Repository, sid: str, message: MessageIn,
     return _reply(repo, sid, f'Messages are not handled in the {state.value} state yet.', 'unrouted')
 
 
-def _intake(repo: Repository, sid: str, message: MessageIn) -> MessageView:
-    # TODO(3.3): build the first spec from the conversation.
-    return _reply(repo, sid, 'Chat-to-spec is not implemented yet.', 'not_configured')
+def _intake(repo: Repository, sid: str, message: MessageIn, llm_factory: Callable[[], LLMService]) -> MessageView:
+    """3.3: build the first prototype from the client's messages so far.
+    TODO(5.1): slot checker and clarifying rounds decide when to generate; for the walking
+    skeleton every intake message attempts a first spec, and gaps become open questions."""
+    try:
+        llm = llm_factory()
+    except LLMNotConfigured as exc:
+        return _reply(repo, sid, f'Chat-to-spec needs an LLM: {exc}. Your message was saved.', 'not_configured')
+    history = [{'role': m['role'], 'text': m['text']} for m in repo.get(sid)['messages'] if m['role'] == 'client']
+    repo.set_state(sid, State.GENERATING)
+    try:
+        spec = build_spec(history, load_catalog(), llm)
+    except SpecBuildError as exc:
+        repo.set_state(sid, State.INTAKE)
+        return _reply(repo, sid, f"Couldn't build a prototype yet ({exc}). Tell me a bit more about the app.", 'rejected')
+    repo.append_version(sid, spec, 'First prototype from chat', 'initial', None, created_by='system',
+                        require_editable=False)
+    repo.set_state(sid, State.EDITING)
+    review = sum(1 for f in spec['features'] if f['status'] == 'needs_review')
+    questions = len(spec['open_questions'])
+    return _reply(repo, sid, f"First prototype ready: {len(spec['features'])} features ({review} need company review), "
+                  f"{len(spec['screens'])} screens, {questions} open questions.", 'generated')
 
 
 def apply_component_patch(repo: Repository, sid: str, component_id: str, patch: list[dict],
