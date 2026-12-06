@@ -1,6 +1,6 @@
 /* Tool shell: neutral starter colors kept as-is; layout only. Visual identity pending team approval. */
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f2;color:#1d2923;font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+body{margin:0;background:#f3f5f2;color:#1d2923;font-family:var(--font-arabic,"Noto Sans Arabic"),system-ui,"Segoe UI",Tahoma,sans-serif}
 main{max-width:1000px;margin:auto;padding:24px}
 button{cursor:pointer;padding:10px;border:1px solid #a9b5aa;border-radius:8px;background:white;font:inherit;color:inherit}
 button:disabled{cursor:not-allowed;opacity:.55}
@@ -81,6 +81,12 @@ form input{flex:1}
 .p-cart-line .p-stepper button{padding:2px 8px}
 .p-cart-total{display:flex;justify-content:space-between;border-block-start:1px solid rgba(127,127,127,.25);padding-block-start:8px}
 .p-order-id{margin:0 0 8px;font-size:.85rem;opacity:.8}
-.p-map{display:grid;place-items:center;min-height:110px;margin-block-start:12px;border-radius:var(--p-radius);background:rgba(127,127,127,.15);font-size:.8rem}
+.p-map{margin:12px 0 0;display:flex;flex-direction:column;gap:4px}
+.p-map img{display:block;inline-size:100%;block-size:auto;border-radius:var(--p-radius)}
+.p-map figcaption{font-size:.75rem;opacity:.75}
 .p-orders{display:flex;flex-direction:column;gap:var(--p-gap)}
-.p-toast{position:fixed;inset-inline:16px;inset-block-end:72px;padding:10px 14px;border-radius:var(--p-radius);background:rgba(0,0,0,.82);color:#fff;text-align:center}
+.p-root.has-toast .p-screen{padding-block-end:120px} /* the last row can scroll above the toast */
+.p-toast{pointer-events:none;position:fixed;inset-inline:16px;inset-block-end:72px;padding:10px 14px;border-radius:var(--p-radius);background:rgba(0,0,0,.82);color:#fff;text-align:center}
+/* Platform pages are Arabic-first (dir=rtl) but show English text: resolve each line's direction from
+   its own text so punctuation and ids stay in place. Layout and colours are unchanged. */
+main :is(h1,h2,h3,p,li,span,label,small,code):not(.p-root *){unicode-bidi:plaintext}
