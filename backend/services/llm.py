@@ -1,9 +1,9 @@
 """3.3/3.4. Provider-neutral LLM interface.
 
-The provider is not chosen yet (docs/kickoff.md, open item for M1), so no vendor adapter ships
-here. ``get_llm()`` raises ``LLMNotConfigured`` unless a provider was registered and selected with
-``MUDRIK_LLM_PROVIDER``; callers must surface that explicitly, never fall back to invented output.
-An adapter: subclass ``LLMService``, read its key from the environment (never from Git), then
+``get_llm()`` raises ``LLMNotConfigured`` unless a provider is selected with ``MUDRIK_LLM_PROVIDER``
+and its credentials are present; callers must surface that explicitly, never fall back to invented
+output. Shipped adapter: ``anthropic`` (backend/services/llm_anthropic.py, key from the environment).
+Another adapter: subclass ``LLMService``, read its key from the environment (never from Git), then
 ``register_provider('<name>', factory)``.
 
 The LLM only returns candidate JSON. It never changes session state, prices, feasibility or routes.
@@ -48,7 +48,15 @@ def register_provider(name: str, factory: Callable[[], LLMService]) -> None:
 def get_llm() -> LLMService:
     name = os.getenv(PROVIDER_ENV, '').strip()
     if not name:
-        raise LLMNotConfigured(f'No LLM provider configured (set {PROVIDER_ENV}; provider choice is open, see docs/kickoff.md)')
+        raise LLMNotConfigured(f'No LLM provider configured (set {PROVIDER_ENV}, e.g. anthropic)')
     if name not in _PROVIDERS:
         raise LLMNotConfigured(f'LLM provider {name!r} has no adapter in this build')
     return _PROVIDERS[name]()
+
+
+def _anthropic() -> LLMService:
+    from backend.services.llm_anthropic import AnthropicLLM  # imported lazily: SDK optional at startup
+    return AnthropicLLM()
+
+
+register_provider('anthropic', _anthropic)
