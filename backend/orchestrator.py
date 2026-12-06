@@ -6,9 +6,13 @@ Unimplemented paths answer with an explicit route instead of pretending to work.
 """
 from __future__ import annotations
 
+from typing import Callable
+
 from backend.api_models import MessageView
 from backend.repository import Repository, VersionConflict
 from backend.schemas import MessageIn
+from backend.services.llm import LLMError, LLMNotConfigured, LLMService, get_llm
+from backend.services.patch import EDITABLE_PROPS, PatchRejected, apply_edit, find_component, summarize
 from backend.state_machine import LOCKED, State
 
 
@@ -20,7 +24,8 @@ def view(repo: Repository, sid: str, reply: str, route: str) -> MessageView:
                        reply=reply, route=route)
 
 
-def handle_message(repo: Repository, sid: str, message: MessageIn) -> MessageView:
+def handle_message(repo: Repository, sid: str, message: MessageIn,
+                   llm_factory: Callable[[], LLMService] = get_llm) -> MessageView:
     session = repo.get(sid)
     state: State = session['state']
     if state in LOCKED:
@@ -31,7 +36,7 @@ def handle_message(repo: Repository, sid: str, message: MessageIn) -> MessageVie
         return _intake(repo, sid, message)
     if state == State.EDITING:
         if message.selected_component_id:
-            return _component_edit(repo, sid, message)
+            return _component_edit(repo, sid, message, llm_factory)
         # TODO(M4 5.3): route_change + diff guard decide patch / impact / diagnosis / answer.
         return _reply(repo, sid, 'Only edits to a selected component are supported for now. Tap a '
                       'component in edit mode, then describe the change.', 'unrouted')
@@ -43,9 +48,47 @@ def _intake(repo: Repository, sid: str, message: MessageIn) -> MessageView:
     return _reply(repo, sid, 'Chat-to-spec is not implemented yet.', 'not_configured')
 
 
-def _component_edit(repo: Repository, sid: str, message: MessageIn) -> MessageView:
-    # TODO(3.4): LLM writes a JSON Patch for the selected component, apply_edit validates it.
-    return _reply(repo, sid, 'Component edits are not implemented yet.', 'not_configured')
+def apply_component_patch(repo: Repository, sid: str, component_id: str, patch: list[dict],
+                          expected_version: int, summary: str | None = None) -> dict:
+    """Validate a component patch and append it as a new version (3.4). Raises PatchRejected,
+    VersionConflict or UnknownSession; the previous version stays on any failure."""
+    session = repo.get(sid)
+    if not session['versions']:
+        raise VersionConflict('This session has no prototype yet')
+    latest = session['versions'][-1]
+    if latest['version'] != expected_version:
+        raise VersionConflict(f"Expected version {expected_version} but latest is {latest['version']}")
+    candidate = apply_edit(latest['spec'], patch, component_id)
+    return repo.append_version(sid, candidate, summary or summarize(patch, component_id), 'cosmetic', expected_version)
+
+
+def _component_edit(repo: Repository, sid: str, message: MessageIn, llm_factory: Callable[[], LLMService]) -> MessageView:
+    """Select-to-edit: the LLM writes a patch for the selected component only (3.4)."""
+    spec = repo.latest_spec(sid)
+    try:
+        i, j = find_component(spec.model_dump(mode='json'), message.selected_component_id)
+    except PatchRejected as exc:
+        return _reply(repo, sid, str(exc), 'rejected')
+    component = spec.model_dump(mode='json')['screens'][i]['components'][j]
+    try:
+        llm = llm_factory()
+        patch = llm.patch(component, message.text, EDITABLE_PROPS.get(component['type'], []))
+    except LLMNotConfigured as exc:
+        return _reply(repo, sid, f'Natural-language edits need an LLM: {exc}. Nothing was changed.', 'not_configured')
+    except LLMError as exc:
+        return _reply(repo, sid, f"Couldn't apply that ({exc}). Nothing was changed.", 'rejected')
+    version = repo.list_versions(sid)[-1]['version']
+    try:
+        apply_component_patch(repo, sid, message.selected_component_id, patch, version)
+    except PatchRejected as first:
+        # One repair attempt with the validation error (build spec section 7), then give up.
+        try:
+            patch = llm.patch(component, f'{message.text}\n\nYour previous patch was rejected: {first}',
+                              EDITABLE_PROPS.get(component['type'], []))
+            apply_component_patch(repo, sid, message.selected_component_id, patch, version)
+        except (PatchRejected, LLMError) as second:
+            return _reply(repo, sid, f"Couldn't apply that ({second}). Nothing was changed.", 'rejected')
+    return _reply(repo, sid, 'Done. Press Undo to go back.', 'patch')
 
 
 def _reply(repo: Repository, sid: str, text: str, route: str) -> MessageView:

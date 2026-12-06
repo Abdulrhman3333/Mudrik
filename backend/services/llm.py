@@ -1,7 +1,54 @@
-"""M1 3.3. TODO: implement the public interface; see docs/INTEGRATION.md.
-Do not return invented model outputs or silently swallow missing artifacts.
+"""3.3/3.4. Provider-neutral LLM interface.
+
+The provider is not chosen yet (docs/kickoff.md, open item for M1), so no vendor adapter ships
+here. ``get_llm()`` raises ``LLMNotConfigured`` unless a provider was registered and selected with
+``MUDRIK_LLM_PROVIDER``; callers must surface that explicitly, never fall back to invented output.
+An adapter: subclass ``LLMService``, read its key from the environment (never from Git), then
+``register_provider('<name>', factory)``.
+
+The LLM only returns candidate JSON. It never changes session state, prices, feasibility or routes.
 """
-class LLMService:
+from __future__ import annotations
+
+import os
+from abc import ABC, abstractmethod
+from typing import Callable
+
+PROVIDER_ENV = 'MUDRIK_LLM_PROVIDER'
+
+
+class LLMNotConfigured(RuntimeError):
+    """No provider selected/registered. The API answers with route='not_configured'."""
+
+
+class LLMError(RuntimeError):
+    """The provider failed or returned something that is not JSON."""
+
+
+class LLMService(ABC):
+    name: str = 'abstract'
+
+    @abstractmethod
     def extract(self, messages: list[dict], schema: dict) -> dict:
-        """Return structured JSON only; provider configured by environment; no state mutation."""
-        raise NotImplementedError("Implement task 3.3")
+        """Return one JSON object conforming to ``schema`` from the chat ``messages``
+        (``[{role, text}]``). Structured JSON only; no state mutation."""
+
+    @abstractmethod
+    def patch(self, component: dict, instruction: str, allowed_props: list[str]) -> list[dict]:
+        """Return an RFC 6902 patch with paths relative to the component (``/props/<key>``)."""
+
+
+_PROVIDERS: dict[str, Callable[[], LLMService]] = {}
+
+
+def register_provider(name: str, factory: Callable[[], LLMService]) -> None:
+    _PROVIDERS[name] = factory
+
+
+def get_llm() -> LLMService:
+    name = os.getenv(PROVIDER_ENV, '').strip()
+    if not name:
+        raise LLMNotConfigured(f'No LLM provider configured (set {PROVIDER_ENV}; provider choice is open, see docs/kickoff.md)')
+    if name not in _PROVIDERS:
+        raise LLMNotConfigured(f'LLM provider {name!r} has no adapter in this build')
+    return _PROVIDERS[name]()
