@@ -12,6 +12,7 @@ fa2294bf615aa91db349e84ed9c1cfde58ab4baabfb938f165ce0098869e9582  raw/geo/SOURCE
 1b405c79c6315a565cba8521ea40cacb87c22ad7c206eb8f8bbf038a52729854  raw/kapsarc/KAPSARC-RE-Price-Index-2014base.csv
 d273c9d9bbd9b918f23b43571d70990a60608713e2981b8dcdd2c0276e43cd38  raw/kapsarc/KAPSARC-RE-Price-Index-2023base.csv
 510564e535a82ad4cbf37b9eb83aa059e18dda285d83cbfb5c8952795179680e  raw/LICENSE-DATA.md
+8f9a072f5e20e14feab43fb3e4e6fc9a7490f24efce9798512329181b037c3f0  raw/moj/excluded/MOJ-Sales-2025-Q2-mirror-duplicate.csv
 6996ea87a0dc496cd024910949efc7c7f936be46af70de46d0ceeb0e9861713a  raw/moj/MOJ-Sales-2023-Q1.csv
 a131a9c44c535f761d6fe5c0d8ade01760efd4d53fbce45c3c0dafbe1be34df6  raw/moj/MOJ-Sales-2023-Q2.csv
 9d1a14982a29001378ea838b538e0f606820f98132577fa38701cbdc8eb70b95  raw/moj/MOJ-Sales-2023-Q3.csv
@@ -21,10 +22,12 @@ ec63e815af6d02285bd993989996afcc099fb494c8d0051bfc27c842d775c68c  raw/moj/MOJ-Sa
 ebe150d3fca4dd43e69e3e5825182dc0c2378ea0abbdbb540b63985d9f1eac83  raw/moj/MOJ-Sales-2024-Q3.csv
 f7a12d5d4708566af287bde6cb0f9b34076da9b72cfcf7d36ec4286c6638c9bd  raw/moj/MOJ-Sales-2024-Q4.csv
 1791ffb992ba7790b8ff541c6adc52b70b1fa5e0bdbe95a480e228e25b0b4f79  raw/moj/MOJ-Sales-2025-Q1.csv
-8f9a072f5e20e14feab43fb3e4e6fc9a7490f24efce9798512329181b037c3f0  raw/moj/MOJ-Sales-2025-Q2.csv
+de0d53a171a05f4af6a15817df15b3239e1f5d337fedf44c80af76d2ff828b97  raw/moj/MOJ-Sales-2025-Q2.csv
 37388aebd1bdb7e31d80c6316867c3ba04121fb70deefd5c310aa6397b2dee5a  raw/moj/MOJ-Sales-2025-Q3.csv
 0af69b0962325d60fa2990fea45c525a9cc3ef68d4b9c5ef2c19b611d39d49a1  raw/moj/MOJ-Sales-2025-Q4.csv
 db1f89126a918b6524a393389dde89c3b88a967733b4f2bca56d440efba0b444  raw/moj/MOJ-Sales-2026-Q1.csv
+83a2f1d8a6b867eb1734f4d3c6ef68a9a4d400dda06a46d7a379309c53b9f1e4  raw/moj/MOJ-Sales-2026-Q2.csv
+aa290f55c0152050050422ad2041e222b692e1e1c50a39c461ba128459a4aff1  raw/moj/MOJ-Sales-2026-Q3.csv
 d96fa2a8d0186da7dbb854f2784a9051540af8580f53c71382a64fee0d2415d4  raw/rega/rental/Rental-indicators-in-Riyadh-region-1st-Q-2025.csv
 465e34ff949a1ee139d931374aa1910026c686f6e149777abe6a42e077812fb0  raw/rega/rental/Rental-indicators-in-Riyadh-region-1st-Q-2026.csv
 ca7b4c399573ee3e1347c1de1e79742ba40ef4bce4885ab7698d977bf34d569f  raw/rega/rental/Rental-indicators-in-Riyadh-region-2nd-Q-2025.csv
