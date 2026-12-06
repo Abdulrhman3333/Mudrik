@@ -1,0 +1,629 @@
+{
+  "spec_version": 1,
+  "meta": {
+    "name": "Bunn (all components)",
+    "category": "ordering",
+    "purpose": "Order ahead and pick up coffee from 3 branches",
+    "users": [
+      "coffee customers",
+      "branch staff"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "direction": "rtl"
+  },
+  "constraints": {
+    "budget_sar_min": 25000,
+    "budget_sar_max": 30000,
+    "deadline_weeks": 10
+  },
+  "theme": {
+    "mode": "light",
+    "primary": "#416A51",
+    "background": "#F6F6F2",
+    "radius": 12,
+    "font": "default",
+    "nav": "bottom_tabs",
+    "density": "comfortable"
+  },
+  "features": [
+    {
+      "id": "f_login",
+      "catalog_id": "phone_otp_login",
+      "priority": "must",
+      "status": "included",
+      "source": "dependency"
+    },
+    {
+      "id": "f_profile",
+      "catalog_id": "user_profile",
+      "priority": "must",
+      "status": "included",
+      "source": "dependency"
+    },
+    {
+      "id": "f_menu",
+      "catalog_id": "menu_catalog",
+      "priority": "must",
+      "status": "included",
+      "source": "client"
+    },
+    {
+      "id": "f_product",
+      "catalog_id": "product_detail",
+      "priority": "must",
+      "status": "included",
+      "source": "client",
+      "requires": [
+        "f_menu"
+      ]
+    },
+    {
+      "id": "f_options",
+      "catalog_id": "product_options",
+      "priority": "should",
+      "status": "included",
+      "source": "client",
+      "requires": [
+        "f_product"
+      ]
+    },
+    {
+      "id": "f_cart",
+      "catalog_id": "cart",
+      "priority": "must",
+      "status": "included",
+      "source": "client",
+      "requires": [
+        "f_menu"
+      ]
+    },
+    {
+      "id": "f_pickup",
+      "catalog_id": "checkout_pickup",
+      "priority": "must",
+      "status": "included",
+      "source": "client",
+      "variant": "pickup",
+      "requires": [
+        "f_cart"
+      ]
+    },
+    {
+      "id": "f_pay",
+      "catalog_id": "mada_payment",
+      "priority": "must",
+      "status": "included",
+      "source": "client"
+    },
+    {
+      "id": "f_push",
+      "catalog_id": "push_notifications",
+      "priority": "should",
+      "status": "included",
+      "source": "dependency"
+    },
+    {
+      "id": "f_tracking",
+      "catalog_id": "order_tracking_status",
+      "priority": "should",
+      "status": "included",
+      "source": "client",
+      "variant": "status_updates",
+      "requires": [
+        "f_push"
+      ]
+    },
+    {
+      "id": "f_history",
+      "catalog_id": "order_history",
+      "priority": "should",
+      "status": "included",
+      "source": "dependency",
+      "requires": [
+        "f_profile"
+      ]
+    },
+    {
+      "id": "f_loyalty",
+      "catalog_id": "loyalty_points_basic",
+      "priority": "could",
+      "status": "included",
+      "source": "client",
+      "variant": "points",
+      "requires": [
+        "f_profile",
+        "f_history"
+      ]
+    },
+    {
+      "id": "f_branch_music",
+      "title": "Play the branch's music playlist in the app",
+      "priority": "could",
+      "status": "needs_review",
+      "source": "client"
+    }
+  ],
+  "screens": [
+    {
+      "id": "s_login",
+      "template": "login",
+      "title": "تسجيل الدخول",
+      "feature_ids": [
+        "f_login"
+      ],
+      "components": [
+        {
+          "id": "c_login_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "Bunn"
+          }
+        },
+        {
+          "id": "c_login_phone",
+          "type": "TextField",
+          "props": {
+            "label": "رقم الجوال",
+            "placeholder": "05xxxxxxxx",
+            "input": "phone"
+          }
+        },
+        {
+          "id": "c_login_btn",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "أرسل الرمز"
+          },
+          "action": {
+            "type": "mock",
+            "name": "login",
+            "then_screen_id": "s_otp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_otp",
+      "template": "otp",
+      "title": "رمز التحقق",
+      "feature_ids": [
+        "f_login"
+      ],
+      "components": [
+        {
+          "id": "c_otp_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "رمز التحقق"
+          }
+        },
+        {
+          "id": "c_otp_hint",
+          "type": "Text",
+          "props": {
+            "text": "الرمز التجريبي 1234"
+          }
+        },
+        {
+          "id": "c_otp_input",
+          "type": "OTPInput",
+          "props": {
+            "length": 4
+          }
+        },
+        {
+          "id": "c_otp_btn",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "تأكيد"
+          },
+          "action": {
+            "type": "mock",
+            "name": "verify_otp",
+            "then_screen_id": "s_home"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_home",
+      "template": "catalog_home",
+      "title": "القائمة",
+      "feature_ids": [
+        "f_menu"
+      ],
+      "components": [
+        {
+          "id": "c_home_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "قائمة القهوة"
+          }
+        },
+        {
+          "id": "c_home_search",
+          "type": "SearchBar",
+          "props": {
+            "placeholder": "ابحث عن قهوتك"
+          }
+        },
+        {
+          "id": "c_home_banner",
+          "type": "Banner",
+          "props": {
+            "label": "اجمع نقاطك مع كل طلب"
+          }
+        },
+        {
+          "id": "c_home_grid",
+          "type": "ProductGrid",
+          "props": {
+            "columns": 2,
+            "data": "products"
+          },
+          "action": {
+            "type": "navigate",
+            "screen_id": "s_product"
+          }
+        },
+        {
+          "id": "c_home_cart",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "عرض السلة"
+          },
+          "action": {
+            "type": "navigate",
+            "screen_id": "s_cart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_product",
+      "template": "product_detail",
+      "title": "تفاصيل المنتج",
+      "feature_ids": [
+        "f_product",
+        "f_options"
+      ],
+      "components": [
+        {
+          "id": "c_prod_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "لاتيه",
+            "back": true
+          }
+        },
+        {
+          "id": "c_prod_img",
+          "type": "Image",
+          "props": {
+            "src": "mock:latte",
+            "alt": "لاتيه"
+          }
+        },
+        {
+          "id": "c_prod_desc",
+          "type": "Text",
+          "props": {
+            "text": "إسبريسو مع حليب مبخر. 16 ريال"
+          }
+        },
+        {
+          "id": "c_prod_oat",
+          "type": "Toggle",
+          "props": {
+            "label": "حليب الشوفان (+3 ريال)"
+          }
+        },
+        {
+          "id": "c_prod_qty",
+          "type": "QuantityStepper",
+          "props": {
+            "min": 1,
+            "max": 10
+          }
+        },
+        {
+          "id": "c_prod_add",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "أضف للسلة",
+            "size": "lg"
+          },
+          "action": {
+            "type": "mock",
+            "name": "add_to_cart",
+            "then_screen_id": "s_cart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_cart",
+      "template": "cart",
+      "title": "السلة",
+      "feature_ids": [
+        "f_cart"
+      ],
+      "components": [
+        {
+          "id": "c_cart_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "السلة",
+            "back": true
+          }
+        },
+        {
+          "id": "c_cart_summary",
+          "type": "CartSummary",
+          "props": {}
+        },
+        {
+          "id": "c_cart_btn",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "إتمام الطلب"
+          },
+          "action": {
+            "type": "navigate",
+            "screen_id": "s_checkout"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_checkout",
+      "template": "checkout",
+      "title": "الدفع",
+      "feature_ids": [
+        "f_pickup",
+        "f_pay"
+      ],
+      "components": [
+        {
+          "id": "c_chk_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "الدفع",
+            "back": true
+          }
+        },
+        {
+          "id": "c_chk_branch",
+          "type": "ListItem",
+          "props": {
+            "title": "فرع العليا",
+            "subtitle": "الاستلام بعد 10 دقائق"
+          }
+        },
+        {
+          "id": "c_chk_pay",
+          "type": "PaymentSheet",
+          "props": {
+            "methods": [
+              "mada"
+            ]
+          }
+        },
+        {
+          "id": "c_chk_btn",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "ادفع (تجريبي)"
+          },
+          "action": {
+            "type": "mock",
+            "name": "pay",
+            "then_screen_id": "s_status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_status",
+      "template": "order_status",
+      "title": "حالة الطلب",
+      "feature_ids": [
+        "f_tracking"
+      ],
+      "components": [
+        {
+          "id": "c_status_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "حالة الطلب"
+          }
+        },
+        {
+          "id": "c_status_timeline",
+          "type": "OrderStatusTimeline",
+          "props": {
+            "steps": [
+              "استلمنا طلبك",
+              "يتم التحضير",
+              "جاهز للاستلام"
+            ]
+          }
+        },
+        {
+          "id": "c_status_btn",
+          "type": "PrimaryButton",
+          "props": {
+            "label": "العودة للقائمة"
+          },
+          "action": {
+            "type": "navigate",
+            "screen_id": "s_home"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_orders",
+      "template": "orders_list",
+      "title": "طلباتي",
+      "feature_ids": [
+        "f_history"
+      ],
+      "components": [
+        {
+          "id": "c_orders_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "طلباتي"
+          }
+        },
+        {
+          "id": "c_orders_empty",
+          "type": "EmptyState",
+          "props": {
+            "label": "ما عندك طلبات سابقة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_profile",
+      "template": "profile",
+      "title": "حسابي",
+      "feature_ids": [
+        "f_profile",
+        "f_loyalty"
+      ],
+      "components": [
+        {
+          "id": "c_prof_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "حسابي"
+          }
+        },
+        {
+          "id": "c_prof_points",
+          "type": "Text",
+          "props": {
+            "text": "نقاطك: 120"
+          }
+        },
+        {
+          "id": "c_prof_lang",
+          "type": "ListItem",
+          "props": {
+            "title": "اللغة",
+            "subtitle": "العربية"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_gallery",
+      "template": "generic",
+      "title": "كل المكونات",
+      "feature_ids": [],
+      "components": [
+        {
+          "id": "g_bar",
+          "type": "AppBar",
+          "props": {
+            "label": "كل المكونات",
+            "back": true
+          }
+        },
+        {
+          "id": "g_tabbar",
+          "type": "TabBar",
+          "props": {
+            "items": [
+              "الكل",
+              "مشروبات",
+              "حلويات"
+            ]
+          }
+        },
+        {
+          "id": "g_card",
+          "type": "ProductCard",
+          "props": {
+            "title": "موكا",
+            "subtitle": "إسبريسو وشوكولاتة",
+            "price_sar": 19
+          },
+          "action": {
+            "type": "navigate",
+            "screen_id": "s_product"
+          }
+        },
+        {
+          "id": "g_banner",
+          "type": "Banner",
+          "props": {
+            "label": "بانر بلون مختلف",
+            "color": "#7A4E2D",
+            "radius": 0,
+            "size": "lg"
+          }
+        },
+        {
+          "id": "g_text",
+          "type": "Text",
+          "props": {
+            "text": "نص رمادي صغير",
+            "color": "#5B6660",
+            "size": "sm"
+          }
+        },
+        {
+          "id": "g_grid",
+          "type": "ProductGrid",
+          "props": {
+            "columns": 2,
+            "data": "products",
+            "radius": 20,
+            "spacing": "lg"
+          }
+        },
+        {
+          "id": "g_tabs",
+          "type": "BottomTabs",
+          "props": {
+            "items": [
+              "الرئيسية",
+              "طلباتي",
+              "حسابي"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "initial_screen_id": "s_login",
+    "tabs": [
+      "s_home",
+      "s_orders",
+      "s_profile"
+    ]
+  },
+  "mock_data": {
+    "products": "coffee_menu_v1"
+  },
+  "assumptions": [
+    "Pickup only, no delivery drivers.",
+    "Login, payment and order tracking are simulated in the prototype.",
+    "This is a hand-written example for testing, not output from the AI."
+  ],
+  "open_questions": [
+    "Should loyalty points expire?"
+  ]
+}

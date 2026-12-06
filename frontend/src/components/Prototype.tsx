@@ -5,18 +5,13 @@ import {useEffect, useMemo, useState, type CSSProperties} from 'react';
 import type {Action, AppSpec} from '../lib/contracts';
 import {resolvePack} from '../lib/mockData';
 import {createRuntimeStore} from '../lib/mockRuntime';
+import {UI, type Lang} from '../lib/i18n';
+import {textColor} from '../lib/theme';
 import {RenderComponent, type RenderContext} from './ComponentLibrary';
 
-type Lang = 'ar' | 'en';
-
-const CHROME: Record<Lang, {banner: string; toLang: string}> = {
-  ar: {banner: 'نموذج تجريبي. الأزرار والبيانات محاكاة.', toLang: 'English'},
-  en: {banner: 'Prototype. Buttons and data are simulated.', toLang: 'العربية'},
-};
-
 const FONT_STACK: Record<string, string> = {
-  default: 'system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif',
-  rounded: 'ui-rounded, system-ui, "Segoe UI", Tahoma, sans-serif',
+  default: 'var(--font-arabic, "Noto Sans Arabic"), system-ui, "Segoe UI", Tahoma, sans-serif',
+  rounded: 'ui-rounded, var(--font-arabic, "Noto Sans Arabic"), system-ui, "Segoe UI", Tahoma, sans-serif',
   serif: 'ui-serif, "Times New Roman", "Noto Naskh Arabic", serif',
 };
 
@@ -24,10 +19,11 @@ const FONT_STACK: Record<string, string> = {
 export function themeVars(spec: AppSpec): CSSProperties {
   const t = spec.theme ?? {};
   const dark = t.mode === 'dark';
+  const background = t.background ?? (dark ? '#111111' : '#F6F6F2');
   return {
     '--p-primary': t.primary ?? '#416A51',
-    '--p-bg': t.background ?? (dark ? '#111111' : '#F6F6F2'),
-    '--p-text': dark ? '#F2F2F2' : '#1D2923',
+    '--p-bg': background,
+    '--p-text': textColor(background, dark),
     '--p-surface': dark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.9)',
     '--p-radius': `${t.radius ?? 12}px`,
     '--p-gap': t.density === 'compact' ? '6px' : '12px',
@@ -51,6 +47,8 @@ export default function Prototype({spec, editMode = false, selectedId = null, on
   const [runtime] = useState(createRuntimeStore);
   const bilingual = (spec.meta.languages ?? ['ar']).includes('en') && (spec.meta.languages ?? []).includes('ar');
   const [lang, setLang] = useState<Lang>(spec.meta.direction === 'ltr' ? 'en' : 'ar');
+  // Runtime toasts (login, cart, payment...) follow the same language as the renderer.
+  useEffect(() => { runtime.getState().set({lang}); }, [runtime, lang]);
 
   // Keep the current screen across edits; fall back to the start screen if it disappeared.
   useEffect(() => {
@@ -83,14 +81,14 @@ export default function Prototype({spec, editMode = false, selectedId = null, on
     } else if (action.type === 'mock') {
       if (editMode) return; // edit mode selects components; it does not run the app
       const fallback = resolvePack(undefined, spec.mock_data, spec.meta.category).items[0];
-      const result = runtime.getState().run(action.name, fallback ? {id: fallback.id, name: fallback.name, price_sar: fallback.price_sar} : null);
+      const result = runtime.getState().run(action.name, fallback ? {id: fallback.id, name: fallback.name, name_en: fallback.name_en, price_sar: fallback.price_sar} : null);
       if (result.message) setToast(result.message);
       if (result.ok) go(action.then_screen_id);
     }
   };
 
   const ctx: RenderContext = {onAction, editMode, selectedId, onSelect, screenTitles, spec,
-    screenTemplate: screen?.template ?? 'generic', runtime};
+    screenTemplate: screen?.template ?? 'generic', runtime, lang};
   const tabBar = showTabs && (
     <nav className={`p-tabs p-tabs-${spec.theme?.nav === 'top_tabs' ? 'top' : 'bottom'}`}>
       {tabs.map(id => (
@@ -100,10 +98,10 @@ export default function Prototype({spec, editMode = false, selectedId = null, on
   );
 
   return (
-    <div className="p-root" dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang} style={themeVars(spec)}>
+    <div className={toast ? 'p-root has-toast' : 'p-root'} dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang} style={themeVars(spec)}>
       <div className="p-notice" role="note">
-        <span>{CHROME[lang].banner}</span>
-        {bilingual && <button type="button" onClick={() => setLang(l => (l === 'ar' ? 'en' : 'ar'))}>{CHROME[lang].toLang}</button>}
+        <span>{UI[lang].banner}</span>
+        {bilingual && <button type="button" onClick={() => { setToast(null); setLang(l => (l === 'ar' ? 'en' : 'ar')); }}>{UI[lang].toLang}</button>}
       </div>
       {spec.theme?.nav === 'top_tabs' && tabBar}
       <section className="p-screen" data-screen-id={screen?.id} aria-label={screen?.title ?? screen?.id}>
