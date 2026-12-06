@@ -23,7 +23,10 @@
       "@/*": [
         "./src/*"
       ]
-    }
+    },
+    "allowJs": true,
+    "skipLibCheck": true,
+    "isolatedModules": true
   },
   "include": [
     "next-env.d.ts",
