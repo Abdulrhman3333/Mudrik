@@ -1,7 +1,10 @@
 'use client';
 // 3.2: renders an App Spec as a clickable phone prototype. Theme tokens come only from spec.theme.
+// 3.5: mock actions run against an in-memory runtime store (no server data).
 import {useEffect, useMemo, useState, type CSSProperties} from 'react';
 import type {Action, AppSpec} from '../lib/contracts';
+import {resolvePack} from '../lib/mockData';
+import {createRuntimeStore} from '../lib/mockRuntime';
 import {RenderComponent, type RenderContext} from './ComponentLibrary';
 
 type Lang = 'ar' | 'en';
@@ -37,15 +40,15 @@ export interface PrototypeProps {
   editMode?: boolean;
   selectedId?: string | null;
   onSelect?: (componentId: string) => void;
-  /** Hook for mock actions (3.5). Return false to stay on the current screen. */
-  onMockAction?: (name: string) => {ok: boolean; message?: string};
+
 }
 
-export default function Prototype({spec, editMode = false, selectedId = null, onSelect = () => {}, onMockAction}: PrototypeProps) {
+export default function Prototype({spec, editMode = false, selectedId = null, onSelect = () => {}}: PrototypeProps) {
   const initial = spec.navigation.initial_screen_id ?? spec.screens[0]?.id ?? '';
   const [screenId, setScreenId] = useState(initial);
   const [history, setHistory] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
+  const [runtime] = useState(createRuntimeStore);
   const bilingual = (spec.meta.languages ?? ['ar']).includes('en') && (spec.meta.languages ?? []).includes('ar');
   const [lang, setLang] = useState<Lang>(spec.meta.direction === 'ltr' ? 'en' : 'ar');
 
@@ -78,13 +81,16 @@ export default function Prototype({spec, editMode = false, selectedId = null, on
     else if (action.type === 'back') {
       if (history.length) { setScreenId(history[history.length - 1]); setHistory(h => h.slice(0, -1)); }
     } else if (action.type === 'mock') {
-      const result = onMockAction ? onMockAction(action.name) : {ok: true};
+      if (editMode) return; // edit mode selects components; it does not run the app
+      const fallback = resolvePack(undefined, spec.mock_data, spec.meta.category).items[0];
+      const result = runtime.getState().run(action.name, fallback ? {id: fallback.id, name: fallback.name, price_sar: fallback.price_sar} : null);
       if (result.message) setToast(result.message);
       if (result.ok) go(action.then_screen_id);
     }
   };
 
-  const ctx: RenderContext = {onAction, editMode, selectedId, onSelect, screenTitles};
+  const ctx: RenderContext = {onAction, editMode, selectedId, onSelect, screenTitles, spec,
+    screenTemplate: screen?.template ?? 'generic', runtime};
   const tabBar = showTabs && (
     <nav className={`p-tabs p-tabs-${spec.theme?.nav === 'top_tabs' ? 'top' : 'bottom'}`}>
       {tabs.map(id => (
