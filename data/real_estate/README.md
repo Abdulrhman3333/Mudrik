@@ -1,0 +1,200 @@
+# Riyadh real estate data (R1–R2)
+
+Data for the real estate side of Mudrik: what a plot in Riyadh is worth, what can be built on it, what it costs to build, and what it rents for. Kept apart from the App Maker data in `data/`.
+
+Owner: Reham. Models that read these files: Omar (R3). Built 6 Dec 2026.
+
+## Read this first: the three biggest data problems
+
+1. **MOJ has no property type after 2023-Q3.** One MOJ price per m² mixes land, villas and apartments (two separate price clusters in some busy districts; notebook finding 2). Type-specific prices come from REGA (`district_prices.csv`), not MOJ.
+2. **Gaps in time.** `MOJ-Sales-2025-Q2.csv` is a copy of 2024-Q2 (47,211 of its 47,518 reference numbers are in 2024-Q2, and every date is April to June 2024), so MOJ has no 2025-Q2. REGA's 2025-Q4 and 2026-Q1 sales files have no district column, so REGA district prices stop at 2025-Q3. The last MOJ quarters are small (2025-Q4: 4,367 rows; 2026-Q1: 2,597).
+3. **Thin cells.** 22% of REGA district × type × quarter cells have fewer than 3 deeds, and 30% of MOJ district × quarter cells have fewer than 10 deals. They are marked `thin`, not dropped or silently averaged.
+
+Also: **no Bayut listings yet.** bayut.sa answered HTTP 401 to the scraper on the first request, so it stopped (see `listings_riyadh.csv` below). Zoning rules are `verified: false` until a second person checks them.
+
+## Folder
+
+```
+raw/                  downloaded files, unchanged (tracked in Git)
+  moj/                MOJ deals, one CSV per quarter, 2023-Q1 to 2026-Q1
+  rega/sales/         REGA sales indicators, Riyadh region, 2024-Q1 to 2026-Q1
+  rega/rental/        REGA rental indicators, Riyadh region, 2025-Q1 to 2026-Q1
+  kapsarc/            GASTAT price and construction cost indices (via KAPSARC)
+  geo/                national address districts, cities, regions (CC0)
+  docs/               MOMAH 2024 building conditions PDF, Riyadh Amanah villa audit form
+  bayut/              items.jsonl: scrubbed Bayut records (empty until pages are saved)
+  bayut_html/         Bayut pages: IGNORED by Git (agent names and phone numbers)
+clean/                the 8 outputs below (tracked)
+reports/              audit and intermediate tables written by the scripts
+scripts/              01–05 build everything in clean/; scrape_bayut.py, parse_bayut.py
+notebooks/            01_eda_riyadh.ipynb: six findings, one chart each
+figures/              charts from the notebook, for the slides
+raw_checksums.txt     sha256 of every raw file
+clean_checksums.txt   sha256 of every clean file
+```
+
+## Rebuild from a fresh clone
+
+```bash
+pip install pandas pyarrow matplotlib requests nbconvert ipykernel
+python data/real_estate/scripts/01_audit_moj.py      # file audit + raw checksums
+python data/real_estate/scripts/02_rega.py           # REGA long tables
+python data/real_estate/scripts/03_districts.py      # district names map + geojson
+python data/real_estate/scripts/04_clean_moj.py      # sales_riyadh.parquet
+python data/real_estate/scripts/05_model_tables.py   # district_prices, rents, price_index, ppm2_today
+jupyter nbconvert --to notebook --execute --inplace data/real_estate/notebooks/01_eda_riyadh.ipynb
+```
+
+On Windows, if you get `FileNotFoundError` from long paths, map the repo to a drive letter first (`subst R: <repo path>`) and run from `R:\`.
+
+## Data cards
+
+Every card: synthetic share **0%** (all rows are real published data or read from official documents). Checksums are in `raw_checksums.txt` (raw) and `clean_checksums.txt` (clean).
+
+### 1. `clean/sales_riyadh.parquet`
+
+| | |
+|---|---|
+| One row | one MOJ registered sale (deal) |
+| Source | Ministry of Justice open data (open.data.gov.sa), via the unmodified mirror github.com/civillizard/Saudi-Real-Estate-Data (commit b3530b6; every raw file byte-identical) |
+| License | KSA Open Data License; cite MOJ as the source (see `raw/LICENSE-DATA.md`) |
+| Downloaded | Dec 2026 |
+| Period | 2023-01-01 to 2026-03-31, no 2025-Q2 |
+| Rows | 138,163 (Riyadh city, residential), from 624,746 rows nationwide |
+| Columns | ref_no, date, quarter, district_id, district_raw, class, type_2023, n_props, price_sar, area_m2, ppm2, flag, source_file, ppm2_today |
+| Built by | `scripts/04_clean_moj.py`, then `05_model_tables.py` adds `ppm2_today` |
+
+Issues and how they were handled:
+- `MOJ-Sales-2025-Q2.csv` dropped as a duplicate of 2024-Q2 (47,518 rows); 5 repeated reference numbers dropped.
+- Rows per quarter: 2023Q1 6,480 · Q2 8,316 · Q3 12,380 · Q4 15,185 · 2024Q1 17,239 · Q2 12,841 · Q3 18,976 · Q4 18,417 · 2025Q1 14,600 · Q3 6,765 · Q4 4,367 · 2026Q1 2,597. The low 2023 counts are as published, not fixed.
+- `ppm2` only when `n_props == 1` and area > 0. Flags (rows kept): multi_property 1,566 · price_lt_10k 61 · area_le_0 1 · ppm2_outlier 3,361 (outside the 1st–99th percentile of its own district and year). `flag` is an empty string when the row is clean; several flags are joined with `;`.
+- `district_id` match rate 95.1%. `type_2023` exists only up to 2023-Q3.
+- Plan check reproduced exactly: 2025-Q1 has 65,729 rows nationwide, 14,425 Riyadh single-property residential deals, median 2,272 SAR/m².
+- Not done yet: matching two quarters against open.data.gov.sa by hand (the portal needs a browser).
+
+Example row:
+```
+ref_no=19055417, date=2023-01-16, quarter=2023Q1, district_id=10100003150, district_raw=حي/النرجس, class=سكني,
+type_2023=قطعة أرض, n_props=1, price_sar=1521000, area_m2=292.5, ppm2=5200.0, flag='', ppm2_today=5907.3
+```
+
+### 2. `clean/district_prices.csv`
+
+| | |
+|---|---|
+| One row | district × type × quarter (sales) |
+| Source | REGA sales transaction indicators, Riyadh region (same mirror, unmodified) |
+| License | KSA Open Data License; cite REGA |
+| Period | 2024-Q1 to 2025-Q3 (2025-Q4 and 2026-Q1 files have no district column and are skipped) |
+| Rows | 3,380; 98% have a district_id |
+| Columns | district_id, district_raw, type, quarter, deeds, value_sar, area_m2, ppm2, ppm2_today, thin, source |
+| Types | land (residential only), villa, apartment, floor, duplex, building |
+| Built by | `02_rega.py`, `03_districts.py`, `05_model_tables.py` |
+
+Issues: three column layouts (2024 files repeat `الربع` and call the value `مجموع سعر العقار`; 2025 files add `تصنيف العقار`). Filtered to the city of Riyadh. Dropped commercial land (518 rows), "other" (482) and agricultural (14). `ppm2` is recomputed as value ÷ area because REGA's own average is mostly empty. `thin = deeds < 3` (22% of rows). Median ppm2: land 2,698 · villa 4,937 · apartment 5,905 · floor 5,640 · duplex 5,022 · building 5,006.
+
+Example row:
+```
+10100003089, الروابي, villa, 2025Q1, deeds=10, value_sar=22059900, area_m2=4787.78, ppm2=4607.5, ppm2_today=4447.9, thin=False
+```
+
+### 3. `clean/rents.csv`
+
+| | |
+|---|---|
+| One row | district × type × quarter (residential rent) |
+| Source | REGA rental indicators, Riyadh region (rentalrei.rega.gov.sa, via the mirror) |
+| License | KSA Open Data License; cite REGA |
+| Period | 2025-Q1 to 2026-Q1 |
+| Rows | 3,868; 92.6% have a district_id |
+| Columns | district_id, district_raw, type, quarter, contracts, avg_rent_sar, rent_ppm2, thin, source |
+| Types | apartment, studio, villa, floor, duplex |
+
+Issues: a published rent of 0.0 means "not published" and is stored as empty. 2026-Q1 column names carry a `ر.س` suffix (removed). `avg_rent_sar` and `rent_ppm2` are yearly values per contract (e.g. a floor at 33,181 SAR ÷ 175 SAR/m² ≈ 189 m²). `thin = contracts < 3`.
+
+Example row:
+```
+10100003030, المنصورة, floor, 2025Q2, contracts=131, avg_rent_sar=33180.58, rent_ppm2=175.32, thin=False
+```
+
+### 4. `clean/build_costs.csv`
+
+| | |
+|---|---|
+| One row | building type × finish × source year |
+| Source | Knight Frank Saudi construction cost figures as reported by Zawya (2026 and the previous year), Bayut blog construction cost article (year not stated) |
+| License | facts quoted from public articles, with source in every row |
+| Rows | 12 |
+| Columns | type, finish, low_sar_m2, high_sar_m2, source, year, note |
+
+Issues: ranges, not single numbers. No "economy" finish figures (left empty on purpose: ask contractors in R4.1). Turner & Townsend figures were not added because they could not be verified.
+
+Example row:
+```
+apartment, standard, 4700, 5800, Knight Frank via Zawya, 2025, Previous-year figure from the same article
+```
+
+### 5. `clean/zoning_rules.json`
+
+| | |
+|---|---|
+| One entry | one building type: `villa`, `apartment_building`, plus `villa_riyadh_amanah_form` |
+| Source | MOMAH, اشتراطات إنشاء المباني السكنية (2024), `raw/docs/momah_residential_conditions_2024.pdf` (pages 17–27); Riyadh Amanah villa audit form, `raw/docs/riyadh_villa_audit_form.pdf` (pages 1–2) |
+| Fields | max_floors, coverage_pct, setbacks_m, max_height_m, parking_rule, split_floors_into_units, basement, source, page, verified |
+
+Issues: every rule is `verified: false` until a second person checks the page and fills `verified_by`. The two sources disagree (villa ground coverage 75% vs 60%, height 14 m vs 12 m, neighbour setback 1.5 m vs 2 m); MOMAH 2024 is newer and is the main entry. The maximum floors of an apartment building is not in these documents: it depends on the plot's zoning, which the user enters in v1. Numbers were read from the rendered pages, because the PDF text layer reverses Arabic digits.
+
+### 6. `clean/riyadh_districts.geojson` + `clean/district_names.csv`
+
+| | |
+|---|---|
+| One row | a district polygon (geojson); one spelling of a district in one source (names) |
+| Source | Saudi national address data, github.com/yasseralsamman/saudi-national-address (commit deedf8c) |
+| License | CC0 (`raw/geo/LICENSE-DATA`) |
+| Rows | 189 Riyadh districts (city_id 3); 777 name variants |
+| Columns | geojson: district_id, city_id, region_id, local_seq, name_ar, name_en; names: variant, source, district_id, match, n |
+
+Issues: match rate by row count: MOJ 95.1%, REGA sales 98.0%, REGA rent 92.6%. Names are normalized (hamza forms, ta marbuta, alif maqsura, the word حي, harakat). 15 manual aliases in `03_districts.py` (e.g. الصفاء → الصفا, المعيزيله → المعيزله): a second person should check them. Left unmatched on purpose: النسيم and ام الحمام (the map splits them east and west) and non-districts such as شرق الرياض and خارج حدود الاحياء. All unmatched names with counts: `reports/district_unmatched.csv`.
+
+Example row (names):
+```
+إشبيلية, sales, 10100003137, exact, 27
+```
+
+### 7. `clean/listings_riyadh.csv` (not built yet)
+
+| | |
+|---|---|
+| One row | one Bayut for-sale listing (villa, apartment or land) |
+| Source | bayut.sa search result pages only (robots.txt allows them; Aqar blocks its search pages, so no Aqar) |
+| Columns | listing_id, type, district_id, district_raw, area_m2, asking_price_sar, ppm2_asking, beds, scraped_at |
+| Status | **Blocked.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. No pages, no rows. |
+
+How it will work once there are saved pages: `parse_bayut.py` reads `raw/bayut_html/` offline, writes `raw/bayut/items.jsonl` with every contact field and phone number removed (tested on a sample record), and writes this CSV with property fields only. The price is an **asking** price, not a sale price. Scraper settings: 4–7 s between pages, at most 30 pages per type, stops on 401/403/429.
+
+### 8. `clean/price_index.csv`
+
+| | |
+|---|---|
+| One row | quarter |
+| Source | GASTAT real estate price index for the Riyadh region (2023 = 100) and the construction cost index, via KAPSARC (`raw/kapsarc/`) |
+| License | GASTAT open data via the KAPSARC data portal; cite GASTAT |
+| Period | 2023-Q1 to 2026-Q1 (13 rows) |
+| Columns | quarter, re_index, build_cost_index, filled, source |
+
+Issues: the real estate index ends at 2025-Q3 (110.91); later quarters carry that value forward and are marked in `filled`. The construction cost index is monthly, averaged to quarters, gaps filled forward then backward. `ppm2_today = ppm2 × index(2026-Q1) ÷ index(quarter)`. Both raw `ppm2` and `ppm2_today` are kept: say which one a model uses.
+
+Example row:
+```
+2024Q3, re_index=109.85, build_cost_index=101.03, filled='', source=GASTAT via KAPSARC
+```
+
+## EDA
+
+`notebooks/01_eda_riyadh.ipynb` runs top to bottom on a fresh kernel and saves six charts to `figures/`. Headlines: thin cells need a fallback; MOJ mixes types; built units sell at about 1.7–1.8× land per m²; the city median is moved by mix, not only prices; gross rental yield is about 3–6% (apartments 4.3%, villas 4.5%); land price varies about 50-fold across districts. The asking-vs-sold finding waits for Bayut data.
+
+## Still to do by hand
+
+- Match two MOJ quarters against open.data.gov.sa (row count and checksum).
+- Second person checks `zoning_rules.json` against the PDF pages and the 15 manual district aliases.
+- Team lead decides what to do about Bayut (HTTP 401).

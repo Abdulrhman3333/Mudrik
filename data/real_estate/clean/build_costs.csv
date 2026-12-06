@@ -1,0 +1,13 @@
+type,finish,low_sar_m2,high_sar_m2,source,year,note
+villa,standard,4100,4800,Knight Frank via Zawya,2026,Kingdom-wide consultant range; construction only (no land)
+villa,premium,6000,8700,Knight Frank via Zawya,2026,"Knight Frank calls it high-end"
+apartment,standard,5100,6300,Knight Frank via Zawya,2026,
+apartment,high_rise,,10800,Knight Frank via Zawya,2026,"Only the upper bound is published (""as much as""); low left empty"
+villa,standard,3800,4400,Knight Frank via Zawya,2025,Previous-year figure from the same article
+villa,premium,5500,8000,Knight Frank via Zawya,2025,Previous-year figure from the same article
+apartment,standard,4700,5800,Knight Frank via Zawya,2025,Previous-year figure from the same article
+apartment,high_rise,,10000,Knight Frank via Zawya,2025,Previous-year upper bound
+villa,all,3400,7600,Bayut blog,unknown,"Undated article; range covers all finish levels"
+apartment,all,4500,8500,Bayut blog,unknown,"Undated article; range covers all finish levels"
+villa,economy,,,none found,,"No published source; ask contractors in the R4.1 interviews"
+apartment,economy,,,none found,,"No published source; ask contractors in the R4.1 interviews"
