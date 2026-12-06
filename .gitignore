@@ -89,3 +89,7 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 *.swp
+# Real estate (data/real_estate): raw and clean data are tracked, except Bayut raw HTML,
+# which has agent names and phone numbers. Never commit it.
+data/real_estate/raw/bayut_html/
+!data/real_estate/clean/*.parquet
