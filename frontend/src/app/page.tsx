@@ -2,7 +2,7 @@
 // 3.2/3.4: client workspace. Chat and edit panel on one side, the prototype iframe in a phone frame on the other.
 import {useCallback, useEffect, useRef, useState} from 'react';
 import EditPanel from '../components/EditPanel';
-import {createSession, type SessionView} from '../lib/api';
+import {createIntakeSession, createSession, sendMessage, type SessionView} from '../lib/api';
 import type {AppSpec} from '../lib/contracts';
 import {isFromPreview, type ToPreview} from '../lib/previewBridge';
 
@@ -15,6 +15,7 @@ export default function Home() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [chat, setChat] = useState('');
 
   const pushSpec = useCallback(() => {
     if (!spec || !frame.current?.contentWindow) return;
@@ -55,7 +56,31 @@ export default function Home() {
       <section className="workspace-side">
         <h1>مدرك | Mudrik</h1>
         <div className="panel">
-          <button type="button" disabled={busy} onClick={start}>Create fixture session</button>
+          <button type="button" disabled={busy} onClick={start}>Create fixture session</button>{' '}
+          <button type="button" disabled={busy} onClick={async () => {
+            setBusy(true);
+            try {
+              const s = await createIntakeSession();
+              setSession({id: s.id, state: s.state, mode: s.mode}); setSpec(null); setVersion(null); setSelectedId(null);
+              setNote('New session: describe the app you want.');
+            } catch (e) { setNote(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
+          }}>Start from chat</button>
+          {session && !spec && (
+            <form onSubmit={async e => {
+              e.preventDefault();
+              if (!chat.trim()) return;
+              setBusy(true);
+              try {
+                const r = await sendMessage(session.id, chat.trim());
+                setSession(s => (s ? {...s, state: r.state} : s));
+                if (r.spec) { setSpec(r.spec); setVersion(r.version); }
+                setNote(`${r.reply} (${r.route})`); setChat('');
+              } catch (err) { setNote(err instanceof Error ? err.message : String(err)); } finally { setBusy(false); }
+            }}>
+              <input value={chat} onChange={e => setChat(e.target.value)} dir="auto" placeholder="اكتب فكرة تطبيقك" />
+              <button type="submit" disabled={busy || !chat.trim()}>Send</button>
+            </form>
+          )}
           {session && <p className="muted">Session {session.id} · {session.state} · {session.mode} · v{version}</p>}
           <p role="status">{note}</p>
         </div>
