@@ -1,0 +1,328 @@
+{
+ "model_version": "req_clf-20261206-3eb2d543",
+ "model": "tfidf_svm",
+ "threshold": 0.6,
+ "threshold_rule": "integration default 0.6; retune when an Arabic validation set exists",
+ "labels": [
+  "constraint",
+  "functional",
+  "non_functional",
+  "visual"
+ ],
+ "label_map_from_promise": {
+  "F": "functional",
+  "LF": "visual",
+  "L": "constraint",
+  "PO": "constraint",
+  "other": "non_functional"
+ },
+ "train_rows": 1040,
+ "train_rows_by_source": {
+  "promise": 836,
+  "synthetic": 204
+ },
+ "synthetic_share_of_train": 0.19615384615384615,
+ "validation_promise": {
+  "majority": {
+   "macro_f1": 0.1445,
+   "accuracy": 0.4065,
+   "per_class_f1": {
+    "functional": 0.0,
+    "non_functional": 0.578,
+    "visual": 0.0,
+    "constraint": 0.0
+   },
+   "support": {
+    "functional": 81,
+    "non_functional": 63,
+    "visual": 6,
+    "constraint": 5
+   },
+   "confusion_matrix": [
+    [
+     0,
+     81,
+     0,
+     0
+    ],
+    [
+     0,
+     63,
+     0,
+     0
+    ],
+    [
+     0,
+     6,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     0,
+     0
+    ]
+   ]
+  },
+  "tfidf_logreg": {
+   "macro_f1": 0.5762,
+   "accuracy": 0.6774,
+   "per_class_f1": {
+    "functional": 0.672,
+    "non_functional": 0.7,
+    "visual": 0.6,
+    "constraint": 0.333
+   },
+   "support": {
+    "functional": 81,
+    "non_functional": 63,
+    "visual": 6,
+    "constraint": 5
+   },
+   "confusion_matrix": [
+    [
+     45,
+     35,
+     1,
+     0
+    ],
+    [
+     7,
+     56,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     3,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     1
+    ]
+   ]
+  },
+  "tfidf_svm": {
+   "macro_f1": 0.6204,
+   "accuracy": 0.7613,
+   "per_class_f1": {
+    "functional": 0.8,
+    "non_functional": 0.748,
+    "visual": 0.6,
+    "constraint": 0.333
+   },
+   "support": {
+    "functional": 81,
+    "non_functional": 63,
+    "visual": 6,
+    "constraint": 5
+   },
+   "confusion_matrix": [
+    [
+     62,
+     18,
+     1,
+     0
+    ],
+    [
+     11,
+     52,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     3,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     1
+    ]
+   ]
+  }
+ },
+ "test": {
+  "en_only/majority/promise_test": {
+   "macro_f1": 0.1554,
+   "accuracy": 0.4511,
+   "per_class_f1": {
+    "functional": 0.0,
+    "non_functional": 0.622,
+    "visual": 0.0,
+    "constraint": 0.0
+   },
+   "support": {
+    "functional": 60,
+    "non_functional": 60,
+    "visual": 11,
+    "constraint": 2
+   },
+   "confusion_matrix": [
+    [
+     0,
+     60,
+     0,
+     0
+    ],
+    [
+     0,
+     60,
+     0,
+     0
+    ],
+    [
+     0,
+     11,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     0
+    ]
+   ]
+  },
+  "en_only/tfidf_svm/promise_test": {
+   "macro_f1": 0.4904,
+   "accuracy": 0.797,
+   "per_class_f1": {
+    "functional": 0.847,
+    "non_functional": 0.807,
+    "visual": 0.308,
+    "constraint": 0.0
+   },
+   "support": {
+    "functional": 60,
+    "non_functional": 60,
+    "visual": 11,
+    "constraint": 2
+   },
+   "confusion_matrix": [
+    [
+     58,
+     2,
+     0,
+     0
+    ],
+    [
+     14,
+     46,
+     0,
+     0
+    ],
+    [
+     5,
+     4,
+     2,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     0
+    ]
+   ]
+  },
+  "en_plus_synthetic_ar/majority/promise_test": {
+   "macro_f1": 0.1554,
+   "accuracy": 0.4511,
+   "per_class_f1": {
+    "functional": 0.622,
+    "non_functional": 0.0,
+    "visual": 0.0,
+    "constraint": 0.0
+   },
+   "support": {
+    "functional": 60,
+    "non_functional": 60,
+    "visual": 11,
+    "constraint": 2
+   },
+   "confusion_matrix": [
+    [
+     60,
+     0,
+     0,
+     0
+    ],
+    [
+     60,
+     0,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "en_plus_synthetic_ar/tfidf_svm/promise_test": {
+   "macro_f1": 0.453,
+   "accuracy": 0.7895,
+   "per_class_f1": {
+    "functional": 0.849,
+    "non_functional": 0.796,
+    "visual": 0.167,
+    "constraint": 0.0
+   },
+   "support": {
+    "functional": 60,
+    "non_functional": 60,
+    "visual": 11,
+    "constraint": 2
+   },
+   "confusion_matrix": [
+    [
+     59,
+     1,
+     0,
+     0
+    ],
+    [
+     15,
+     45,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "arabic_test_status": "PENDING: no human labels yet. Fill data/requirements/gold_clauses_to_label.csv, save it as gold_clauses_labelled.csv and rerun",
+ "python": "3.13.18",
+ "sklearn": "1.9.1",
+ "sha256": "73bc676277b44c17b0424bbe369f4894c340ec097a1e7ee39aec1390cabad78b",
+ "trained_or_pretrained": "trained from scratch (TF-IDF features)"
+}

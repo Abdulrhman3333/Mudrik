@@ -1,0 +1,152 @@
+{
+ "model_version": "recommender-20261206-knn",
+ "method": "knn",
+ "method_rule": "highest leave-one-out Precision@5 on train apps, non_obvious setting",
+ "params": {
+  "min_support": 0.3,
+  "min_confidence": 0.6,
+  "neighbours": 5
+ },
+ "data": "data/reference_apps.csv (54 apps, 18 per category); feature lists drafted from general knowledge, verified column says which rows were checked against the store listing",
+ "verified_rows": 0,
+ "protocol": "hide half of each app's features (5 seeded masks), top-5 suggestions vs hidden half. non_obvious: features in >= 80% of the category's apps count as known and are not scored",
+ "results": {
+  "all_features": {
+   "leave_one_out_train": {
+    "popularity": {
+     "precision_at_5": 0.9466666666666667,
+     "recall_at_5": 0.5348913784628071,
+     "apps": 42
+    },
+    "rules": {
+     "precision_at_5": 0.8714285714285714,
+     "recall_at_5": 0.49251937216222935,
+     "apps": 42
+    },
+    "knn": {
+     "precision_at_5": 0.94,
+     "recall_at_5": 0.5311383722098009,
+     "apps": 42
+    },
+    "hybrid": {
+     "precision_at_5": 0.9590476190476189,
+     "recall_at_5": 0.5423516959231246,
+     "apps": 42
+    }
+   },
+   "test": {
+    "popularity": {
+     "precision_at_5": 0.9466666666666668,
+     "recall_at_5": 0.5151208513708514,
+     "precision_at_5_by_category": {
+      "booking": 0.94,
+      "listings": 0.91,
+      "ordering": 0.99
+     },
+     "apps": 12
+    },
+    "rules": {
+     "precision_at_5": 0.8466666666666667,
+     "recall_at_5": 0.45585497835497835,
+     "precision_at_5_by_category": {
+      "booking": 0.88,
+      "listings": 0.72,
+      "ordering": 0.94
+     },
+     "apps": 12
+    },
+    "knn": {
+     "precision_at_5": 0.9133333333333336,
+     "recall_at_5": 0.4936724386724387,
+     "precision_at_5_by_category": {
+      "booking": 0.92,
+      "listings": 0.82,
+      "ordering": 1.0
+     },
+     "apps": 12
+    },
+    "hybrid": {
+     "precision_at_5": 0.9400000000000001,
+     "recall_at_5": 0.510537518037518,
+     "precision_at_5_by_category": {
+      "booking": 0.95,
+      "listings": 0.87,
+      "ordering": 1.0
+     },
+     "apps": 12
+    }
+   }
+  },
+  "non_obvious": {
+   "leave_one_out_train": {
+    "popularity": {
+     "precision_at_5": 0.4495238095238095,
+     "recall_at_5": 0.6171428571428572,
+     "apps": 42
+    },
+    "rules": {
+     "precision_at_5": 0.45809523809523806,
+     "recall_at_5": 0.626031746031746,
+     "apps": 42
+    },
+    "knn": {
+     "precision_at_5": 0.5047619047619047,
+     "recall_at_5": 0.6976190476190476,
+     "apps": 42
+    },
+    "hybrid": {
+     "precision_at_5": 0.4628571428571428,
+     "recall_at_5": 0.6311111111111112,
+     "apps": 42
+    }
+   },
+   "test": {
+    "popularity": {
+     "precision_at_5": 0.3233333333333333,
+     "recall_at_5": 0.3902777777777778,
+     "precision_at_5_by_category": {
+      "booking": 0.47,
+      "listings": 0.2,
+      "ordering": 0.3
+     },
+     "apps": 12
+    },
+    "rules": {
+     "precision_at_5": 0.36000000000000004,
+     "recall_at_5": 0.43555555555555553,
+     "precision_at_5_by_category": {
+      "booking": 0.44,
+      "listings": 0.31,
+      "ordering": 0.33
+     },
+     "apps": 12
+    },
+    "knn": {
+     "precision_at_5": 0.4433333333333334,
+     "recall_at_5": 0.538888888888889,
+     "precision_at_5_by_category": {
+      "booking": 0.49,
+      "listings": 0.31,
+      "ordering": 0.53
+     },
+     "apps": 12
+    },
+    "hybrid": {
+     "precision_at_5": 0.3766666666666667,
+     "recall_at_5": 0.4627777777777779,
+     "precision_at_5_by_category": {
+      "booking": 0.47,
+      "listings": 0.28,
+      "ordering": 0.38
+     },
+     "apps": 12
+    }
+   }
+  }
+ },
+ "baseline": "popularity",
+ "beats_baseline_on_test": true,
+ "serving_data": "all 54 reference apps + company past_projects.json as kNN neighbours",
+ "python": "3.13.18",
+ "trained_or_pretrained": "fitted from counts (no learned weights, no pickle)"
+}

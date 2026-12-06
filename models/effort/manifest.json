@@ -1,0 +1,109 @@
+{
+ "model_version": "effort-20261206-03daca43",
+ "data": "Deep-SE 16 projects, time split per project 60/20/20 by issue-key number",
+ "rows": 23313,
+ "summary": [
+  {
+   "setting": "cross",
+   "model": "mean",
+   "pooled_mae": 4.1193,
+   "mean_project_mae": 4.0097,
+   "mean_project_mdae": 3.3281,
+   "projects_beating_median": 3
+  },
+  {
+   "setting": "cross",
+   "model": "median",
+   "pooled_mae": 3.386,
+   "mean_project_mae": 3.05,
+   "mean_project_mdae": 1.9375,
+   "projects_beating_median": 0
+  },
+  {
+   "setting": "cross",
+   "model": "ridge",
+   "pooled_mae": 4.038,
+   "mean_project_mae": 3.9783,
+   "mean_project_mdae": 3.0201,
+   "projects_beating_median": 3
+  },
+  {
+   "setting": "cross",
+   "model": "xgb",
+   "pooled_mae": 3.2018,
+   "mean_project_mae": 2.8996,
+   "mean_project_mdae": 2.0759,
+   "projects_beating_median": 11
+  },
+  {
+   "setting": "within",
+   "model": "mean",
+   "pooled_mae": 4.0173,
+   "mean_project_mae": 3.3834,
+   "mean_project_mdae": 3.0065,
+   "projects_beating_median": 0
+  },
+  {
+   "setting": "within",
+   "model": "median",
+   "pooled_mae": 2.9784,
+   "mean_project_mae": 2.5425,
+   "mean_project_mdae": 1.9375,
+   "projects_beating_median": 0
+  },
+  {
+   "setting": "within",
+   "model": "rf",
+   "pooled_mae": 3.1598,
+   "mean_project_mae": 2.6885,
+   "mean_project_mdae": 1.947,
+   "projects_beating_median": 6
+  },
+  {
+   "setting": "within",
+   "model": "ridge",
+   "pooled_mae": 3.7257,
+   "mean_project_mae": 3.2414,
+   "mean_project_mdae": 2.783,
+   "projects_beating_median": 1
+  },
+  {
+   "setting": "within",
+   "model": "stacking",
+   "pooled_mae": 3.7875,
+   "mean_project_mae": 3.2912,
+   "mean_project_mdae": 2.8299,
+   "projects_beating_median": 0
+  },
+  {
+   "setting": "within",
+   "model": "xgb",
+   "pooled_mae": 2.9973,
+   "mean_project_mae": 2.6152,
+   "mean_project_mdae": 1.8685,
+   "projects_beating_median": 6
+  }
+ ],
+ "decision": {
+  "best_model": "xgb",
+  "best_pooled_mae": 2.99727354315613,
+  "median_pooled_mae": 2.9783772211517876,
+  "relative_gain_vs_median": -0.0063,
+  "projects_where_best_beats_median": 6,
+  "use_model_for_numbers": false,
+  "use_model_for_complexity_hint": false,
+  "note": "Story points are team-relative and Mudrik has no real company history to convert them to hours, so SAR ranges come from the catalog (fallback rule, build spec 9.3). The model is used only as a low/medium/high complexity hint when it beats the median baseline by more than 5% pooled MAE and in more than half of the projects."
+ },
+ "complexity_hint": {
+  "complexity_class_accuracy": 0.42517662170841364,
+  "always_medium_accuracy": 0.40655105973025046,
+  "test_rows": 4671,
+  "model": "ridge tfidf+counts on per-project story-point rank"
+ },
+ "fallback": "catalog effort_hours_min/max x mean rate; max x 1.35 overhead (same rule as scripts/check_gold.py)",
+ "python": "3.13.18",
+ "sklearn": "1.9.1",
+ "trained_or_pretrained": "trained from scratch (TF-IDF features)",
+ "synthetic_share_of_train": 0.0,
+ "sha256": "754d3c7f3d8046271a1e6559e01fd6c730eac256850369d07eff091d928d59ff"
+}
