@@ -1,36 +1,53 @@
 'use client';
-// 3.2: client workspace. Chat on one side, the prototype iframe in a phone frame on the other.
+// 3.2/3.4: client workspace. Chat and edit panel on one side, the prototype iframe in a phone frame on the other.
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {createSession, sendMessage} from '../lib/api';
-import type {AppSpec, Session} from '../lib/contracts';
+import EditPanel from '../components/EditPanel';
+import {createSession, type SessionView} from '../lib/api';
+import type {AppSpec} from '../lib/contracts';
 import {isFromPreview, type ToPreview} from '../lib/previewBridge';
 
 export default function Home() {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<{id: string; state: string; mode: string} | null>(null);
   const [spec, setSpec] = useState<AppSpec | null>(null);
-  const [text, setText] = useState('');
+  const [version, setVersion] = useState<number | null>(null);
+  const [editMode, setEditMode] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
 
   const pushSpec = useCallback(() => {
     if (!spec || !frame.current?.contentWindow) return;
-    const msg: ToPreview = {type: 'mudrik:spec', spec, editMode: false, selectedId: null};
+    const msg: ToPreview = {type: 'mudrik:spec', spec, editMode, selectedId};
     frame.current.contentWindow.postMessage(msg, window.location.origin);
-  }, [spec]);
+  }, [spec, editMode, selectedId]);
 
   useEffect(() => { pushSpec(); }, [pushSpec]);
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (event.origin === window.location.origin && isFromPreview(event.data) && event.data.type === 'mudrik:ready') pushSpec();
+      if (event.origin !== window.location.origin || !isFromPreview(event.data)) return;
+      if (event.data.type === 'mudrik:ready') pushSpec();
+      else setSelectedId(event.data.componentId);
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, [pushSpec]);
 
-  const run = async (task: () => Promise<void>) => {
+  const onChange = useCallback((view: SessionView, message: string) => {
+    if (view.spec) setSpec(view.spec);
+    setVersion(view.version);
+    setSession(s => (s ? {...s, state: view.state} : s));
+    setNote(message);
+  }, []);
+
+  const start = async () => {
     setBusy(true);
-    try { await task(); } catch (e) { setNote(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
+    try {
+      const s = await createSession();
+      setSession({id: s.id, state: s.state, mode: s.mode});
+      setSpec(s.spec); setVersion(s.spec.spec_version); setSelectedId(null);
+      setNote('Fixture session created (hand-written coffee spec, not AI output).');
+    } catch (e) { setNote(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
   };
 
   return (
@@ -38,20 +55,15 @@ export default function Home() {
       <section className="workspace-side">
         <h1>مدرك | Mudrik</h1>
         <div className="panel">
-          <button type="button" disabled={busy} onClick={() => run(async () => {
-            const s = await createSession();
-            setSession(s); setSpec(s.spec); setNote('Fixture session created (hand-written coffee spec, not AI output).');
-          })}>Create fixture session</button>
-          {session && <p className="muted">Session {session.id} · {session.state} · v{spec?.spec_version}</p>}
-          <form onSubmit={e => { e.preventDefault(); if (session && text.trim()) run(async () => {
-            const r = await sendMessage(session.id, text.trim());
-            setSpec(r.spec); setNote(r.reply); setText('');
-          }); }}>
-            <input value={text} onChange={e => setText(e.target.value)} placeholder="اكتب فكرتك" dir="auto" />
-            <button type="submit" disabled={!session || !text.trim() || busy}>Send</button>
-          </form>
+          <button type="button" disabled={busy} onClick={start}>Create fixture session</button>
+          {session && <p className="muted">Session {session.id} · {session.state} · {session.mode} · v{version}</p>}
           <p role="status">{note}</p>
         </div>
+        {session && spec && version !== null && (
+          <EditPanel sessionId={session.id} spec={spec} version={version} editMode={editMode}
+            onEditMode={on => { setEditMode(on); if (!on) setSelectedId(null); }}
+            selectedId={selectedId} onClearSelection={() => setSelectedId(null)} onChange={onChange} onNote={setNote} />
+        )}
         <p><a href="/proposal">Proposal placeholder</a> · <a href="/company">Company placeholder</a></p>
       </section>
       <section className="workspace-phone">

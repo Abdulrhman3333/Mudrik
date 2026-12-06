@@ -8,17 +8,20 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.api_models import ExpectedVersion, MessageView, SessionView, VersionInfo, VersionList
-from backend.orchestrator import handle_message
+from backend.api_models import ExpectedVersion, MessageView, PatchIn, SessionView, VersionInfo, VersionList
+from backend.orchestrator import apply_component_patch, handle_message
 from backend.repository import (InMemoryRepository, UnknownSession, UnknownVersion, VersionConflict,
                                 load_fixture_spec)
 from backend.schemas import AppSpec, MessageIn, SessionOut
+from backend.services.llm import get_llm
+from backend.services.patch import PatchRejected
 from backend.state_machine import TransitionError
 
 app = FastAPI(title='Mudrik', version='0.2.0')
 app.add_middleware(CORSMiddleware, allow_origins=[os.getenv('FRONTEND_ORIGIN', 'http://localhost:3000')],
                    allow_methods=['GET', 'POST'], allow_headers=['*'])
 repo = InMemoryRepository()
+llm_factory = get_llm  # replaced in tests; provider chosen by MUDRIK_LLM_PROVIDER
 
 
 @app.exception_handler(UnknownSession)
@@ -29,6 +32,11 @@ def _unknown_session(_: Request, __: UnknownSession):
 @app.exception_handler(UnknownVersion)
 def _unknown_version(_: Request, exc: UnknownVersion):
     return JSONResponse(status_code=404, content={'detail': f'Unknown version {exc.args[0]}'})
+
+
+@app.exception_handler(PatchRejected)
+def _rejected(_: Request, exc: PatchRejected):
+    return JSONResponse(status_code=422, content={'detail': str(exc)})
 
 
 @app.exception_handler(VersionConflict)
@@ -100,6 +108,14 @@ def restore(sid: str, version: int, body: ExpectedVersion):
 
 @app.post('/sessions/{sid}/messages', response_model=MessageView)
 def message(sid: str, body: MessageIn):
-    return handle_message(repo, sid, body)
+    return handle_message(repo, sid, body, llm_factory)
+
+
+@app.post('/sessions/{sid}/patch', response_model=SessionView)
+def patch_component(sid: str, body: PatchIn):
+    """Apply a ready-made RFC 6902 patch to one component's props (scripted edits; later,
+    company-suggested edits). Rejected patches return 422 and leave the version unchanged."""
+    apply_component_patch(repo, sid, body.selected_component_id, body.patch, body.expected_version, body.summary)
+    return session_view(sid)
 
 # TODO(M1/M2 6.1+): impact confirm/cancel, references, submit, withdraw, company endpoints.
