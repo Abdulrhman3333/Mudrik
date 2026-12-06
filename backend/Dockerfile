@@ -2,6 +2,9 @@ FROM python:3.11-slim
 WORKDIR /app
 COPY backend/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu \
+    torch==2.15.0+cpu torchvision==0.29.2+cpu
+RUN pip install --no-cache-dir ultralytics==8.4.227
 COPY backend /app/backend
 COPY contracts /app/contracts
 COPY ml/inference /app/ml/inference
