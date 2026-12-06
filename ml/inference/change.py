@@ -6,6 +6,7 @@ clear error: train it with `python -m ml.training.train_change`. Never returns i
 """
 from __future__ import annotations
 
+import os
 import hashlib
 import json
 from functools import lru_cache
@@ -32,6 +33,8 @@ def predict_change(text: str, artifact_dir: str = str(ARTIFACT)) -> dict:
     """Label one client message. ask_question is True when confidence is below the threshold."""
     if not isinstance(text, str) or not text.strip():
         raise ValueError('text must be a non-empty string')
+    if artifact_dir == str(ARTIFACT):
+        artifact_dir = os.getenv('MUDRIK_CHANGE_MODEL_DIR', artifact_dir)
     model, manifest = _load(artifact_dir)
     proba = model.predict_proba([text])[0]
     i = int(proba.argmax())

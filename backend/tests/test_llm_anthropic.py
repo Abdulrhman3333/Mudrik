@@ -183,7 +183,7 @@ client = TestClient(main.app)
 
 def test_api_chat_to_edit_with_adapter(monkeypatch):
     scenario = GOLD[0]
-    fake = FakeClient(answer(oracle_draft(scenario)))
+    fake = FakeClient(answer({**oracle_draft(scenario), 'users': ['customers']}))
     monkeypatch.setattr(main, 'llm_factory', lambda: AnthropicLLM(fake))
     sid = client.post('/sessions/intake').json()['id']
     body = client.post(f'/sessions/{sid}/messages', json={'text': scenario['messages'][0]}).json()

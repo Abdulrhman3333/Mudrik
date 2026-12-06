@@ -154,7 +154,7 @@ client = TestClient(main.app)
 
 def test_intake_generates_first_version_and_moves_to_editing(monkeypatch):
     scenario = GOLD[0]
-    monkeypatch.setattr(main, 'llm_factory', lambda: ScriptedLLM(oracle_draft(scenario)))
+    monkeypatch.setattr(main, 'llm_factory', lambda: ScriptedLLM({**oracle_draft(scenario), 'users': ['customers']}))
     sid = client.post('/sessions/intake').json()['id']
     body = client.post(f'/sessions/{sid}/messages', json={'text': scenario['messages'][0]}).json()
     assert body['route'] == 'generated' and body['state'] == 'editing' and body['version'] == 1

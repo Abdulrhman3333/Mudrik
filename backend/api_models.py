@@ -19,12 +19,14 @@ class SessionView(_Strict):
     state: str
     spec: AppSpec | None
     version: int | None
+    pending: dict | None = None
     mode: Literal['fixture', 'live'] = 'fixture'
 
 
 class MessageView(SessionView):
     reply: str
     route: str
+    choices: list[str] = Field(default_factory=list)
 
 
 class VersionInfo(_Strict):
@@ -46,6 +48,10 @@ class VersionList(_Strict):
 class ExpectedVersion(_Strict):
     """Optimistic concurrency: the version the client is looking at. Stale -> 409."""
     expected_version: int = Field(ge=1)
+
+
+class ProposalDecision(ExpectedVersion):
+    proposal_id: str = Field(min_length=1)
 
 
 class PatchIn(_Strict):

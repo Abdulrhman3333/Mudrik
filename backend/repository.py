@@ -50,6 +50,8 @@ class Repository(Protocol):
     def append_version(self, sid: str, spec: AppSpec | dict, summary: str, change_type: str,
                        expected_version: int | None, created_by: str = 'client',
                        require_editable: bool = True) -> dict: ...
+    def stage(self, sid: str, kind: str, candidate: dict, details: dict, expected_version: int) -> dict: ...
+    def decide(self, sid: str, kind: str, proposal_id: str, expected_version: int, confirm: bool) -> None: ...
     def restore(self, sid: str, version: int, expected_version: int | None) -> dict: ...
     def undo(self, sid: str, expected_version: int | None) -> dict: ...
     def set_state(self, sid: str, target: State) -> State: ...
@@ -63,6 +65,7 @@ class InMemoryRepository:
     def __init__(self) -> None:
         self._sessions: dict[str, dict] = {}
         self._lock = threading.RLock()
+        self._message_locks = {}
 
     # ---- sessions -------------------------------------------------------
     def create(self, spec: AppSpec | None = None, mode: str = 'fixture') -> dict:
@@ -72,10 +75,17 @@ class InMemoryRepository:
                    'created_at': _now()}
         with self._lock:
             self._sessions[sid] = session
+            self._message_locks[sid] = threading.Lock()
             if spec is not None:
                 session['state'] = move(move(State.INTAKE, State.GENERATING), State.EDITING)
                 self._append(session, spec, 'Initial version', 'initial', 'system')
         return self.get(sid)
+
+    def message_turn(self, sid):
+        # Serialize conversation turns for this client while other sessions can call the LLM.
+        with self._lock:
+            self._session(sid)
+            return self._message_locks[sid]
 
     def _session(self, sid: str) -> dict:
         try:
@@ -120,6 +130,32 @@ class InMemoryRepository:
             session = self._session(sid)
             self._check_writable(session, expected_version, require_editable)
             return deepcopy(self._append(session, spec, summary, change_type, created_by))
+
+    def stage(self, sid, kind, candidate, details, expected_version):
+        with self._lock:
+            session = self._session(sid)
+            if kind == 'style' and session['state'] == State.DIAGNOSING:
+                self._check_writable(session, expected_version, False)
+            else:
+                self._check_writable(session, expected_version, True)
+            proposal = dict(id=str(uuid4()), kind=kind, details=deepcopy(details))
+            validated = AppSpec.model_validate(candidate)
+            session['state'] = move(session['state'], State.IMPACT)
+            session['pending'] = proposal
+            session['candidate'] = validated
+            return deepcopy(proposal)
+
+    def decide(self, sid, kind, proposal_id, expected_version, confirm):
+        with self._lock:
+            session = self._session(sid)
+            self._check_writable(session, expected_version, False)
+            pending = session.get('pending') or {}
+            if session['state'] != State.IMPACT or pending.get('id') != proposal_id or pending.get('kind') != kind:
+                raise VersionConflict('This proposal is no longer pending')
+            if confirm:
+                self._append(session, session['candidate'], 'Confirmed ' + kind, kind, 'client')
+            session['state'] = move(session['state'], State.EDITING)
+            del session['pending'], session['candidate']
 
     def restore(self, sid: str, version: int, expected_version: int | None) -> dict:
         with self._lock:

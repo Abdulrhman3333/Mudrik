@@ -3,16 +3,22 @@
 Errors: 404 unknown session/version, 409 invalid state or stale version, 422 invalid payload.
 """
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.api_models import ExpectedVersion, MessageView, PatchIn, SessionView, VersionInfo, VersionList
+from backend.api_models import ExpectedVersion, MessageView, ProposalDecision, PatchIn, SessionView, VersionInfo, VersionList
 from backend.orchestrator import apply_component_patch, handle_message
 from backend.repository import (InMemoryRepository, UnknownSession, UnknownVersion, VersionConflict,
                                 load_fixture_spec)
 from backend.schemas import AppSpec, MessageIn, SessionOut
+from backend.rules.impact import scope_options, scope_report
+from backend.services.reference import propose_theme, save_screenshot
+from backend.services.spec_builder import load_catalog
 from backend.services.llm import get_llm
 from backend.services.patch import PatchRejected
 from backend.state_machine import TransitionError
@@ -49,7 +55,7 @@ def session_view(sid: str) -> SessionView:
     session = repo.get(sid)
     latest = session['versions'][-1] if session['versions'] else None
     return SessionView(id=sid, state=session['state'].value, spec=latest['spec'] if latest else None,
-                       version=latest['version'] if latest else None, mode=session['mode'])
+                       version=latest['version'] if latest else None, mode=session['mode'], pending=session.get('pending'))
 
 
 @app.get('/health')
@@ -108,7 +114,8 @@ def restore(sid: str, version: int, body: ExpectedVersion):
 
 @app.post('/sessions/{sid}/messages', response_model=MessageView)
 def message(sid: str, body: MessageIn):
-    return handle_message(repo, sid, body, llm_factory)
+    with repo.message_turn(sid):
+        return handle_message(repo, sid, body, llm_factory)
 
 
 @app.post('/sessions/{sid}/patch', response_model=SessionView)
@@ -118,4 +125,46 @@ def patch_component(sid: str, body: PatchIn):
     apply_component_patch(repo, sid, body.selected_component_id, body.patch, body.expected_version, body.summary)
     return session_view(sid)
 
-# TODO(M1/M2 6.1+): impact confirm/cancel, references, submit, withdraw, company endpoints.
+
+@app.get('/sessions/{sid}/scope')
+def get_scope(sid: str):
+    spec = get_spec(sid, version=None).model_dump(mode='json')
+    return scope_report(spec, load_catalog())
+
+
+@app.post('/sessions/{sid}/impact/options')
+def cheaper_options(sid: str, body: ProposalDecision):
+    s = repo.get(sid)
+    pending = s.get('pending') or {}
+    if (pending.get('kind') != 'impact' or pending.get('id') != body.proposal_id
+            or len(s['versions']) != body.expected_version):
+        raise VersionConflict('The impact proposal has changed')
+    return scope_options(s['candidate'].model_dump(mode='json'), load_catalog())
+
+
+@app.post('/sessions/{sid}/references', response_model=SessionView)
+def reference_upload(sid: str, expected_version: int = Form(ge=1), files: list[UploadFile] = File()):
+    s = repo.get(sid)
+    if s['state'].value != 'editing' or len(s['versions']) != expected_version:
+        raise VersionConflict('Reference uploads require the current editable version')
+    if not 1 <= len(files) <= 3:
+        raise HTTPException(422, 'Choose one to three screenshots')
+    before = s['versions'][-1]['spec'].model_dump(mode='json')
+    with TemporaryDirectory() as folder:
+        try:
+            paths = [save_screenshot(f.file, Path(folder), i) for i, f in enumerate(files)]
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        try:
+            evidence = propose_theme(paths, before)
+        except (ImportError, ValueError, RuntimeError) as exc:
+            raise HTTPException(503, f'Reference analysis unavailable: {exc}') from exc
+    repo.stage(sid, 'references', {**before, 'theme': evidence['theme']}, evidence, expected_version)
+    return session_view(sid)
+
+
+@app.post('/sessions/{sid}/{kind}/{decision}', response_model=SessionView)
+def resolve_proposal(sid: str, kind: Literal['impact', 'references', 'style'],
+                     decision: Literal['confirm', 'cancel'], body: ProposalDecision):
+    repo.decide(sid, kind, body.proposal_id, body.expected_version, decision == 'confirm')
+    return session_view(sid)

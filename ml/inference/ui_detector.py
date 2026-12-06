@@ -11,13 +11,16 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-ARTIFACT = Path(__file__).resolve().parents[2] / 'models' / 'ui_detector'
+ROOT = Path(__file__).resolve().parents[2]
+ARTIFACT = ROOT / 'models' / 'ui_detector'
 
 
 @lru_cache(maxsize=1)
 def _load(artifact_dir: str = str(ARTIFACT)):
     folder = Path(artifact_dir)
     weights, manifest_path = folder / 'weights.pt', folder / 'manifest.json'
+    if folder == ARTIFACT and not weights.exists():
+        weights = ROOT / 'mudrik_data' / 'models' / 'ui_detector' / 'weights.pt'
     if not weights.exists() or not manifest_path.exists():
         raise FileNotFoundError(f'No UI detector in {folder}: download weights.pt and manifest.json '
                                 'from the shared Drive (mudrik_data/models/ui_detector/)')
