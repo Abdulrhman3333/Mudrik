@@ -1,11 +1,16 @@
-"""3.3 acceptance: run gold scenarios through the configured LLM and check the specs.
+r"""3.3 acceptance: run gold scenarios through the configured LLM and check the specs.
 
     # PowerShell, from the repo root, key set locally only (never committed):
     $env:MUDRIK_LLM_PROVIDER='anthropic'; $env:ANTHROPIC_API_KEY='...'
     .venv\Scripts\python -m scripts.chat_to_spec_gold --n 10 --out gold_run.json
 
+    # Local Qwen through Ollama (free, no key): `ollama pull qwen3:8b` first
+    $env:MUDRIK_LLM_PROVIDER='qwen'
+    .venv\Scripts\python -m scripts.chat_to_spec_gold --n 10 --out gold_run_qwen.json
+
 Done when: 10 gold scenarios produce valid specs. Also reports feature precision/recall against
-expected_feature_ids (client-requested catalog features only) and latency. Calls a paid API.
+expected_feature_ids (client-requested catalog features only) and latency. Run it once per
+provider with a different --out file to compare them. Anthropic and hosted Qwen are paid APIs.
 """
 import argparse
 import json

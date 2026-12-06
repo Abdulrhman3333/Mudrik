@@ -8,6 +8,9 @@ services:
     environment:
       - MUDRIK_LLM_PROVIDER
       - ANTHROPIC_API_KEY
+      - MUDRIK_QWEN_BASE_URL
+      - MUDRIK_QWEN_MODEL
+      - QWEN_API_KEY
     ports: ["127.0.0.1:8000:8000"]
   frontend:
     build:

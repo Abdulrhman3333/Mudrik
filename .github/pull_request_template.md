@@ -27,6 +27,7 @@
 - [ ] Unfinished parts are explicit `TODO`/stubs, not silent success or fabricated results
 - [ ] App Spec / schema change? If yes: approved by M1 and `contracts/` + `frontend/src/lib/contracts.ts` regenerated
 - [ ] Dependent or support teammates notified (see "Depends on" / "Support" columns)
+- [ ] `TODO.md` updated: done items moved, new open items and blockers added
 
 ## Reviewer
 <!-- At least one teammate other than the author reviews before merge -->
