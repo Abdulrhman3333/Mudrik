@@ -194,7 +194,7 @@ Example row:
 
 ## EDA
 
-`notebooks/01_eda_riyadh.ipynb` runs top to bottom on a fresh kernel and saves seven charts to `figures/`. Headlines: thin cells need a fallback; MOJ mixes types; built units sell at about 1.7–1.8× land per m²; the city median is moved by mix, not only prices; gross rental yield is about 3–6% (apartments 4.3%, villas 4.5%); land price varies about 50-fold across districts; Riyadh almost disappears from MOJ after 2025-Q1. The asking-vs-sold finding waits for Bayut data.
+`notebooks/01_eda_riyadh.ipynb` runs top to bottom on a fresh kernel and saves seven charts to `figures/`. Headlines: thin cells need a fallback; MOJ mixes types; built units sell at about 1.7–1.8× land per m²; the city median is moved by mix, not only prices; gross rental yield is about 3–6% (apartments 4.3%, villas 4.5%); land price varies about 90-fold across districts (150 to 13,750 SAR/m²); Riyadh almost disappears from MOJ after 2025-Q1. The asking-vs-sold finding waits for Bayut data.
 
 ## Still to do by hand
 
