@@ -3,12 +3,13 @@
 // Never collects real credentials or payment details, never calls a server.
 import {createStore} from 'zustand/vanilla';
 import type {MockActionName} from './contracts';
+import type {Lang} from './i18n';
 
 export const DEMO_OTP = '1234';
 export const ORDER_STEPS_DEFAULT = 3;
 
-export interface Product { id: string; name: string; price_sar: number }
-export interface CartLine { key: string; productId: string; name: string; unit_sar: number; qty: number; options: string[] }
+export interface Product { id: string; name: string; name_en?: string; price_sar: number }
+export interface CartLine { key: string; productId: string; name: string; name_en?: string; unit_sar: number; qty: number; options: string[] }
 export interface Order { id: string; lines: CartLine[]; total_sar: number; status: number; demo: true }
 
 export interface RuntimeState {
@@ -21,14 +22,34 @@ export interface RuntimeState {
   options: Record<string, number>; // selected option label -> extra SAR
   cart: CartLine[];
   orders: Order[];
+  lang: Lang;               // language of runtime messages; spec text is not translated
 }
 
 export interface ActionResult { ok: boolean; message: string; state: RuntimeState }
 
 export const initialState = (): RuntimeState => ({
   phoneInput: '', otpInput: '', phone: null, loggedIn: false, current: null, qty: 1, options: {},
-  cart: [], orders: [],
+  cart: [], orders: [], lang: 'ar',
 });
+
+// Runtime messages in both languages (shown as toasts).
+const MSG = {
+  ar: {
+    phone: 'أدخل رقم جوال (تجريبي)', sent: (c: string) => `أرسلنا رمزاً تجريبياً: ${c}`,
+    otpBad: (c: string) => `الرمز غير صحيح. الرمز التجريبي ${c}`, signedIn: 'تم تسجيل الدخول (محاكاة)',
+    pick: 'اختر منتجاً أولاً', added: (n: string) => `أضيف ${n} للسلة`, empty: 'السلة فارغة',
+    removed: 'تمت الإزالة من السلة', review: 'راجع طلبك', paid: (t: number) => `تم الدفع (تجريبي) · ${t} ريال`,
+    noOrder: 'لا يوجد طلب', ready: 'الطلب جاهز', updated: 'تحدّثت حالة الطلب', unknown: 'إجراء غير معروف',
+  },
+  en: {
+    phone: 'Enter a phone number (demo)', sent: (c: string) => `Demo code sent: ${c}`,
+    otpBad: (c: string) => `Wrong code. The demo code is ${c}`, signedIn: 'Signed in (simulated)',
+    pick: 'Choose an item first', added: (n: string) => `${n} added to cart`, empty: 'Your cart is empty',
+    removed: 'Removed from cart', review: 'Review your order', paid: (t: number) => `Paid (demo) · SAR ${t}`,
+    noOrder: 'No order yet', ready: 'Order is ready', updated: 'Order status updated', unknown: 'Unknown action',
+  },
+};
+const msg = (s: RuntimeState) => MSG[s.lang] ?? MSG.ar;
 
 /** Extra price written in an option label, e.g. "حليب الشوفان (+3 ريال)" -> 3. */
 export const optionPrice = (label: string): number => {
@@ -46,19 +67,20 @@ const done = (state: RuntimeState, message: string): ActionResult => ({ok: true,
 const fail = (state: RuntimeState, message: string): ActionResult => ({ok: false, message, state});
 
 export function login(s: RuntimeState): ActionResult {
-  const digits = s.phoneInput.replace(/\D/g, '');
-  if (digits.length < 9 || digits.length > 15) return fail(s, 'أدخل رقم جوال صحيح (تجريبي)');
-  return done({...s, phone: digits, otpInput: ''}, `أرسلنا رمزاً تجريبياً: ${DEMO_OTP}`);
+  // Plan 3.5: "any phone number works". Only an empty field is refused; there is no format check.
+  const digits = s.phoneInput.replace(/\D/g, '').slice(0, 15);
+  if (!digits) return fail(s, msg(s).phone);
+  return done({...s, phone: digits, otpInput: ''}, msg(s).sent(DEMO_OTP));
 }
 
 export function verifyOtp(s: RuntimeState): ActionResult {
-  if (s.otpInput !== DEMO_OTP) return fail(s, `الرمز غير صحيح. الرمز التجريبي ${DEMO_OTP}`);
-  return done({...s, loggedIn: true, phone: s.phone ?? 'demo'}, 'تم تسجيل الدخول (محاكاة)');
+  if (s.otpInput !== DEMO_OTP) return fail(s, msg(s).otpBad(DEMO_OTP));
+  return done({...s, loggedIn: true, phone: s.phone ?? 'demo'}, msg(s).signedIn);
 }
 
 export function addToCart(s: RuntimeState, fallback: Product | null): ActionResult {
   const product = s.current ?? fallback;
-  if (!product) return fail(s, 'اختر منتجاً أولاً');
+  if (!product) return fail(s, msg(s).pick);
   const options = Object.keys(s.options).sort();
   const unit = product.price_sar + options.reduce((sum, o) => sum + s.options[o], 0);
   const key = `${product.id}|${options.join('|')}`;
@@ -66,14 +88,14 @@ export function addToCart(s: RuntimeState, fallback: Product | null): ActionResu
   const existing = s.cart.find(l => l.key === key);
   const cart = existing
     ? s.cart.map(l => (l.key === key ? {...l, qty: l.qty + qty} : l))
-    : [...s.cart, {key, productId: product.id, name: product.name, unit_sar: unit, qty, options}];
-  return done({...s, cart, qty: 1, options: {}}, `أضيف ${product.name} للسلة`);
+    : [...s.cart, {key, productId: product.id, name: product.name, name_en: product.name_en, unit_sar: unit, qty, options}];
+  return done({...s, cart, qty: 1, options: {}}, msg(s).added(s.lang === 'en' && product.name_en ? product.name_en : product.name));
 }
 
 export function removeFromCart(s: RuntimeState, key?: string): ActionResult {
-  if (!s.cart.length) return fail(s, 'السلة فارغة');
+  if (!s.cart.length) return fail(s, msg(s).empty);
   const target = key ?? s.cart[s.cart.length - 1].key;
-  return done({...s, cart: s.cart.filter(l => l.key !== target)}, 'تمت الإزالة من السلة');
+  return done({...s, cart: s.cart.filter(l => l.key !== target)}, msg(s).removed);
 }
 
 export function setLineQty(s: RuntimeState, key: string, qty: number): RuntimeState {
@@ -82,20 +104,20 @@ export function setLineQty(s: RuntimeState, key: string, qty: number): RuntimeSt
 }
 
 export function checkout(s: RuntimeState): ActionResult {
-  return s.cart.length ? done(s, 'راجع طلبك') : fail(s, 'السلة فارغة');
+  return s.cart.length ? done(s, msg(s).review) : fail(s, msg(s).empty);
 }
 
 export function pay(s: RuntimeState): ActionResult {
-  if (!s.cart.length) return fail(s, 'السلة فارغة');
+  if (!s.cart.length) return fail(s, msg(s).empty);
   const order: Order = {id: `demo-${s.orders.length + 1}`, lines: s.cart, total_sar: cartTotal(s.cart), status: 0, demo: true};
-  return done({...s, cart: [], orders: [order, ...s.orders]}, `تم الدفع (تجريبي) · ${order.total_sar} ريال`);
+  return done({...s, cart: [], orders: [order, ...s.orders]}, msg(s).paid(order.total_sar));
 }
 
 export function advanceOrder(s: RuntimeState, steps = ORDER_STEPS_DEFAULT): ActionResult {
   const [latest, ...rest] = s.orders;
-  if (!latest) return fail(s, 'لا يوجد طلب');
-  if (latest.status >= steps - 1) return done(s, 'الطلب جاهز');
-  return done({...s, orders: [{...latest, status: latest.status + 1}, ...rest]}, 'تحدّثت حالة الطلب');
+  if (!latest) return fail(s, msg(s).noOrder);
+  if (latest.status >= steps - 1) return done(s, msg(s).ready);
+  return done({...s, orders: [{...latest, status: latest.status + 1}, ...rest]}, msg(s).updated);
 }
 
 export function runAction(s: RuntimeState, name: MockActionName, fallback: Product | null = null): ActionResult {
@@ -107,7 +129,7 @@ export function runAction(s: RuntimeState, name: MockActionName, fallback: Produ
     case 'checkout': return checkout(s);
     case 'pay': return pay(s);
     case 'advance_order': return advanceOrder(s);
-    default: return fail(s, 'إجراء غير معروف');
+    default: return fail(s, msg(s).unknown);
   }
 }
 
@@ -139,7 +161,7 @@ export function createRuntimeStore() {
         return {ok: result.ok, message: result.message};
       },
       tickOrder: steps => apply(advanceOrder(get(), steps).state),
-      reset: () => setState(initialState()),
+      reset: () => setState({...initialState(), lang: get().lang}),
     };
   });
 }

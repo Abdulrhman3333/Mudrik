@@ -1,0 +1,4 @@
+
+# Real estate data: keep bytes exactly as downloaded so raw_checksums.txt / clean_checksums.txt stay valid
+data/real_estate/raw/** -text
+data/real_estate/clean/** -text

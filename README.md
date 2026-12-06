@@ -39,6 +39,18 @@ cd frontend && npm install && npm run dev
 ```
 Open http://localhost:3000 and http://localhost:8000/docs. Use Create fixture session, then send a message (explicit fixture response). Click through the sample phone screens. Alternatively `docker compose up --build` from root. Backend tests: `python -m pytest backend/tests -q`. Frontend validation: `cd frontend && npm run typecheck && npm run build`. Frontend dependencies are proposed pins; M2 must verify installation/security updates and commit the generated lockfile. Docker and frontend build require dependency installation and are not pre-verified here.
 
+## LLM provider (chat to spec and natural-language edits)
+Without a provider, everything above still runs: chat-to-spec answers `not_configured` and no prototype is invented; direct property edits, undo and the mock runtime work as usual. To turn the LLM on (Anthropic Claude, `backend/services/llm_anthropic.py`):
+1. Install the backend requirements (they pin `anthropic`).
+2. Give the backend credentials in your own shell only, never in Git. Either sign in once with `ant auth login` (Claude Console account), or set a key: PowerShell `$env:ANTHROPIC_API_KEY='...'`, bash `export ANTHROPIC_API_KEY=...`. See `backend/.env.example` for every variable.
+3. Select the provider and start the API: PowerShell `$env:MUDRIK_LLM_PROVIDER='anthropic'`, bash `export MUDRIK_LLM_PROVIDER=anthropic`, then `python -m uvicorn backend.main:app`. With Docker, export the same two variables before `docker compose up --build` (`compose.yaml` passes them through).
+4. Optional: `MUDRIK_ANTHROPIC_MODEL` (default `claude-opus-5-5`); `MUDRIK_ANTHROPIC_FALLBACKS=0` turns off server-side refusal fallbacks.
+
+The model only returns a JSON draft or a component patch; Pydantic validates it, with one repair retry, and it never changes session state. Live acceptance check for 3.3 (10 gold scenarios, calls the API and costs money): `python scripts/chat_to_spec_gold.py --n 10`. The unit tests use mock answers only and are not evidence of model quality.
+
+## Browser tests
+`frontend/tests/e2e/` holds headless-browser checks for 3.2–3.5 (Chrome, Edge or Chromium; set `CHROME_PATH` if not found). Build and start the frontend, then from `frontend/`: `npm run test:e2e -- renderer components order` (stop the backend for `order`), and with the backend running `npm run test:e2e -- edit chat`. Details in `frontend/tests/e2e/README.md`. Frontend unit tests: `cd frontend && npm run test:unit`. Evaluation replays (7.1): `python -m scripts.replay_edits --in-process` (100 scripted edits, no LLM) and `python -m scripts.replay_gold` (40 gold scenarios, needs a provider); see `frontend/tests/README.md`, results in `docs/eval_report.md`.
+
 ## ML workflow
 Create a separate Python 3.11 environment if needed, install `ml/requirements.txt`, launch `jupyter notebook` from the repo root. Use `ml/requirements-gpu.txt` only for GPU notebooks; check Colab compatibility. Notebooks guide experimentation; extract reusable serving code into `ml/inference/`. Pin the actual serving/training environment and record checksums in manifests. Test sets must not enter training; record synthetic share and provenance. `data/README.md` and `models/README.md` describe storage policy.
 

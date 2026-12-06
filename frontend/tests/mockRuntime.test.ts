@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEMO_OTP, addToCart, advanceOrder, cartTotal, createRuntimeStore, initialState, login, optionPrice, pay,
+  DEMO_OTP, addToCart, advanceOrder, cartTotal, checkout, createRuntimeStore, initialState, login, optionPrice, pay,
   removeFromCart, verifyOtp, type Product,
 } from '../src/lib/mockRuntime.ts';
 
@@ -13,6 +13,25 @@ test('any phone number logs in, empty input does not', () => {
   const r = login({...initialState(), phoneInput: '0551234567'});
   assert.equal(r.ok, true);
   assert.equal(r.state.phone, '0551234567');
+});
+
+test('plan 3.5 "any phone number works": no Saudi format check', () => {
+  for (const phone of ['12345678', '+971501234567', '0551234567']) {
+    assert.equal(login({...initialState(), phoneInput: phone}).ok, true, phone);
+  }
+});
+
+test('runtime messages follow the language toggle', () => {
+  const en = {...initialState(), lang: 'en' as const};
+  assert.equal(login(en).message, 'Enter a phone number (demo)');
+  const r = addToCart({...en, current: {...latte, name_en: 'Latte'}}, null);
+  assert.equal(r.message, 'Latte added to cart');
+  assert.match(pay(r.state).message, /^Paid \(demo\) · SAR 16$/);
+});
+
+test('payment never declines a real order; an empty cart is refused at checkout and pay', () => {
+  assert.equal(checkout(initialState()).ok, false);
+  assert.equal(pay(initialState()).ok, false);
 });
 
 test('OTP is always 1234', () => {

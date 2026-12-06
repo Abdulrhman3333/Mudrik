@@ -1,0 +1,29 @@
+# Browser tests (3.2–3.5)
+
+Plain Node scripts that drive a headless Chrome, Edge or Chromium over the DevTools protocol. No test
+package to install. They are not picked up by `npm run test:unit` (file names end in `.e2e.mjs`).
+
+| File | Checks | Needs |
+|---|---|---|
+| `renderer.e2e.mjs` | 3.2: example spec renders RTL with theme tokens and the Arabic font, clickable across 3+ screens, English toggle | frontend |
+| `components.e2e.mjs` | 3.2: all 19 component types render from `all_components.spec.json` (ProductCard, BottomTabs and TabBar included), tabs and card respond, 3.4 cosmetic props show | frontend |
+| `order.e2e.mjs` | 3.5: login with any number, OTP 1234, cart, demo payment, static map, timed order status, orders list; then the same flow in English | frontend, backend **stopped** |
+| `edit.e2e.mjs` | 3.4: select-to-edit, cosmetic and text edits re-render in under 3 s and are recorded as `cosmetic` / `content`, NL edit without a provider is explicit, Undo, restore | frontend + backend, no LLM provider |
+| `chat.e2e.mjs` | 3.3 UI path without a provider: explicit `not_configured`, no invented prototype | frontend + backend, no LLM provider |
+
+## Run
+```bash
+cd frontend
+npm run build && npm run start            # frontend on :3000
+# other terminal, from the repo root, only for edit/chat (no MUDRIK_LLM_PROVIDER set):
+python -m uvicorn backend.main:app --port 8000
+# from frontend/
+npm run test:e2e -- renderer components order   # stop the backend first for order
+npm run test:e2e -- edit chat
+```
+Environment: `E2E_BASE_URL` (default `http://localhost:3000`, the backend's default allowed origin),
+`E2E_API_URL` (default `http://127.0.0.1:8000`), `CHROME_PATH` (browser executable). If the frontend runs on
+another origin, start the backend with `FRONTEND_ORIGIN` set to that origin.
+
+Each file prints one `ok:` line per check and `PASS`/`FAIL`; the runner exits non-zero if any file fails.
+The live LLM check for 3.3 is not here: it is `scripts/chat_to_spec_gold.py` with a real key.

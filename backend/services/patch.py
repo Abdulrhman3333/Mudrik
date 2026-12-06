@@ -28,20 +28,26 @@ MAX_LIST = 12
 # (frontend/src/components/ComponentLibrary.tsx). Payment methods and mock data packs are left out
 # on purpose: changing them changes scope, so they go through the feature/impact path (M4 5.3).
 EDITABLE_PROPS: dict[str, list[str]] = {
-    'AppBar': ['label', 'back'], 'BottomTabs': ['items'], 'TabBar': ['items'], 'Banner': ['label'],
-    'Text': ['text'], 'Image': ['alt'], 'ProductGrid': ['columns'],
-    'ProductCard': ['title', 'subtitle', 'price_sar'], 'ListItem': ['title', 'subtitle'],
-    'EmptyState': ['label'], 'PrimaryButton': ['label', 'size'],
-    'TextField': ['label', 'placeholder'], 'OTPInput': ['length'], 'SearchBar': ['placeholder'],
+    'AppBar': ['label', 'back'], 'BottomTabs': ['items'], 'TabBar': ['items'],
+    'Banner': ['label', 'size', 'color', 'radius'], 'Text': ['text', 'size', 'color'],
+    'Image': ['alt', 'radius'], 'ProductGrid': ['columns', 'radius', 'spacing'],
+    'ProductCard': ['title', 'subtitle', 'price_sar'], 'ListItem': ['title', 'subtitle', 'spacing'],
+    'EmptyState': ['label'], 'PrimaryButton': ['label', 'size', 'color', 'radius'],
+    'TextField': ['label', 'placeholder', 'radius'], 'OTPInput': ['length'],
+    'SearchBar': ['placeholder', 'radius'],
     'Toggle': ['label'], 'QuantityStepper': ['min', 'max'], 'CartSummary': [],
     'PaymentSheet': [], 'OrderStatusTimeline': ['steps'],
 }
 
 
 _is_int = lambda lo, hi: (lambda v: isinstance(v, int) and not isinstance(v, bool) and lo <= v <= hi)  # noqa: E731
+_HEX = re.compile(r'^#[0-9A-Fa-f]{6}$')  # same rule as schemas.HexColor
 # Value domains the renderer understands; a value outside them would be silently ignored on screen.
 PROP_RULES: dict[str, tuple] = {
     'size': (lambda v: v in ('sm', 'md', 'lg'), 'sm, md or lg'),
+    'color': (lambda v: isinstance(v, str) and bool(_HEX.match(v)), 'a hex colour like #416A51'),
+    'radius': (_is_int(0, 32), 'an integer from 0 to 32 (same range as theme.radius)'),
+    'spacing': (lambda v: v in ('sm', 'md', 'lg'), 'sm, md or lg'),
     'columns': (_is_int(1, 3), 'an integer from 1 to 3'),
     'length': (_is_int(4, 8), 'an integer from 4 to 8'),
     'min': (_is_int(0, 99), 'an integer from 0 to 99'),
@@ -51,6 +57,10 @@ PROP_RULES: dict[str, tuple] = {
     'steps': (lambda v: isinstance(v, list) and 1 <= len(v) <= 8 and all(isinstance(s, str) and s for s in v), '1 to 8 step names'),
     'items': (lambda v: isinstance(v, list) and all(isinstance(s, str) for s in v), 'a list of labels'),
 }
+# Change labels (docs/change_label_guide.md). cosmetic = how it looks; structural = layout or
+# navigation (grid columns, back button, number of tabs); every other editable prop is content.
+COSMETIC_PROPS = {'size', 'color', 'radius', 'spacing'}
+STRUCTURAL_PROPS = {'columns', 'back'}
 TEXT_PROPS = {'label', 'text', 'title', 'subtitle', 'placeholder', 'alt'}
 
 
@@ -166,3 +176,19 @@ def summarize(patch: list[dict], component_id: str) -> str:
         key = str(op.get('path', '')).rsplit('/props/', 1)[-1]
         parts.append(f"{key}={op.get('value')!r}" if op.get('op') != 'remove' else f'removed {key}')
     return f'{component_id}: ' + ', '.join(parts)
+
+
+def change_type(before: dict, after: dict, component_id: str) -> str:
+    """Label of an applied edit, from the props it actually changed. Mixed edits take the most
+    expensive label (guide rule 3: structural > content > cosmetic)."""
+    before, after = (s.model_dump(mode='json') if isinstance(s, AppSpec) else s for s in (before, after))
+    i, j = find_component(before, component_id)
+    old = before['screens'][i]['components'][j].get('props') or {}
+    new = after['screens'][i]['components'][j].get('props') or {}
+    changed = {k for k in set(old) | set(new) if old.get(k) != new.get(k)}
+    lists_resized = {k for k in changed & {'items'} if len(old.get(k) or []) != len(new.get(k) or [])}
+    if changed & STRUCTURAL_PROPS or lists_resized:
+        return 'structural'
+    if changed - COSMETIC_PROPS:
+        return 'content'
+    return 'cosmetic'
