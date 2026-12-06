@@ -37,9 +37,7 @@ def handle_message(repo: Repository, sid: str, message: MessageIn,
     if state == State.EDITING:
         if message.selected_component_id:
             return _component_edit(repo, sid, message, llm_factory)
-        # TODO(M4 5.3): route_change + diff guard decide patch / impact / diagnosis / answer.
-        return _reply(repo, sid, 'Only edits to a selected component are supported for now. Tap a '
-                      'component in edit mode, then describe the change.', 'unrouted')
+        return _classify_and_route(repo, sid, message)
     return _reply(repo, sid, f'Messages are not handled in the {state.value} state yet.', 'unrouted')
 
 
@@ -89,6 +87,42 @@ def _component_edit(repo: Repository, sid: str, message: MessageIn, llm_factory:
         except (PatchRejected, LLMError) as second:
             return _reply(repo, sid, f"Couldn't apply that ({second}). Nothing was changed.", 'rejected')
     return _reply(repo, sid, 'Done. Press Undo to go back.', 'patch')
+
+
+def predict_change(text: str) -> dict:
+    """Trained change classifier (4.4). Imported lazily so the API starts without ML packages."""
+    from ml.inference.change import predict_change as predict
+    return predict(text)
+
+
+# Walking-skeleton routing for messages without a selected component. Nothing is applied here:
+# each label only gets its next step. TODO(5.3): replace with rules.change_router.route_change,
+# the diff guard and the impact card once they are implemented.
+_NEXT_STEP = {
+    'cosmetic': ('select_component', 'Tap the component you mean in edit mode, then describe the change.'),
+    'content': ('select_component', 'Tap the component you mean in edit mode, then describe the change.'),
+    'structural': ('impact_pending', 'This changes screens or layout. It needs an impact check, which is not '
+                   'available yet, so nothing was changed.'),
+    'feature': ('impact_pending', 'This adds or removes a feature. It needs an impact check (features, effort, '
+                'budget), which is not available yet, so nothing was changed.'),
+    'vague': ('diagnosis', 'What would you like to change: the look and feel, the layout, the features or the flow?'),
+    'question': ('answer', 'Answers about cost and scope come from the estimate, which is not connected yet.'),
+}
+
+
+def _classify_and_route(repo: Repository, sid: str, message: MessageIn) -> MessageView:
+    try:
+        prediction = predict_change(message.text)
+    except (FileNotFoundError, ImportError, ValueError) as exc:
+        return _reply(repo, sid, f'The change classifier is not available ({exc}). Tap a component in edit '
+                      'mode to make a small edit.', 'unrouted')
+    label, confidence = prediction['label'], prediction['confidence']
+    meta = f"[{label}, {confidence:.2f}, {prediction.get('model_version', '?')}]"
+    if prediction.get('ask_question'):
+        return _reply(repo, sid, f'Do you want to change how something looks, its text, the layout, or add a '
+                      f'feature? {meta}', 'clarify')
+    route, text = _NEXT_STEP.get(label, ('unrouted', 'Unknown change type.'))
+    return _reply(repo, sid, f'{text} {meta}', route)
 
 
 def _reply(repo: Repository, sid: str, text: str, route: str) -> MessageView:

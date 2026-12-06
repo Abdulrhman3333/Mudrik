@@ -113,7 +113,10 @@ def test_invalid_payload_is_422():
 
 
 # ---- messages -----------------------------------------------------------
-def test_message_without_selection_is_explicitly_unrouted():
+def test_message_without_selection_is_explicitly_unrouted(monkeypatch):
+    def missing(text):
+        raise FileNotFoundError('No change classifier')
+    monkeypatch.setattr('backend.orchestrator.predict_change', missing)
     sid = new_session()['id']
     body = client.post(f'/sessions/{sid}/messages', json={'text': 'ابي زر اصغر'}).json()
     assert body['route'] == 'unrouted' and body['version'] == 1
