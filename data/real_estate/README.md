@@ -7,10 +7,10 @@ Owner: Reham. Models that read these files: Omar (R3). Built 6 Dec 2026.
 ## Read this first: the three biggest data problems
 
 1. **MOJ has no property type after 2023-Q3.** One MOJ price per m² mixes land, villas and apartments (two separate price clusters in some busy districts; notebook finding 2). Type-specific prices come from REGA (`district_prices.csv`), not MOJ.
-2. **Riyadh fades out of MOJ after 2025-Q1, and REGA districts stop at 2025-Q3.** Riyadh was 22–32% of all MOJ deals until 2025-Q1 (15,626 deals), then 15% in 2025-Q2, 9% in 2026-Q1, 5% in 2026-Q2 and one deal in 2026-Q3, while other cities keep reporting (notebook finding 7). Likely reason, not checked: Riyadh deeds moving to the Real Estate Registry. REGA's 2025-Q4 and 2026-Q1 sales files have no district column. So there is no good district-level Riyadh price data after 2025-Q3; finding one is the main data gap. (The mirror's `MOJ-Sales-2025-Q2.csv` was a copy of 2024-Q2; it was replaced by the real file from open.data.gov.sa and kept in `raw/moj/excluded/`.)
+2. **Riyadh fades out of MOJ after 2025-Q1, and REGA districts stop at 2025-Q3.** Riyadh was 22–32% of all MOJ deals until 2025-Q1 (15,626 deals), then 15% in 2025-Q2, 9% in 2026-Q1, 5% in 2026-Q2 and one deal in 2026-Q3, while other cities keep reporting (notebook finding 7). The cause is unknown (one guess, not checked: Riyadh deeds moving to the Real Estate Registry), so every MOJ trend after 2025-Q2 carries this caveat. REGA's 2025-Q4 and 2026-Q1 sales files have no district column. So there is no good district-level Riyadh price data after 2025-Q3; finding one is the main data gap. (The mirror's `MOJ-Sales-2025-Q2.csv` was a copy of 2024-Q2; it was replaced by the real file from open.data.gov.sa and kept in `raw/moj/excluded/`.)
 3. **Thin cells.** 22% of REGA district × type × quarter cells have fewer than 3 deeds, and 33% of MOJ district × quarter cells have fewer than 10 deals. They are marked `thin`, not dropped or silently averaged.
 
-Also: **no Bayut listings yet.** bayut.sa answered HTTP 401 to the scraper on the first request, so it stopped (see `listings_riyadh.csv` below). Zoning rules are `verified: false` until a second person checks them.
+Also: **Bayut listings are paused.** bayut.sa answered HTTP 401 to the scraper on the first request, so it stopped and we do not work around it (see `listings_riyadh.csv` below). Unit sizes will come from REGA rent data instead (R5.4). Zoning rules are `verified: false` until a second person checks them.
 
 ## Folder
 
@@ -29,7 +29,7 @@ clean/                the 8 outputs below (tracked)
 reports/              audit and intermediate tables written by the scripts
 scripts/              01–05 build everything in clean/; scrape_bayut.py, parse_bayut.py
 notebooks/            01_eda_riyadh.ipynb: seven findings, one chart each
-figures/              charts from the notebook, for the slides
+figures/              charts from the notebook (local only: data/**/*.png is git-ignored; slide PNGs are in docs/slides/real_estate/)
 raw_checksums.txt     sha256 of every raw file
 clean_checksums.txt   sha256 of every clean file
 ```
@@ -44,13 +44,14 @@ python data/real_estate/scripts/03_districts.py      # district names map + geoj
 python data/real_estate/scripts/04_clean_moj.py      # sales_riyadh.parquet
 python data/real_estate/scripts/05_model_tables.py   # district_prices, rents, price_index, ppm2_today
 jupyter nbconvert --to notebook --execute --inplace data/real_estate/notebooks/01_eda_riyadh.ipynb
+cd data/real_estate && sha256sum -c raw_checksums.txt clean_checksums.txt   # every line should say OK
 ```
 
 On Windows, if you get `FileNotFoundError` from long paths, map the repo to a drive letter first (`subst R: <repo path>`) and run from `R:\`.
 
 ## Data cards
 
-Every card: synthetic share **0%** (all rows are real published data or read from official documents). Checksums are in `raw_checksums.txt` (raw) and `clean_checksums.txt` (clean).
+Every card: synthetic share **0%** (all rows are real published data or read from official documents). Checksums are in `raw_checksums.txt` (raw) and `clean_checksums.txt` (clean). All CSVs are written with Unix line endings (`lineterminator`), so the checksums verify on Windows, Mac and Linux.
 
 ### 1. `clean/sales_riyadh.parquet`
 
@@ -170,7 +171,7 @@ Example row (names):
 | One row | one Bayut for-sale listing (villa, apartment or land) |
 | Source | bayut.sa search result pages only (robots.txt allows them; Aqar blocks its search pages, so no Aqar) |
 | Columns | listing_id, type, district_id, district_raw, area_m2, asking_price_sar, ppm2_asking, beds, scraped_at |
-| Status | **Blocked.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. No pages, no rows. |
+| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (R5.4). |
 
 How it will work once there are saved pages: `parse_bayut.py` reads `raw/bayut_html/` offline, writes `raw/bayut/items.jsonl` with every contact field and phone number removed (tested on a sample record), and writes this CSV with property fields only. The price is an **asking** price, not a sale price. Scraper settings: 4–7 s between pages, at most 30 pages per type, stops on 401/403/429.
 
@@ -199,4 +200,3 @@ Example row:
 
 - Find Riyadh deal data after 2025-Q1 (check REGA's Real Estate Registry open data; ask REGA if needed).
 - Second person checks `zoning_rules.json` against the PDF pages and the 15 manual district aliases.
-- Team lead decides what to do about Bayut (HTTP 401).

@@ -107,7 +107,7 @@ def main():
         lambda s: lookup.get(str(s).strip(), lookup.get(norm_name(s))) if isinstance(s, str) else None)
     df['ppm2_asking'] = df['asking_price_sar'] / df['area_m2'].where(df['area_m2'] > 0)
     cols = ['listing_id', 'type', 'district_id', 'district_raw', 'area_m2', 'asking_price_sar', 'ppm2_asking', 'beds', 'scraped_at']
-    df[cols].to_csv(CLEAN / 'listings_riyadh.csv', index=False)
+    df[cols].to_csv(CLEAN / 'listings_riyadh.csv', index=False, lineterminator='\n')
     print('rows per type:', df.groupby('type').size().to_dict(),
           '| district match rate:', round(df['district_id'].notna().mean(), 3))
 
