@@ -297,7 +297,7 @@ const STATS=[
 const ROUTE={head:{en:["Client types","Type","What Mudrik does"],ar:["العميل يكتب","النوع","وش يسوي مدرك"]},
 rows:[
 {c:"small",en:["\"Make the button smaller\"","Cosmetic","Applies it instantly with no questions, and shows Undo"],ar:["«صغّر الزر»","شكلي","يطبّقه فورًا بدون أسئلة، مع زر تراجع"]},
-{c:"big",en:["\"Add live delivery tracking\"","Feature","Adds the driver app and maps, re-estimates, and shows an impact card to confirm"],ar:["«أبي تتبع التوصيل مباشر»","ميزة","يضيف تطبيق السائق والخرائط، يعيد التقدير، ويعرض بطاقة الأثر للتأكيد"]},
+{c:"big",en:["\"Add live delivery tracking\"","Feature","Adds maps and push notifications, re-estimates, and shows an impact card to confirm"],ar:["«أبي تتبع التوصيل مباشر»","ميزة","يضيف الخرائط والإشعارات، يعيد التقدير، ويعرض بطاقة الأثر للتأكيد"]},
 {c:"vague",en:["\"I don't like it\"","Vague","Asks which part (look, layout, features, flow), then shows 3 directions"],ar:["«ما عجبني»","غير واضح","يسأل وش اللي ما عجبه (الشكل، الترتيب، الميزات، التنقل) ويعرض 3 اتجاهات"]},
 {c:"disc",en:["\"I don't know what I need\"","Discovery","Asks about the business, suggests a starter feature set, and prototypes early"],ar:["«ما أدري وش أحتاج»","استكشاف","يسأل عن النشاط التجاري، يقترح ميزات أساسية، ويبني نموذج بدري"]}
 ]};
@@ -655,10 +655,10 @@ tip:"أزرار الإجابة (إيه، لا، مو متأكد) تقلل الك
 {id:"5.2",ph:"P5",own:"m4",sup:["m1"],dep:["0.4"],
 en:{t:"Dependency graph and feasibility checker",why:"Known facts must be checked by code, not guessed by the LLM.",
 steps:["Build a directed graph from the catalog's requires[] with NetworkX","Adding a feature pulls in everything it requires","Feasibility per feature: Supported, Needs provider setup, Not offered, Unknown","Each label cites its source: a catalog row or a past project"],
-tip:"Check for cycles once at load time. A cycle in the catalog is a data bug.",pit:"RAG text can explain a decision but never sets the yes or no.",done:"rules/dependencies.py and rules/feasibility.py with unit tests.",demo:"Add 'live tracking' and watch the driver app and maps appear automatically."},
+tip:"Check for cycles once at load time. A cycle in the catalog is a data bug.",pit:"RAG text can explain a decision but never sets the yes or no.",done:"rules/dependencies.py and rules/feasibility.py with unit tests.",demo:"Add 'live tracking' and watch maps and push notifications appear automatically."},
 ar:{t:"رسم الاعتماديات وفاحص الجدوى",why:"الحقائق المعروفة لازم يتحقق منها الكود، مو يخمنها الـ LLM.",
 steps:["ابنِ رسم موجّه من requires[] في الكتالوج بـ NetworkX","إضافة ميزة تسحب معها كل اللي تحتاجه","الجدوى لكل ميزة: مدعومة، تحتاج إعداد مزود، غير متوفرة، غير معروف","كل تصنيف يذكر مصدره: صف في الكتالوج أو مشروع سابق"],
-tip:"افحص الدوائر مرة وحدة وقت التحميل، الدائرة في الكتالوج خطأ في البيانات.",pit:"نص الـ RAG يشرح القرار، بس ما يحدد نعم أو لا أبد.",done:"rules/dependencies.py و rules/feasibility.py مع Unit Tests.",demo:"أضف «تتبع مباشر» وشوف تطبيق السائق والخرائط يطلعون تلقائيًا."},
+tip:"افحص الدوائر مرة وحدة وقت التحميل، الدائرة في الكتالوج خطأ في البيانات.",pit:"نص الـ RAG يشرح القرار، بس ما يحدد نعم أو لا أبد.",done:"rules/dependencies.py و rules/feasibility.py مع Unit Tests.",demo:"أضف «تتبع مباشر» وشوف الخرائط والإشعارات تنضاف تلقائيًا."},
 code:`import networkx as nx
 
 G = nx.DiGraph()
@@ -787,7 +787,7 @@ ar:[
 /* ---------- state ---------- */
 let lang=store.get("mudrik_plan_lang","en");
 let filter="all";
-// Tasks merged into main with acceptance evidence. A tick or untick in the browser overrides these.
+// Tasks merged into main with acceptance evidence. Phase 5 draft PR #32 stays unticked until review and merge. A tick or untick in the browser overrides these.
 const REPO_DONE={"0.1":true,"0.2":true,"0.3":true,"0.4":true,"1.1":true,"1.2":true,"1.3":true,"2.1":true,"2.2":true,"2.3":true,"2.4":true,"2.5":true,"4.1":true,"4.4":true,"5.4":true};
 let doneMap=Object.assign({},REPO_DONE,store.get("mudrik_done",{}));
 let names=store.get("mudrik_names",{});

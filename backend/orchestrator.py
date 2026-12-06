@@ -17,7 +17,7 @@ from backend.repository import Repository, VersionConflict
 from backend.schemas import MessageIn
 from backend.services.llm import LLMError, LLMNotConfigured, LLMService, get_llm
 from backend.services.spec_builder import CATALOG_CSV, SpecBuildError, assemble, extract_draft, load_catalog
-from backend.services.patch import EDITABLE_PROPS, PatchRejected, apply_edit, find_component, summarize
+from backend.services.patch import EDITABLE_PROPS, PatchRejected, apply_edit, change_type, find_component, summarize
 from backend.state_machine import LOCKED, State
 
 
@@ -120,7 +120,8 @@ def apply_component_patch(repo: Repository, sid: str, component_id: str, patch: 
     estimates = dict(before=estimate_scope(before, catalog), after=estimate_scope(candidate, catalog))
     if needs_impact(before, candidate, estimates['before'], estimates['after']):
         return repo.stage(sid, 'impact', candidate, build_impact(before, candidate, estimates), expected_version)
-    return repo.append_version(sid, candidate, summary or summarize(patch, component_id), 'cosmetic', expected_version)
+    kind = change_type(latest['spec'], candidate, component_id)
+    return repo.append_version(sid, candidate, summary or summarize(patch, component_id), kind, expected_version)
 
 
 def _component_edit(repo: Repository, sid: str, message: MessageIn, llm_factory: Callable[[], LLMService], prediction=None) -> MessageView:

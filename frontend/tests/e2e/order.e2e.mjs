@@ -1,0 +1,74 @@
+// 3.5 done-when: a full order flow with no server data (login -> cart -> pay -> status).
+// Run it with the backend stopped; the first line reports whether anything answers on the API port.
+import {API, BASE, scenario, sleep} from './cdp.mjs';
+
+await scenario('order flow (no backend)', 9342, async (b, expect) => {
+  const screen = () => b.evaluate(`document.querySelector('.p-screen')?.dataset.screenId`);
+  const toast = () => b.evaluate(`document.querySelector('.p-toast')?.textContent ?? ''`);
+  const text = id => b.evaluate(`document.querySelector('[data-id=${id}]').innerText`);
+  console.log('  backend at', API, '->', await fetch(API + '/health').then(() => 'UP (stop it for this test)', () => 'DOWN'));
+  await b.goto(BASE + '/preview');
+  await b.waitFor(`document.querySelector('.p-screen')`);
+  await b.click('[data-id=c_login_btn] button');
+  expect(await screen() === 's_login', 'empty phone stays on login: ' + await toast());
+  await b.fill('[data-id=c_login_phone] input', '12345678');
+  await b.click('[data-id=c_login_btn] button');
+  expect(await screen() === 's_otp', 'any phone number works (8 digits, no Saudi format): ' + await toast());
+  await b.fill('[data-id=c_otp_input] input', '9999');
+  await b.click('[data-id=c_otp_btn] button');
+  expect(await screen() === 's_otp', 'wrong OTP stays on the OTP screen');
+  await b.fill('[data-id=c_otp_input] input', '1234');
+  await b.click('[data-id=c_otp_btn] button');
+  expect(await screen() === 's_home', 'OTP 1234 logs in');
+  const items = await b.evaluate(`[...document.querySelectorAll('[data-id=c_home_grid] .p-card strong')].map(e => e.textContent)`);
+  expect(items.length >= 4, 'menu lists the coffee mock pack: ' + items.join(', '));
+  await b.click('[data-id=c_home_grid] .p-card:nth-child(2)');
+  expect(await screen() === 's_product', 'tap item -> product');
+  await b.click('[data-id=c_prod_oat] input');
+  await b.click('[data-id=c_prod_qty] [aria-label=increase]');
+  await b.click('[data-id=c_prod_add] button');
+  expect(await screen() === 's_cart', 'add to cart -> cart: ' + await toast());
+  expect((await text('c_cart_summary')).includes('36'), 'cart total 2 x (15 + 3 oat milk) = 36');
+  await b.click('[data-id=c_cart_btn] button');
+  expect(await screen() === 's_checkout', 'checkout');
+  expect((await text('c_chk_pay')).includes('تجريبي'), 'payment sheet is labelled demo');
+  await b.click('[data-id=c_chk_btn] button');
+  expect(await screen() === 's_status', 'demo payment always succeeds -> order status: ' + await toast());
+  await b.waitFor(`document.querySelector('.p-map img')?.complete && document.querySelector('.p-map img').naturalWidth > 0`);
+  expect((await b.evaluate(`new URL(document.querySelector('.p-map img').src).pathname`)) === '/mock/static-map.svg', 'static local map image is shown');
+  expect(await b.evaluate(`document.querySelector('.p-order-id bdi')?.textContent`) === 'demo-1', 'order id is isolated (bidi) inside the Arabic line');
+  expect(await b.evaluate(`document.querySelector('.p-root').classList.contains('has-toast') ? getComputedStyle(document.querySelector('.p-toast')).pointerEvents : 'none'`) === 'none', 'toast never blocks taps');
+  const done = () => b.evaluate(`document.querySelectorAll('[data-id=c_status_timeline] li[data-done=true]').length`);
+  const s0 = await done(); await sleep(4500); const s1 = await done();
+  expect(s1 > s0, `order status advances on a timer (${s0} -> ${s1})`);
+  await b.click('[data-id=c_status_btn] button');
+  await b.evaluate(`[...document.querySelectorAll('.p-tabs button')][1].click()`); await sleep(150);
+  expect((await b.evaluate(`document.querySelector('.p-screen').innerText`)).includes('demo-1'), 'orders tab lists the demo order');
+});
+
+await scenario('order flow in English (toggle)', 9343, async (b, expect) => {
+  const toast = () => b.evaluate(`document.querySelector('.p-toast')?.textContent ?? ''`);
+  await b.goto(BASE + '/preview');
+  await b.waitFor(`document.querySelector('.p-screen')`);
+  await b.click('[data-id=c_login_btn] button');
+  expect((await toast()).length > 0, 'an Arabic toast is showing: ' + await toast());
+  await b.click('.p-notice button');
+  expect(await toast() === '', 'switching language clears the old-language toast');
+  await b.click('[data-id=c_login_btn] button');
+  expect(await toast() === 'Enter a phone number (demo)', 'runtime messages follow the toggle: ' + await toast());
+  await b.fill('[data-id=c_login_phone] input', '0551234567');
+  await b.click('[data-id=c_login_btn] button');
+  await b.fill('[data-id=c_otp_input] input', '1234');
+  await b.click('[data-id=c_otp_btn] button');
+  const items = await b.evaluate(`[...document.querySelectorAll('[data-id=c_home_grid] .p-card')].map(e => e.innerText.replace(/\\s+/g, ' '))`);
+  expect(items.some(t => t.includes('Latte') && t.includes('SAR')), 'mock pack names and prices in English: ' + items[0]);
+  await b.click('[data-id=c_home_grid] .p-card');
+  await b.click('[data-id=c_prod_add] button');
+  expect((await toast()).includes('added to cart'), 'cart toast in English: ' + await toast());
+  const cart = await b.evaluate(`document.querySelector('[data-id=c_cart_summary]').innerText`);
+  expect(cart.includes('Total') && cart.includes('SAR'), 'cart summary in English');
+  await b.click('[data-id=c_cart_btn] button');
+  expect((await b.evaluate(`document.querySelector('[data-id=c_chk_pay]').innerText`)).includes('demo only'), 'payment sheet in English');
+  const spec = await b.evaluate(`document.querySelector('[data-id=c_chk_btn] button').textContent`);
+  console.log('  note: spec-authored text stays as written (schema has one string per prop):', spec);
+});

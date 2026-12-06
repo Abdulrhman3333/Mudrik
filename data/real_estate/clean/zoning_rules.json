@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "primary_source": "MOMAH, اشتراطات إنشاء المباني السكنية (2024), raw/docs/momah_residential_conditions_2024.pdf",
+    "secondary_source": "Riyadh Amanah villa audit form (نموذج تدقيق الوحدات السكنية), raw/docs/riyadh_villa_audit_form.pdf, undated",
+    "pages": "Printed page numbers; they equal the PDF page index in the MOMAH file.",
+    "how_read": "Numbers read from the rendered pages, not the PDF text layer (the text layer garbles Arabic digits, e.g. 60% comes out as 06%).",
+    "verified": "false on every rule until a second person checks it against the PDF and sets verified_by.",
+    "not_open_data": "The zoning of a specific plot (allowed use, floors for apartment buildings in that district, street width) is not open data. In v1 the user enters it.",
+    "conflict": "The Amanah form is stricter than MOMAH 2024 (villa ground coverage 60% vs 75%, height 12 m vs 14 m, neighbour setback 2 m vs 1.5 m). MOMAH 2024 is newer; confirm with the Amanah which one a permit uses today.",
+    "later": "Riyadh area-specific codes (e.g. Wadi Hanifa) are out of scope for v1."
+  },
+  "villa": {
+    "source": "MOMAH 2024, section 4-1 (الفلل السكنية)",
+    "max_floors": {"value": "ground + first + upper annex", "page": 17,
+                   "note": "Implied: the section only sets ratios for the ground floor, first floor and upper annex. Basement extra (p.17 item 10, p.27)."},
+    "coverage_pct": {"ground_incl_ground_annexes": 75, "first": 75, "upper_annex_pct_of_floor_below": 70, "page": 17},
+    "setbacks_m": {
+      "street_lt_30m": {"front": "street_width / 5, min 3", "side_and_rear_streets": "street_width / 5, min 2",
+                        "neighbours_and_footpaths": 1.5, "squares": 3, "page": 17},
+      "street_ge_30m": {"front_min": 6, "page": 17},
+      "upper_annex_from_streets": 1.5, "upper_annex_page": 18
+    },
+    "max_height_m": {"value": 14, "measured": "mid-pavement at the entrance to the upper annex roof", "page": 25},
+    "parking_rule": {"value": "1 space inside the plot if plot area <= 400 m2; 2 spaces if > 400 m2; +1 if the upper annex is a separate unit",
+                     "page": 21, "page_annex": 17},
+    "split_floors_into_units": {"value": "allowed with Amanah approval; frontage >= 12 m (detached) or >= 10 m (attached); 1 parking space per unit", "page": 21},
+    "basement": {"value": "allowed on the whole plot, one or more levels", "page": 27},
+    "verified": false,
+    "verified_by": null
+  },
+  "apartment_building": {
+    "source": "MOMAH 2024, section 4-2 (العمائر السكنية / السكنية التجارية) and 4-3 (السكنية الإدارية), same numbers",
+    "max_floors": {"value": null, "page": null,
+                   "note": "Not set in this document; it depends on the district plan and street. User enters it in v1."},
+    "coverage_pct": {"ground": 65, "first_and_typical": 75, "upper_annex_pct_of_floor_below": 70, "page": 21},
+    "setbacks_m": {"front": "street_width / 5, min 3", "side_and_rear_streets": "street_width / 5, min 2",
+                   "neighbours": {"more_than_5_floors": 3, "5_floors_or_less": 2}, "page": 21},
+    "max_height_m": {"value": null, "page": null, "note": "Not set in this document."},
+    "parking_rule": {"value": "1.5 spaces per apartment, rounded up; shops/offices 1 per 45 m2 (min 1 per shop)", "page": 21},
+    "basement": {"value": "allowed on the whole plot, one or more levels", "page": 27},
+    "verified": false,
+    "verified_by": null
+  },
+  "villa_riyadh_amanah_form": {
+    "source": "Riyadh Amanah villa audit form (older; conflicts with MOMAH 2024, see _meta.conflict)",
+    "coverage_pct": {"ground": 60, "first": 65, "ground_plus_ground_annex": 70, "upper_annex_pct_of_first": 50, "page": 1},
+    "setbacks_m": {"streets": "street_width / 5, max 6", "neighbours_min": 2, "front_on_squares": 4, "page": 1},
+    "max_height_m": {"value": 12, "page": 1},
+    "floor_clear_height_m": {"min": 2.7, "max": 3.5, "page": 1},
+    "parking_rule": {"value": "1 space inside the plot per villa / unit", "page": 2},
+    "split_floors_into_units": {"value": "street >= 12 m, frontage >= 20 m, plot >= 400 m2, 1 space per unit", "page": 2},
+    "verified": false,
+    "verified_by": null
+  }
+}
