@@ -2,7 +2,8 @@
 
 ``get_llm()`` raises ``LLMNotConfigured`` unless a provider is selected with ``MUDRIK_LLM_PROVIDER``
 and its credentials are present; callers must surface that explicitly, never fall back to invented
-output. Shipped adapter: ``anthropic`` (backend/services/llm_anthropic.py, key from the environment).
+output. Shipped adapters: ``anthropic`` (backend/services/llm_anthropic.py, key from the environment)
+and ``qwen`` (backend/services/llm_qwen.py, local Ollama by default or any OpenAI-compatible endpoint).
 Another adapter: subclass ``LLMService``, read its key from the environment (never from Git), then
 ``register_provider('<name>', factory)``.
 
@@ -60,3 +61,11 @@ def _anthropic() -> LLMService:
 
 
 register_provider('anthropic', _anthropic)
+
+
+def _qwen() -> LLMService:
+    from backend.services.llm_qwen import QwenLLM
+    return QwenLLM()
+
+
+register_provider('qwen', _qwen)
