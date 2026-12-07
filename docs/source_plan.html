@@ -180,6 +180,7 @@ footer{color:var(--muted);font-size:12px;margin-top:44px;text-align:center}
 </header>
 
 <div class="wrap">
+  <p><a href="demo_readiness.md">7 Dec readiness audit / تدقيق جاهزية العرض</a> — completion requires recorded acceptance evidence; interviews need owner verification.</p>
   <div class="hero">
     <h1 data-t="heroTitle"></h1>
     <p data-t="heroSub"></p>
@@ -794,8 +795,9 @@ let lang=store.get("mudrik_plan_lang","en");
 let filter="all";
 // Tasks merged into main with acceptance evidence (7 Dec 2026: #32, #38 to #40 and phase4-models merged).
 // Still open on purpose: 3.3 (needs a live LLM run), 5.1 (live provider), 5.3 (300-message set), phase 6, 7.1 to 7.4.
+// 7 Dec audit: 1.2 reopened because docs/interviews.md records 0/5 interviews.
 // A tick or untick in the browser overrides these.
-const REPO_DONE={"0.1":true,"0.2":true,"0.3":true,"0.4":true,"1.1":true,"1.2":true,"1.3":true,"2.1":true,"2.2":true,"2.3":true,"2.4":true,"2.5":true,"3.1":true,"3.2":true,"3.4":true,"3.5":true,"4.1":true,"4.2":true,"4.3":true,"4.4":true,"4.5":true,"4.6":true,"5.2":true,"5.4":true,"5.5":true};
+const REPO_DONE={"0.1":true,"0.2":true,"0.3":true,"0.4":true,"1.1":true,"1.3":true,"2.1":true,"2.2":true,"2.3":true,"2.4":true,"2.5":true,"3.1":true,"3.2":true,"3.4":true,"3.5":true,"4.1":true,"4.2":true,"4.3":true,"4.4":true,"4.5":true,"4.6":true,"5.2":true,"5.4":true,"5.5":true};
 let doneMap=Object.assign({},REPO_DONE,store.get("mudrik_done",{}));
 let names=store.get("mudrik_names",{});
 let start=store.get("mudrik_start","2026-12-05");

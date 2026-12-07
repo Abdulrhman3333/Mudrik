@@ -4,12 +4,12 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (merged #48: platform design shell and pages)_
+_Last updated: 7 Dec 2026 (demo readiness audit and OpenAI integration branch; acceptance pending)_
 
 ## Decisions needed
-- [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
+- [ ] **3.3 live acceptance.** User selected OpenAI for the demo; adapter added on the integration branch. Run the 10-case acceptance and 40-case replay with a privately configured key; report valid-spec rate, feature F1 and latency. Owner: Rawan + Omar.
 - [ ] **Approve the 3.3 design:** LLM writes a small extraction draft, backend builds the full App Spec deterministically (Rawan asked in #27). Owner: Omar.
-- [ ] **Teacher OK on using an LLM for intake and edits**, with trained models making the decisions (open question in the build spec). Owner: Omar.
+- [x] **Teacher OK on using an LLM for intake and edits:** confirmed by the user on 7 Dec; trained models and deterministic rules retain decision ownership.
 - [ ] **Dark mode text color** `#F2F2F2` is a default, not from the spec (#26). Owner: Rawan.
 - [ ] **"Open modal" action** needs a schema change (actions are only navigate, back, mock) (#29). Needs M1 approval.
 - [ ] **UI detector weights in Git:** `mudrik_data/models/ui_detector/weights.pt` is tracked although `AGENTS.md` says weights stay out of Git (raised in #32). Decide: keep it as an approved exception (write it in `AGENTS.md`) or move it to Drive. Owner: Omar.
@@ -40,6 +40,10 @@ _Last updated: 7 Dec 2026 (merged #48: platform design shell and pages)_
 - **Open:** 6.1, 6.2, 6.3, 7.2, 7.3, 7.4
 
 ## In progress
+- **Demo readiness integration:** `docs/demo_readiness.md` audits all 35 App Maker tasks and lists owner PR handoffs. OpenAI adapter and protocol tests added; live acceptance and public deployment remain open. Instructor API approval confirmed by user. Real estate excluded from this demo.
+- **Evidence conflict:** task 1.2 was ticked on the plan, but `docs/interviews.md` says 0/5 interviews. The default plan tick is reopened; Omar must supply the real evidence before completion is claimed.
+- **Environment:** local frontend dependencies differed from the lockfile (Next 15.5.12 vs 15.5.29); restored with npm ci for release checks. OpenAI/deployment credentials and classifier/style artifacts are not available to this process.
+
 - R2.15 (was R5.6) real estate edit messages: label addendum `docs/change_label_guide_real_estate.md` and build script are ready; **the ~300 messages must be written by people** (team and classmates) into `data/real_estate/change_requests_re/raw/<name>.csv`, then `08_change_requests_re.py build`, a second person fills `label_b`, then `kappa`. Open question in the guide: is "parking to the basement" `structural` or `feature` when the basement is new? Owner: Reham + Omar.
 - Real estate module plan: `docs/real_estate_plan.html` (switch to it from the App Maker plan header). Tasks renumbered into the same 8 phases (old R1 to R5 numbers map is on the page). Phase 2 is mostly done; phases 0, 1 and 3 to 7 are open. Decision taken: real estate lives in the same app, the same company dashboard and the same deployment as App Maker, with an App Maker | Real estate switch (R3.1, R6.1, R6.3). Build App Maker 6.2 and 6.3 with a `sector` field so this needs no rework.
 - For 9 Dec only the tasks tagged "9 Dec" on that page: R1.3, R2.12 review, R4.1 baseline valuation, R7.3 (done), R7.4 demo close.
@@ -49,6 +53,7 @@ _Last updated: 7 Dec 2026 (merged #48: platform design shell and pages)_
   - `backend/requirements.txt` is missing `numpy`, `scikit-learn` and `joblib`: the backend fails to start on a clean venv. Owner: Omar.
 
 ## Recently done
+- 7 Dec integration branch (not yet merged): added OpenAI Responses adapter and 22 mock protocol tests. Backend 469 passed/1 skipped; ML 58 passed/3 skipped; locked Next 15.5.29 build, typecheck, 2 frontend unit files and all 7 browser files passed; 100/100 reference edits passed under 3 s. Live model quality and phase 6 remain open. See `docs/demo_readiness.md`.
 - 7 Dec: R2.13 (was R5.4): `data/real_estate/clean/unit_sizes.csv`, typical rented unit area for all 189 Riyadh districts × 5 types from REGA rents (rent ÷ rent per m²). City medians: apartment 112 m², studio 40, floor 203, duplex 212, villa 300. 667 of 945 rows have a district value, the rest fall back to the city median (`source = city`). MOJ 2023 labelled apartments are about 1.2× larger and do not rank districts the same way; noted in the data card. #43.
 - 7 Dec: R2.14 (was R5.5): `data/real_estate/clean/dev_assumptions.json`, 15 development cost and timing items with source, date and confidence. Official: RETT 5% (ZATCA, law in force 10 Apr 2025), building permit 3 SAR/m² in Riyadh (MOMAH fee regulation), brokerage 2.5% (REGA), white land fee up to 10% on plots or owners with 5,000 m² or more (MOMAH), off-plan escrow rules and 5% reservation cap (REGA). 5 items left `null` for the interviews. #44.
 - 7 Dec: merged #38 (R5.1, now R2.11: real estate review fixes), #39 (R5.2, now R7.3: slide charts), #40 (R5.3, now R2.12: real estate gold scenarios), #32 (phase 5 wiring: slots, dependencies, feasibility, change router, impact card, screenshot themes) and the `phase4-models` branch (4.2 palette and style clusters, 4.3 requirement classifier with XLM-R comparison, 4.5 effort estimator with the catalog fallback decision, 4.6 recommender). After merging all five: backend + ml tests 505 passed, 4 skipped. Ticked on the plan page: 3.1, 3.2, 3.4, 3.5, 4.2, 4.3, 4.5, 4.6, 5.2, 5.5.
