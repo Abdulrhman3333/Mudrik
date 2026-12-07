@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (merged #48: platform design shell and pages)_
+_Last updated: 7 Dec 2026 (6.3 part 1: one-command run scripts, backend requirements fixed)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -16,7 +16,7 @@ _Last updated: 7 Dec 2026 (merged #48: platform design shell and pages)_
 
 ## Blockers
 - [ ] **3.3 live acceptance** needs a running model: either `ollama pull qwen3:8b` locally (free) or an Anthropic key with a spending limit. Then the 10 gold scenarios must produce valid specs. 5.1 and 7.1 wait on the same run.
-- [ ] **Change classifier not loadable in the backend:** `models/change_clf/model.joblib` is on Drive, not in Git, and `joblib` is missing from `backend/requirements.txt`. Until both are fixed, unselected edit messages answer "classifier not available" (4.4 to 3.4 routing). Owner: Omar.
+- [ ] **Change classifier not loadable in the backend:** `models/change_clf/model.joblib` is on Drive, not in Git (`joblib` is now in `backend/requirements.txt`). Until the model is available, unselected edit messages answer "classifier not available" (4.4 to 3.4 routing). Owner: Omar.
 - [ ] **5.3 acceptance needs the 300-message routing set.** Only 240 held-out rows exist; #32 routed 211 of 240 (87.9%) with a reproduced classifier, and no feature message reached the direct patch path. Owner: Reham (data) + Abdulrhman.
 
 ## Follow-ups from merged PRs
@@ -46,9 +46,9 @@ _Last updated: 7 Dec 2026 (merged #48: platform design shell and pages)_
 - **Platform design (Rawan, #48, merged 7 Dec):** shared identity, collapsible sidebar, landing, inner pages (projects, preview, editor, versions, settings), and UI-only pages for proposal (6.1), company dashboard (6.2) and login (visual only, no accounts). Editor and AI chat are in Arabic and English. Open items below.
   - Proposal and company pages read real data (spec, `GET /sessions/{id}/scope`, versions). Submit, lock, withdraw, the inbox and the decisions stay disabled until 6.1 and 6.2 add their endpoints. Owner of 6.1/6.2: Omar.
   - `ImpactCard` and `ReferenceUpload` (teammates' components) are still English; translating them needs their owners.
-  - `backend/requirements.txt` is missing `numpy`, `scikit-learn` and `joblib`: the backend fails to start on a clean venv. Owner: Omar.
 
 ## Recently done
+- 7 Dec: 6.3 part 1 (Omar): `start.bat` (Windows) and `scripts/run_local.sh` take a fresh clone to a running app in one command (venv, requirements, `npm ci`, `next build`, both servers, browser). `backend/requirements.txt` now pins `numpy`, `scikit-learn` and `joblib` (same pins as `ml/requirements.txt`); a clean venv imports `backend.main` again.
 - 7 Dec: R2.13 (was R5.4): `data/real_estate/clean/unit_sizes.csv`, typical rented unit area for all 189 Riyadh districts × 5 types from REGA rents (rent ÷ rent per m²). City medians: apartment 112 m², studio 40, floor 203, duplex 212, villa 300. 667 of 945 rows have a district value, the rest fall back to the city median (`source = city`). MOJ 2023 labelled apartments are about 1.2× larger and do not rank districts the same way; noted in the data card. #43.
 - 7 Dec: R2.14 (was R5.5): `data/real_estate/clean/dev_assumptions.json`, 15 development cost and timing items with source, date and confidence. Official: RETT 5% (ZATCA, law in force 10 Apr 2025), building permit 3 SAR/m² in Riyadh (MOMAH fee regulation), brokerage 2.5% (REGA), white land fee up to 10% on plots or owners with 5,000 m² or more (MOMAH), off-plan escrow rules and 5% reservation cap (REGA). 5 items left `null` for the interviews. #44.
 - 7 Dec: merged #38 (R5.1, now R2.11: real estate review fixes), #39 (R5.2, now R7.3: slide charts), #40 (R5.3, now R2.12: real estate gold scenarios), #32 (phase 5 wiring: slots, dependencies, feasibility, change router, impact card, screenshot themes) and the `phase4-models` branch (4.2 palette and style clusters, 4.3 requirement classifier with XLM-R comparison, 4.5 effort estimator with the catalog fallback decision, 4.6 recommender). After merging all five: backend + ml tests 505 passed, 4 skipped. Ticked on the plan page: 3.1, 3.2, 3.4, 3.5, 4.2, 4.3, 4.5, 4.6, 5.2, 5.5.

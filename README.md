@@ -25,7 +25,16 @@ Their real alternative today is a free Figma mockup plus WhatsApp. Mudrik beats 
 - `data/` small starter templates and dataset guides; store real data outside Git.
 - `models/` artifact instructions only; `docs/` member briefs and project deliverables.
 
-## Local quick start (fixture mode)
+## Run it (one command)
+Needs Python 3.10+ (3.11 recommended) and Node 20+ (22 recommended), and internet the first time.
+```bash
+git clone https://github.com/oShuail/Mudrik.git && cd Mudrik
+start.bat                      # Windows (or double-click it)
+bash scripts/run_local.sh      # macOS / Linux
+```
+It creates `.venv`, installs `backend/requirements.txt`, runs `npm ci` and `next build`, starts the API on http://localhost:8000 and the app on http://localhost:3000, and opens the browser. Add `-Dev` (Windows) or `--dev` for hot reload, `-SkipInstall` / `--skip-install` to reuse installed packages. Data lives in memory: restarting the API clears every project.
+
+## Local quick start, step by step (fixture mode)
 Requires Python 3.11 and Node 22, or Docker Compose. From the repo root:
 ```bash
 python -m venv .venv
