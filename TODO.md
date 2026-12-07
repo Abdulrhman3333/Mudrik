@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (merged R2.13 to R2.16: unit sizes, development assumptions, edit-message guide, zoning checklist)_
+_Last updated: 7 Dec 2026 (merged #48: platform design shell and pages)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -43,6 +43,10 @@ _Last updated: 7 Dec 2026 (merged R2.13 to R2.16: unit sizes, development assump
 - R2.15 (was R5.6) real estate edit messages: label addendum `docs/change_label_guide_real_estate.md` and build script are ready; **the ~300 messages must be written by people** (team and classmates) into `data/real_estate/change_requests_re/raw/<name>.csv`, then `08_change_requests_re.py build`, a second person fills `label_b`, then `kappa`. Open question in the guide: is "parking to the basement" `structural` or `feature` when the basement is new? Owner: Reham + Omar.
 - Real estate module plan: `docs/real_estate_plan.html` (switch to it from the App Maker plan header). Tasks renumbered into the same 8 phases (old R1 to R5 numbers map is on the page). Phase 2 is mostly done; phases 0, 1 and 3 to 7 are open. Decision taken: real estate lives in the same app, the same company dashboard and the same deployment as App Maker, with an App Maker | Real estate switch (R3.1, R6.1, R6.3). Build App Maker 6.2 and 6.3 with a `sector` field so this needs no rework.
 - For 9 Dec only the tasks tagged "9 Dec" on that page: R1.3, R2.12 review, R4.1 baseline valuation, R7.3 (done), R7.4 demo close.
+- **Platform design (Rawan, #48, merged 7 Dec):** shared identity, collapsible sidebar, landing, inner pages (projects, preview, editor, versions, settings), and UI-only pages for proposal (6.1), company dashboard (6.2) and login (visual only, no accounts). Editor and AI chat are in Arabic and English. Open items below.
+  - Proposal and company pages read real data (spec, `GET /sessions/{id}/scope`, versions). Submit, lock, withdraw, the inbox and the decisions stay disabled until 6.1 and 6.2 add their endpoints. Owner of 6.1/6.2: Omar.
+  - `ImpactCard` and `ReferenceUpload` (teammates' components) are still English; translating them needs their owners.
+  - `backend/requirements.txt` is missing `numpy`, `scikit-learn` and `joblib`: the backend fails to start on a clean venv. Owner: Omar.
 
 ## Recently done
 - 7 Dec: R2.13 (was R5.4): `data/real_estate/clean/unit_sizes.csv`, typical rented unit area for all 189 Riyadh districts × 5 types from REGA rents (rent ÷ rent per m²). City medians: apartment 112 m², studio 40, floor 203, duplex 212, villa 300. 667 of 945 rows have a district value, the rest fall back to the city median (`source = city`). MOJ 2023 labelled apartments are about 1.2× larger and do not rank districts the same way; noted in the data card. #43.
