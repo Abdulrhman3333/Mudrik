@@ -5,7 +5,7 @@
 import {useEffect, useState, type ReactNode} from 'react';
 import Icon from './Icon';
 import Logo from './Logo';
-import {isStudio, loginUrl, signOut, useUser} from '../../lib/auth';
+import {isMudrik, isStudio, loginUrl, signOut, useUser} from '../../lib/auth';
 import {ShellLangContext, usePlatformLang} from '../../lib/usePlatformLang';
 import type {PlatformText} from '../../lib/platformText';
 
@@ -21,6 +21,7 @@ const CLIENT_NAV: {key: NavKey; icon: string; href: string | null}[] = [
   {key: 'proposal', icon: 'doc', href: '/proposal'},
 ];
 const STUDIO_NAV: typeof CLIENT_NAV = [{key: 'company', icon: 'dashboard', href: '/company'}];
+const MUDRIK_NAV: typeof CLIENT_NAV = [{key: 'admin', icon: 'gauge', href: '/admin'}];
 const STUDIO_HIDDEN = new Set<NavKey>(['projects', 'chat', 'preview', 'editor', 'versions', 'proposal']);
 const FOOT_NAV: typeof CLIENT_NAV = [{key: 'settings', icon: 'settings', href: '/settings'}];
 
@@ -28,7 +29,7 @@ export const COLLAPSE_KEY_NAME = 'mudrik.platform.sidebar';
 
 /** ``requires``: who may see the page. Without the right account the page shows a sign-in prompt
  * instead (the API refuses the data anyway: this is only so nobody sees a broken page). */
-export default function AppShell({active, requires, children}: {active: NavKey; requires?: 'client' | 'studio'; children: ReactNode}) {
+export default function AppShell({active, requires, children}: {active: NavKey; requires?: 'client' | 'studio' | 'mudrik'; children: ReactNode}) {
   const shellLang = usePlatformLang();
   const {lang, dir, t, a, toggle} = shellLang;
   const {user, ready} = useUser();
@@ -36,8 +37,9 @@ export default function AppShell({active, requires, children}: {active: NavKey; 
   useEffect(() => { setHere(window.location.pathname + window.location.search); }, []);
   const gate = !ready ? 'wait'
     : requires && !user ? 'signin'
+    : requires === 'mudrik' && !isMudrik(user) ? 'mudrik'
     : requires === 'studio' && !isStudio(user) ? 'studio'
-    : requires === 'client' && isStudio(user) ? 'client' : null;
+    : requires === 'client' && (isStudio(user) || isMudrik(user)) ? 'client' : null;
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
 
@@ -89,8 +91,9 @@ export default function AppShell({active, requires, children}: {active: NavKey; 
           </button>
         </div>
         <nav className="mk-nav">
-          <ul>{CLIENT_NAV.filter(n => !(isStudio(user) && STUDIO_HIDDEN.has(n.key))).map(item)}</ul>
+          <ul>{CLIENT_NAV.filter(n => !((isStudio(user) || isMudrik(user)) && STUDIO_HIDDEN.has(n.key))).map(item)}</ul>
           {(!user || isStudio(user)) && <><p className="mk-nav-group">{t.companyGroup}</p><ul>{STUDIO_NAV.map(item)}</ul></>}
+          {isMudrik(user) && <><p className="mk-nav-group">{t.mudrikGroup}</p><ul>{MUDRIK_NAV.map(item)}</ul></>}
           <ul className="mk-nav-foot">{FOOT_NAV.map(item)}</ul>
         </nav>
         {user ? (
@@ -129,10 +132,10 @@ export default function AppShell({active, requires, children}: {active: NavKey; 
               <div className="mk-page mk-page-narrow">
                 <section className="mk-card mk-empty" data-gate={gate}>
                   <span className="mk-feature-icon"><Icon name="user" size={24} /></span>
-                  <h2>{gate === 'signin' ? a.needSignIn : gate === 'studio' ? a.studioOnly : a.clientOnly}</h2>
-                  <p>{gate === 'signin' ? a.needSignInBody : gate === 'studio' ? a.studioOnlyBody : a.clientOnlyBody}</p>
+                  <h2>{gate === 'signin' ? a.needSignIn : gate === 'studio' ? a.studioOnly : gate === 'mudrik' ? a.mudrikOnly : a.clientOnly}</h2>
+                  <p>{gate === 'signin' ? a.needSignInBody : gate === 'studio' ? a.studioOnlyBody : gate === 'mudrik' ? a.mudrikOnlyBody : a.clientOnlyBody}</p>
                   <div className="mk-empty-actions">
-                    {gate === 'client' ? <a className="mk-btn mk-btn-primary mk-btn-sm" href="/company">{a.goCompany}</a> : (
+                    {gate === 'client' ? <a className="mk-btn mk-btn-primary mk-btn-sm" href={isMudrik(user) ? '/admin' : '/company'}>{isMudrik(user) ? t.nav.admin : a.goCompany}</a> : (
                       <>
                         <a className="mk-btn mk-btn-primary mk-btn-sm" href={loginUrl(here)}>{a.signIn}</a>
                         {gate === 'signin' && requires === 'client' && <a className="mk-btn mk-btn-ghost mk-btn-sm" href={`/signup?next=${encodeURIComponent(here)}`}>{a.signUp}</a>}

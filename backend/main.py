@@ -21,7 +21,7 @@ from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, 
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.api_models import (DecisionIn, ExpectedVersion, IntakeIn, LoginIn, MessageView, PastProjectIn, PatchIn,
+from backend.api_models import (AdminIn, CompanyApplyIn, CompanyDecisionIn, ContextIn, DecisionIn, ExpectedVersion, IntakeIn, LoginIn, MessageView, PastProjectIn, PatchIn,
                                 ProfileIn, ProposalDecision, RatesIn, SessionView, SignupIn, SubmitIn, VersionInfo,
                                 VersionList)
 from backend.db.schema import make_engine
@@ -30,7 +30,7 @@ from backend.repository import SqlRepository, UnknownSession, UnknownVersion, Ve
 from backend.schemas import AppSpec, MessageIn, SessionOut
 from backend.rules.impact import scope_options, scope_report
 from backend.services.auth import AccountError, Accounts, AuthError, Forbidden, Principal
-from backend.services.company import CatalogImportError, CompanyStore, UnknownCompany
+from backend.services.company import CatalogImportError, CompanyStore, UnknownCompany, context_text
 from backend.services.export import export_proposal
 from backend.services.proposals import (DecisionInvalid, NotReviewed, SubmissionStore, UnknownSubmission,
                                         client_view)
@@ -131,6 +131,13 @@ def studio(authorization: str | None = Header(default=None)) -> Principal:
     return who
 
 
+def mudrik_admin(authorization: str | None = Header(default=None)) -> Principal:
+    who = accounts.verify(authorization)
+    if not who.is_mudrik:
+        raise Forbidden('Only Mudrik admins')
+    return who
+
+
 def studio_admin(who: Principal = Depends(studio)) -> Principal:
     if who.role != 'admin':
         raise Forbidden('Only the studio admin can change the studio setup')
@@ -177,7 +184,8 @@ def me(authorization: str | None = Header(default=None)):
 def _user(who: Principal) -> dict:
     out = {'id': who.user_id, 'email': who.email, 'name': who.name, 'role': who.role, 'company_id': who.company_id}
     if who.company_id:
-        out['studio'] = companies.get(who.company_id)['name']
+        c = companies.get(who.company_id)
+        out['studio'], out['studio_status'] = c['name'], c['status']
     return out
 
 
@@ -189,8 +197,29 @@ def list_studios():
 
 @app.get('/studios/{slug}')
 def get_studio(slug: str):
-    c = companies.by_slug(slug)
-    return {'slug': c['slug'], 'name': c['name'], 'sectors': c['sectors']}
+    c = companies.by_slug(slug, open_only=True)
+    return {'slug': c['slug'], 'name': c['name'], 'sector': c['sector'], 'summary': c['context']['summary']}
+
+
+# ---- a company applies; it waits for a Mudrik admin --------------------------------------------------
+@app.post('/companies/apply', status_code=201)
+def apply_company(body: CompanyApplyIn):
+    """A company applies with its first admin account. It can sign in and set itself up at once, and
+    clients see it only after a Mudrik admin accepts it."""
+    try:
+        cid = companies.create_company(body.company_name, body.slug, body.sector, status='pending', application={
+            'admin_name': body.admin_name, 'admin_email': body.admin_email.strip().lower(), 'phone': body.phone,
+            'website': body.website, 'commercial_registration': body.commercial_registration,
+            'description': body.description})
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    try:
+        accounts.create_user(body.admin_email, body.password, 'admin', body.admin_name, company_id=cid)
+    except AccountError:
+        companies.delete_unused(cid)
+        raise
+    token, who = accounts.login(body.admin_email, body.password)
+    return {'token': token, 'user': _user(who)}
 
 
 # ---- client projects -------------------------------------------------------------------------------
@@ -207,7 +236,7 @@ def my_sessions(who: Principal = Depends(client)):
 
 
 def _studio_id(slug: str) -> str:
-    return companies.by_slug(slug)['id']
+    return companies.by_slug(slug, open_only=True)['id']
 
 
 @app.post('/sessions', response_model=SessionOut, status_code=201)
@@ -216,7 +245,7 @@ def create_session(body: IntakeIn | None = None, who: Principal = Depends(client
     real projects start from the chat."""
     if os.getenv('MUDRIK_ENABLE_FIXTURE') != '1':
         raise HTTPException(404, 'Not found')
-    company_id = _studio_id(body.studio) if body else (companies.ids() or [None])[0]
+    company_id = _studio_id(body.studio) if body else next((c for c in companies.ids() if companies.is_open(companies.get(c))), None)
     s = repo.create(load_fixture_spec(), mode='fixture', client_id=who.user_id, company_id=company_id)
     return SessionOut(id=s['id'], state=s['state'].value, spec=s['versions'][-1]['spec'], mode='fixture')
 
@@ -371,9 +400,23 @@ def export_my_submission(sid: str, _: Principal = Depends(owned)):
 @app.get('/company/profile')
 def company_profile(who: Principal = Depends(studio)):
     c = companies.get(who.company_id)
-    return {'id': c['id'], 'slug': c['slug'], 'name': c['name'], 'sectors': c['sectors'], 'profile': c['profile'],
+    return {'id': c['id'], 'slug': c['slug'], 'name': c['name'], 'sector': c['sector'], 'status': c['status'],
+            'review': c['review'], 'context': c['context'], 'profile': c['profile'],
             'catalog_source': c['catalog_source'], 'catalog_count': len(c['catalog']), 'rates': c['rates'],
             'past_projects': c['past_projects'], 'reviewer': who.email, 'role': who.role}
+
+
+@app.get('/company/context')
+def company_context(who: Principal = Depends(studio)):
+    return companies.get(who.company_id)['context']
+
+
+@app.post('/company/context')
+def update_company_context(body: ContextIn, who: Principal = Depends(studio_admin)):
+    try:
+        return companies.set_context(who.company_id, body.model_dump())
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 @app.get('/company/catalog')
@@ -443,3 +486,63 @@ def export_submission(sub_id: str, who: Principal = Depends(studio)):
     sub = submissions.get(who.company_id, sub_id)
     return JSONResponse(export_proposal(sub, 'company'),
                         headers={'Content-Disposition': f'attachment; filename="mudrik-submission-{sub_id[:8]}.json"'})
+
+
+# ---- Mudrik admin dashboard ------------------------------------------------------------------------
+@app.get('/admin/overview')
+def admin_overview(_: Principal = Depends(mudrik_admin)):
+    from sqlalchemy import func, select
+    from backend.db import schema as db
+    with engine.connect() as conn:
+        count = lambda q: conn.execute(q).scalar() or 0  # noqa: E731
+        clients = count(select(func.count()).select_from(db.users).where(db.users.c.role == 'client'))
+        projects = count(select(func.count()).select_from(db.sessions))
+        sent = count(select(func.count()).select_from(db.submissions))
+    by_status = {s: 0 for s in ('pending', 'approved', 'rejected')}
+    for c in companies.list_all():
+        by_status[c['status']] = by_status.get(c['status'], 0) + 1
+    return {'companies': by_status, 'clients': clients, 'projects': projects, 'submissions': sent}
+
+
+@app.get('/admin/companies')
+def admin_companies(status: Literal['pending', 'approved', 'rejected'] | None = None,
+                    _: Principal = Depends(mudrik_admin)):
+    return companies.list_all(status)
+
+
+@app.get('/admin/companies/{company_id}')
+def admin_company(company_id: str, _: Principal = Depends(mudrik_admin)):
+    c = companies.get(company_id)
+    return {**{k: c[k] for k in ('id', 'slug', 'name', 'sector', 'status', 'created_at', 'review', 'application',
+                                  'context', 'catalog_source', 'rates', 'profile')},
+            'catalog': c['catalog'], 'past_projects': c['past_projects'], 'context_text': context_text(c),
+            'users': accounts.list_users(company_id=company_id)}
+
+
+@app.post('/admin/companies/{company_id}/decision')
+def admin_decide(company_id: str, body: CompanyDecisionIn, who: Principal = Depends(mudrik_admin)):
+    try:
+        c = companies.decide(company_id, body.decision, body.reason, who.email)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {'id': c['id'], 'status': c['status'], 'review': c['review']}
+
+
+@app.post('/admin/companies/{company_id}/context')
+def admin_context(company_id: str, body: ContextIn, _: Principal = Depends(mudrik_admin)):
+    companies.get(company_id)
+    try:
+        return companies.set_context(company_id, body.model_dump())
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get('/admin/admins')
+def admin_list(_: Principal = Depends(mudrik_admin)):
+    return accounts.list_users(role='mudrik_admin')
+
+
+@app.post('/admin/admins', status_code=201)
+def admin_add(body: AdminIn, _: Principal = Depends(mudrik_admin)):
+    who = accounts.create_user(body.email, body.password, 'mudrik_admin', body.name)
+    return {'id': who.user_id, 'email': who.email, 'name': who.name, 'role': who.role}

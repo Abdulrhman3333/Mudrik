@@ -93,6 +93,8 @@ class SubmissionStore:
             if company_id is None:
                 raise TransitionError('This project has no studio to send it to')
             company = self.companies.get(company_id)
+            if not self.companies.is_open(company):
+                raise TransitionError('This studio is not accepting proposals right now')
             session = self.repo.get(sid)
             if session['state'] not in (State.EDITING, State.READY):
                 raise TransitionError(f"{session['state'].value} cannot be submitted")
@@ -106,7 +108,7 @@ class SubmissionStore:
             scope = scope_report(spec, catalog)
             catalog_ids = [f['catalog_id'] for f in spec['features'] if f['catalog_id'] and f['status'] != 'excluded']
             sub = {
-                'id': str(uuid4()), 'session_id': sid, 'company_id': company_id, 'sector': company['sectors'][0],
+                'id': str(uuid4()), 'session_id': sid, 'company_id': company_id, 'sector': company['sector'],
                 'version': expected_version, 'spec': spec, 'scope': scope,
                 'history': [{k: v for k, v in e.items() if k != 'spec'} for e in self.repo.list_versions(sid)],
                 'similar_projects': similar_projects(catalog_ids, company['past_projects']),

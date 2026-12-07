@@ -1,14 +1,16 @@
-"""Create "Mudrik Dev Studio": the team's development studio for testing the platform, focused on
-marketplaces, with Apple Pay and Saudi government integrations. All numbers are the team's own
-estimates for testing (labelled in the catalog notes), not a real company's prices.
+"""Create or refresh "Mudrik Dev Studio": the team's development company for testing Mudrik. It
+builds complete coffee-shop and restaurant ordering apps (like Starbucks) from zero, with Apple Pay and
+Saudi government integrations, and says in its AI context what it does not build. All hours and past
+projects are the team's own estimates for testing (labelled), not a real company's prices.
 
-Run once from the repo root (uses DATABASE_URL from .env, like the API):
+Run from the repo root (uses DATABASE_URL from .env, like the API). Safe to run again: it updates the
+catalog, context and past projects in place and keeps everything else.
 
     python -m scripts.seed_dev_studio
 
-Fixed test sign-in (team use only; change it or delete the studio before a public deployment):
+Fixed test sign-in (team use only; change it or delete the company before a public deployment):
     email dev@mudrik.studio   password MudrikDev2026
-Client link afterwards: /start/mudrik-dev
+Client link: /start/mudrik-dev
 """
 from __future__ import annotations
 
@@ -52,64 +54,69 @@ def row(id, name, category, hmin, hmax, description, platforms=ALL, requires=(),
 
 
 ADDITIONS = [
-    # ---- marketplace (multi-vendor) -----------------------------------------------------------------
-    row('vendor_onboarding', 'Seller sign-up and onboarding', 'listings', 24, 40,
-        'Sellers register, add store name, logo, bank IBAN and documents', requires=['user_profile']),
-    row('vendor_verification_cr', 'Seller verification (commercial registration)', 'listings', 24, 48,
-        'Check the seller\'s CR number through Wathq', requires=['vendor_onboarding', 'wathq_cr_lookup']),
-    row('vendor_dashboard', 'Seller dashboard', 'listings', 60, 110,
-        'Sellers manage products, orders, stock and earnings (web)', platforms=['web'], requires=['vendor_onboarding']),
-    row('vendor_storefront', 'Seller store page', 'listings', 16, 30,
-        'Public page per seller with products, rating and policies', requires=['vendor_onboarding', 'listing_feed']),
-    row('inventory_management', 'Stock and variants', 'listings', 24, 44,
-        'Quantities, sizes and colours per product; out-of-stock handling', requires=['vendor_dashboard']),
-    row('marketplace_cart', 'Multi-seller cart', 'listings', 24, 40,
-        'One cart with items from several sellers, split into one order per seller', requires=['listing_detail']),
-    row('split_payments', 'Split payments to sellers', 'listings', 40, 70,
-        'Customer pays once; the platform splits the amount per seller', requires=['marketplace_cart', 'mada_payment'],
-        status='needs_provider_setup', notes='Needs a PSP with marketplace split support (for example Tap or HyperPay)'),
-    row('commission_engine', 'Platform commission', 'listings', 20, 36,
-        'Commission per category or seller, deducted before payout', requires=['split_payments']),
-    row('seller_payouts', 'Seller payouts', 'listings', 24, 44,
-        'Weekly or on-demand payouts to the seller\'s IBAN with statements', requires=['commission_engine'],
-        status='needs_provider_setup', notes='Bank transfer through the PSP; settlement terms come from the client'),
-    row('escrow_hold', 'Hold payment until delivery', 'listings', 24, 40,
-        'Money is released to the seller only after the buyer confirms delivery', requires=['split_payments']),
-    row('offers_bidding', 'Make an offer / bidding', 'listings', 30, 56,
-        'Buyers send offers; sellers accept, counter or decline', requires=['listing_detail', 'in_app_chat'],
-        variant_group='pricing_mode'),
-    row('auction_listings', 'Timed auctions', 'listings', 50, 90,
-        'Listings with a closing time and live highest bid', requires=['listing_detail', 'push_notifications'],
-        variant_group='pricing_mode'),
-    row('shipping_integration', 'Shipping companies', 'listings', 30, 56,
-        'Create shipments and track them with SMSA, Aramex or SPL', requires=['marketplace_cart'],
-        status='needs_provider_setup', notes='Needs the client\'s carrier accounts'),
-    row('returns_disputes', 'Returns and disputes', 'listings', 30, 54,
-        'Buyer opens a return or dispute; admin decides; refund through the PSP', requires=['marketplace_cart']),
-    row('seller_ratings', 'Seller ratings', 'listings', 12, 22,
-        'Buyers rate the seller after delivery', requires=['ratings_reviews', 'vendor_storefront']),
-    row('wishlist_follow_store', 'Wishlist and follow a store', 'listings', 10, 18,
-        'Save products and follow sellers for new items', requires=['favorites']),
-    row('marketplace_admin', 'Marketplace admin panel', 'listings', 60, 110,
-        'Approve sellers, moderate listings, manage commissions, disputes and reports', platforms=['web'],
+    # ---- coffee shop / restaurant ordering, the Starbucks-style app ---------------------------------
+    row('drink_customization', 'Drink customization', 'ordering', 20, 36,
+        'Size, milk, shots, syrups, temperature and notes per drink, each with its price', requires=['product_detail']),
+    row('saved_favorite_orders', 'Saved favorite drinks', 'ordering', 10, 18,
+        'Save a customized drink and reorder it in one tap', requires=['drink_customization', 'favorites']),
+    row('branch_locator', 'Branch finder', 'ordering', 14, 26,
+        'Nearest branches on a map with hours, distance and busy level', requires=['google_maps_view', 'multi_branch']),
+    row('order_ahead_time', 'Order ahead for a pickup time', 'ordering', 14, 24,
+        'Choose a pickup time; the branch starts the order at the right moment', requires=['checkout_pickup']),
+    row('curbside_drive_thru', 'Curbside and drive-thru pickup', 'ordering', 16, 30,
+        'Customer says "I am here" with car details; staff brings the order out', requires=['checkout_pickup']),
+    row('order_ready_alerts', 'Order ready notifications', 'ordering', 8, 14,
+        'Push when the order is accepted, being prepared and ready', requires=['push_notifications', 'order_tracking_status']),
+    row('dine_in_qr', 'Order from the table (QR)', 'ordering', 20, 36,
+        'Scan a table QR code, order and pay without the counter', requires=['cart']),
+    row('wallet_topup', 'App wallet and top-up', 'ordering', 30, 56,
+        'Load balance with mada or Apple Pay and pay from the wallet (like a coffee card)', requires=['mada_payment']),
+    row('gift_cards', 'Digital gift cards', 'ordering', 24, 44,
+        'Buy and send a gift card to a friend by phone number', requires=['wallet_topup']),
+    row('loyalty_tiers', 'Loyalty tiers and rewards', 'ordering', 30, 56,
+        'Stars per riyal, tiers, free-drink rewards and birthday reward', requires=['loyalty_points_basic']),
+    row('apple_wallet_pass', 'Apple Wallet loyalty card', 'ordering', 12, 24,
+        'The loyalty card in Apple Wallet with the current balance', platforms=['ios'], requires=['loyalty_points_basic']),
+    row('coffee_subscription', 'Coffee subscription', 'ordering', 30, 56,
+        'Monthly plan (for example one drink a day) with auto-renewal', requires=['mada_payment']),
+    row('nutrition_allergens', 'Nutrition and allergens', 'ordering', 8, 16,
+        'Calories, caffeine and allergens per item, updated by size and milk', requires=['product_detail']),
+    row('store_hours_closures', 'Branch hours and item availability', 'ordering', 12, 22,
+        'Opening hours, temporary closures and sold-out items per branch', requires=['multi_branch']),
+    row('pos_integration_foodics', 'POS integration (Foodics)', 'ordering', 40, 80,
+        'Orders go straight into the branch POS; menu and prices sync from it', requires=['cart'],
+        status='needs_provider_setup', notes='Needs the client\'s Foodics account and API access'),
+    row('delivery_aggregators', 'Delivery apps (HungerStation, Jahez, ToYou)', 'ordering', 30, 60,
+        'Receive or dispatch delivery orders through aggregator partners', requires=['checkout_delivery'],
+        status='needs_provider_setup', notes='Needs partner agreements; each aggregator is integrated separately'),
+    row('staff_order_dashboard', 'Branch staff dashboard', 'ordering', 30, 56,
+        'Tablet screen for baristas: new orders, prepare, ready, handed over', platforms=['web'],
+        requires=['kitchen_display']),
+    row('menu_management', 'Menu and offers management', 'ordering', 30, 56,
+        'Owner edits items, prices, photos, options and offers per branch without a developer', platforms=['web'],
         requires=['admin_dashboard_basic']),
+    row('sales_reports', 'Sales reports per branch', 'ordering', 20, 40,
+        'Daily sales, top items, peak hours and loyalty use per branch', platforms=['web'],
+        requires=['analytics_basic']),
+    row('digital_receipts', 'Digital receipts with VAT', 'ordering', 10, 20,
+        'Receipt in the app and by email, showing 15% VAT', requires=['order_history']),
     row('bnpl_tabby_tamara', 'Buy now, pay later (Tabby / Tamara)', 'shared', 20, 36,
-        'Instalment checkout with Tabby or Tamara', requires=['mada_payment'], status='needs_provider_setup',
-        notes='Needs the client\'s merchant account with the provider'),
+        'Instalment checkout with Tabby or Tamara for larger orders', requires=['mada_payment'],
+        status='needs_provider_setup', notes='Needs the client\'s merchant account with the provider'),
     # ---- Saudi government integrations ------------------------------------------------------------
-    row('wathq_cr_lookup', 'Commercial registration lookup (Wathq)', 'shared', 16, 30,
-        'Fetch company details from the CR number', status='needs_provider_setup',
-        notes='Needs a Wathq API subscription'),
     row('national_address', 'National Address (SPL)', 'shared', 12, 24,
-        'Pick and validate a Saudi National Address', requires=['location_picker'], status='needs_provider_setup',
-        notes='Needs an SPL National Address API key'),
+        'Pick and validate a Saudi National Address for delivery', requires=['location_picker'],
+        status='needs_provider_setup', notes='Needs an SPL National Address API key'),
+    row('wathq_cr_lookup', 'Commercial registration lookup (Wathq)', 'shared', 16, 30,
+        'Fetch company details from a CR number (for business customers)', status='needs_provider_setup',
+        notes='Needs a Wathq API subscription'),
     row('zatca_einvoice', 'ZATCA e-invoicing (Fatoora)', 'shared', 40, 80,
         'Phase 2 compliant invoices with QR code, reported to ZATCA', status='needs_provider_setup',
         notes='Needs the client\'s ZATCA onboarding (CSID)'),
     row('sadad_payment', 'SADAD bill payment', 'shared', 24, 44,
         'Issue SADAD bills for government-style payments', status='needs_provider_setup',
         notes='Needs a biller account through a bank'),
-    row('absher_style_services', 'Government e-services flow', 'shared', 60, 120,
+    row('gov_service_requests', 'Government e-services flow', 'shared', 60, 120,
         'Request, track and receive a service: forms, attachments, status steps and notifications',
         requires=['nafath_verification', 'push_notifications']),
     row('gov_e_signature', 'Electronic signature', 'shared', 24, 48,
@@ -121,61 +128,102 @@ ADDITIONS = [
         'Consent screens, privacy notice and data export or delete requests (Saudi PDPL)'),
 ]
 
+CONTEXT = {
+    'summary': ('Mudrik Dev Studio builds complete customer apps for coffee shops and restaurants from zero, like '
+                'the Starbucks app: menu with drink customization, order ahead for pickup, curbside or delivery, '
+                'Apple Pay, mada and STC Pay, wallet and gift cards, loyalty tiers, and the branch staff and owner '
+                'dashboards behind them. iOS, Android and a web admin, Arabic first with English. We also build '
+                'Saudi government-style service apps with Nafath sign-in. This is the Mudrik team\'s test company.'),
+    'can_do': [
+        'Coffee shop, bakery, juice bar and restaurant ordering apps, single branch or many branches',
+        'Drink and meal customization with prices per option (size, milk, extra shot, syrups, notes)',
+        'Order ahead with a pickup time, curbside or drive-thru pickup, dine-in table QR ordering',
+        'Delivery with our own driver app, or through HungerStation, Jahez or ToYou (client\'s agreements)',
+        'Apple Pay, mada, STC Pay, Tabby and Tamara through a Saudi payment gateway (HyperPay, Moyasar or Tap)',
+        'App wallet top-up, digital gift cards, coffee subscriptions',
+        'Loyalty points, stamps, tiers, birthday rewards and an Apple Wallet loyalty card',
+        'Push notifications, branch finder with hours and busy level, nutrition and allergens',
+        'Branch staff order screen, owner dashboard for menu, offers, branches and sales reports',
+        'Foodics POS integration (client\'s Foodics account)',
+        'Saudi government integrations: Nafath, National Address, ZATCA e-invoicing, SADAD, Wathq, e-signature',
+        'Government e-service apps following DGA design standards, PDPL privacy consent',
+        'Arabic and English, right-to-left first, dark mode',
+    ],
+    'cannot_do': [
+        'Multi-seller marketplaces (many independent vendors in one app with seller payouts)',
+        'Booking apps for salons, clinics or classes, and real estate listing apps',
+        'Social networks, video streaming, games, AR or VR',
+        'Hardware: POS terminals, receipt printers or kiosks (we integrate with the client\'s existing ones)',
+        'Crypto payments or payment gateways outside Saudi Arabia',
+        'Hosting the client\'s app for free: hosting is quoted separately',
+    ],
+    'notes': ('Payment features need the client\'s merchant account with a Saudi payment gateway; Apple Pay also '
+              'needs their Apple merchant ID. Government integrations need the client\'s own subscriptions. '
+              'Typical project: 6 to 14 weeks.'),
+}
+
 PAST = [
-    ('mp-handmade', 'Handmade crafts marketplace', 'listings',
-     ['listing_feed', 'listing_detail', 'vendor_onboarding', 'vendor_storefront', 'marketplace_cart', 'split_payments',
-      'commission_engine', 'apple_pay', 'mada_payment', 'seller_ratings', 'shipping_integration'], 980, 16),
-    ('mp-used-electronics', 'Used electronics marketplace', 'listings',
-     ['listing_feed', 'listing_detail', 'listing_gallery', 'offers_bidding', 'in_app_chat', 'escrow_hold',
-      'returns_disputes', 'nafath_verification', 'mada_payment'], 860, 14),
-    ('mp-b2b-supplies', 'B2B restaurant supplies marketplace', 'listings',
-     ['vendor_onboarding', 'vendor_verification_cr', 'wathq_cr_lookup', 'vendor_dashboard', 'inventory_management',
-      'marketplace_cart', 'zatca_einvoice', 'seller_payouts', 'marketplace_admin'], 1240, 20),
+    ('cof-multi-branch', 'Specialty coffee chain app (12 branches)', 'ordering',
+     ['phone_otp_login', 'menu_catalog', 'drink_customization', 'cart', 'checkout_pickup', 'order_ahead_time',
+      'apple_pay', 'mada_payment', 'wallet_topup', 'loyalty_tiers', 'branch_locator', 'staff_order_dashboard',
+      'menu_management', 'sales_reports'], 1450, 16),
+    ('cof-single', 'Neighborhood coffee shop app', 'ordering',
+     ['phone_otp_login', 'menu_catalog', 'drink_customization', 'cart', 'checkout_pickup', 'apple_pay',
+      'loyalty_stamps', 'order_ready_alerts'], 420, 8),
+    ('cof-drive-thru', 'Drive-thru coffee with curbside pickup', 'ordering',
+     ['menu_catalog', 'cart', 'checkout_pickup', 'curbside_drive_thru', 'apple_pay', 'mada_payment',
+      'gift_cards', 'pos_integration_foodics'], 780, 11),
+    ('rest-delivery', 'Burger restaurant with delivery', 'ordering',
+     ['menu_catalog', 'product_options', 'cart', 'checkout_delivery', 'national_address', 'driver_app',
+      'order_tracking_live_map', 'apple_pay', 'zatca_einvoice'], 1180, 14),
     ('gov-permits', 'Municipal permits app', 'booking',
-     ['nafath_verification', 'absher_style_services', 'national_address', 'sadad_payment', 'dga_design_standards',
+     ['nafath_verification', 'gov_service_requests', 'national_address', 'sadad_payment', 'dga_design_standards',
       'push_notifications'], 1100, 18),
-    ('ord-specialty-coffee', 'Specialty coffee ordering', 'ordering',
-     ['phone_otp_login', 'menu_catalog', 'cart', 'checkout_pickup', 'apple_pay', 'mada_payment', 'loyalty_stamps'], 360, 8),
 ]
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    p = argparse.ArgumentParser(description='Create or refresh Mudrik Dev Studio.')
     p.add_argument('--email', default=DEV_EMAIL, help=f'Admin account (default {DEV_EMAIL})')
     p.add_argument('--password', default=DEV_PASSWORD, help='Admin password (default: the fixed test password)')
     args = p.parse_args(argv)
 
     engine = make_engine()
     companies, accounts = CompanyStore(engine), Accounts(engine)
-    if SLUG in companies.ids():
-        sys.exit(f'{NAME} already exists. Add a user: python -m scripts.create_studio --add-user --slug {SLUG} --email ...')
-    companies.create_company(NAME, SLUG, ['app_maker'])
-    catalog = []
-    for r in companies.get(SLUG)['catalog']:
-        catalog.append(CatalogRow.model_validate({**r, **OVERRIDES.get(r['id'], {})}).model_dump())
+    created = SLUG not in companies.ids()
+    if created:
+        companies.create_company(NAME, SLUG, 'app_maker', status='approved')
+    sample = {r['id']: r for r in CompanyStore._sample_catalog()}
+    catalog = [CatalogRow.model_validate({**r, **OVERRIDES.get(r['id'], {})}).model_dump() for r in sample.values()]
+    catalog += [CatalogRow.model_validate(r).model_dump() for r in ADDITIONS]
     known = {r['id'] for r in catalog}
-    for r in ADDITIONS:
-        catalog.append(CatalogRow.model_validate(r).model_dump())
-        known.add(r['id'])
     missing = {d for r in catalog for d in r['requires'] if d not in known}
     assert not missing, missing
     projects = [PastProject.model_validate({'id': i, 'title': t, 'category': c, 'description': t, 'features': f,
                                             'platforms': ['ios', 'android'], 'actual_hours': h, 'duration_weeks': w,
                                             'demo_data': True}).model_dump() for i, t, c, f, h, w in PAST]
+    assert all(x in known for pr in projects for x in pr['features'])
     with engine.begin() as conn:
         CompanyStore._write_catalog(conn, SLUG, catalog)
         conn.execute(delete(db.past_projects).where(db.past_projects.c.company_id == SLUG))
         for i, pr in enumerate(projects):
             conn.execute(insert(db.past_projects).values(company_id=SLUG, id=pr['id'], position=i, project=pr))
         conn.execute(update(db.companies).where(db.companies.c.id == SLUG).values(
-            catalog_source='Mudrik Dev Studio catalog: team test data (marketplaces, Apple Pay, government integrations)'))
-    try:
-        accounts.create_user(args.email, args.password, 'admin', name='Dev studio admin', company_id=SLUG)
-    except AccountError as exc:
-        sys.exit(str(exc))
-    print(f'{NAME} ready: {len(catalog)} catalog features ({len(ADDITIONS)} marketplace and government additions), '
-          f'{len(projects)} past projects. Sign in: {args.email} / {args.password}. Database: {engine.dialect.name}. '
-          f'Client link: http://localhost:3000/start/{SLUG}')
+            name=NAME, sector='app_maker', sectors=['app_maker'], status='approved',
+            catalog_source='Mudrik Dev Studio catalog: team test data (coffee shop ordering apps, Apple Pay, government integrations)'))
+    companies.set_context(SLUG, CONTEXT)
+    have = {u['email'] for u in accounts.list_users(company_id=SLUG)}
+    if args.email.lower() not in have:
+        try:
+            accounts.create_user(args.email, args.password, 'admin', name='Dev studio admin', company_id=SLUG)
+        except AccountError as exc:
+            sys.exit(f'{exc} (that email belongs to another account)')
+        login = f'Sign in: {args.email} / {args.password}'
+    else:
+        login = f'Sign in: {args.email} (existing account, password unchanged)'
+    print(f"{NAME} {'created' if created else 'updated'}: {len(catalog)} catalog features "
+          f"({len(ADDITIONS)} coffee-shop and government additions), {len(projects)} past projects, AI context set. "
+          f'{login}. Database: {engine.dialect.name}. Client link: http://localhost:3000/start/{SLUG}')
     return 0
 
 

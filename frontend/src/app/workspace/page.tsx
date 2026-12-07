@@ -115,7 +115,7 @@ export default function Workspace() {
             <span className="mk-sr">{a.chooseStudio}</span>
             <select value={picked} onChange={e => pick(e.target.value)} data-action="studio" aria-label={a.chooseStudio} disabled={busy || !studios?.length}>
               <option value="">{studios && !studios.length ? a.noStudios : a.chooseStudio}</option>
-              {(studios ?? []).map(x => <option key={x.slug} value={x.slug}>{x.name}</option>)}
+              {(studios ?? []).map(x => <option key={x.slug} value={x.slug} title={x.summary}>{x.name}</option>)}
             </select>
           </label>
           <button type="button" className="mk-btn mk-btn-primary mk-btn-sm" data-action="new-chat" disabled={busy || !picked}

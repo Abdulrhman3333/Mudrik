@@ -7,7 +7,7 @@ import type {ScopeReport} from './scope';
 
 const base = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000'; // same default as lib/api.ts
 
-async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = authToken();
   const headers: Record<string, string> = {...(init.body && !(init.body instanceof FormData) ? {'Content-Type': 'application/json'} : {})};
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -51,8 +51,12 @@ export interface PastProject {
   id: string; title: string; category: string; description?: string; features: string[]; platforms: string[];
   actual_hours: number | null; duration_weeks: number | null; demo_data: boolean;
 }
+/** What the studio can and cannot build. It is added to the AI chat's prompt for this studio's projects. */
+export interface StudioContext { summary: string; can_do: string[]; cannot_do: string[]; notes: string }
+export interface CompanyReview { decision: 'approve' | 'reject'; reason: string; by: string; at: string }
 export interface CompanyProfile {
-  id: string; slug: string; name: string; sectors: Sector[]; reviewer: string; role: 'admin' | 'reviewer';
+  id: string; slug: string; name: string; sector: Sector; reviewer: string; role: 'admin' | 'reviewer';
+  status: 'pending' | 'approved' | 'rejected'; review: CompanyReview | null; context: StudioContext;
   catalog_source: string; catalog_count: number; rates: {role: string; hourly_rate_sar: number}[];
   past_projects: PastProject[];
   profile: {name: string; minimum_project_sar: number; typical_timeline_weeks: number[]; integrations: string[]; demo_data: boolean};
@@ -66,6 +70,7 @@ export interface DecisionBody {
 const post = (body?: unknown): RequestInit => ({method: 'POST', ...(body === undefined ? {} : {body: JSON.stringify(body)})});
 
 export const getProfile = () => call<CompanyProfile>('/company/profile');
+export const saveContext = (body: StudioContext) => call<StudioContext>('/company/context', post(body));
 export const getCatalog = () => call<CatalogRow[]>('/company/catalog');
 export const getInbox = (sector?: Sector) => call<InboxRow[]>(`/company/submissions${sector ? `?sector=${sector}` : ''}`);
 export const getSubmission = (id: string) => call<Submission>(`/company/submissions/${id}`);

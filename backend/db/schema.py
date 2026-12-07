@@ -32,10 +32,16 @@ companies = Table(
     Column('id', String(64), primary_key=True),
     Column('slug', String(64), nullable=False, unique=True),
     Column('name', String(200), nullable=False),
-    Column('sectors', Json, nullable=False),
+    Column('sectors', Json, nullable=False),  # kept for older rows; a company has exactly one ``sector``
     Column('profile', Json, nullable=False),
     Column('catalog_source', Text, nullable=False, default=''),
     _now_col(),
+    # Added after the first release (init_db adds them to existing databases):
+    Column('sector', String(30), nullable=True),       # app_maker (real_estate later)
+    Column('status', String(20), nullable=True),       # pending, approved, rejected (Mudrik admins decide)
+    Column('context', Json, nullable=True),            # what the company can and cannot do, for the AI chat
+    Column('application', Json, nullable=True),        # what the company sent when it applied
+    Column('review', Json, nullable=True),             # Mudrik admin decision: by, at, reason
 )
 
 users = Table(
@@ -43,7 +49,7 @@ users = Table(
     Column('id', String(36), primary_key=True),
     Column('email', String(200), nullable=False, unique=True),
     Column('name', String(200), nullable=False, default=''),
-    Column('role', String(20), nullable=False),  # client, reviewer, admin
+    Column('role', String(20), nullable=False),  # client, reviewer, admin (company), mudrik_admin (platform)
     Column('company_id', String(64), ForeignKey(f'{SCHEMA}.companies.id'), nullable=True),
     Column('password_hash', String(128), nullable=False),
     Column('password_salt', String(64), nullable=False),
@@ -166,13 +172,33 @@ def make_engine(url: str | None = None) -> Engine:
     return engine
 
 
+ADDED_COLUMNS = {'companies': ['sector', 'status', 'context', 'application', 'review']}
+
+
 def init_db(engine: Engine) -> None:
-    """Create missing tables (never drops or alters). On Postgres: the private schema and RLS too."""
+    """Create missing tables and add columns introduced later (never drops anything). On Postgres:
+    the private schema and RLS too."""
+    from sqlalchemy import inspect
     postgres = engine.dialect.name == 'postgresql'
     with engine.begin() as conn:
         if postgres:
             conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS {SCHEMA}'))
         meta.create_all(conn, checkfirst=True)
+        prefix = f'{SCHEMA}.' if postgres else ''
+        for table, names in ADDED_COLUMNS.items():
+            have = {c['name'] for c in inspect(conn).get_columns(table, schema=SCHEMA if postgres else None)}
+            for name in names:
+                if name not in have:
+                    col = meta.tables[f'{SCHEMA}.{table}'].c[name]
+                    kind = col.type.compile(dialect=engine.dialect)
+                    conn.execute(text(f'ALTER TABLE {prefix}{table} ADD COLUMN {name} {kind}'))
+        # Companies made before sectors and approval existed: their first sector, already approved.
+        for cid, sectors, sector, status in conn.execute(text(
+                f'SELECT id, sectors, sector, status FROM {prefix}companies')).all():
+            if sector is None or status is None:
+                first = (sectors if isinstance(sectors, list) else __import__('json').loads(sectors or '[]')) or ['app_maker']
+                conn.execute(text(f'UPDATE {prefix}companies SET sector = :s, status = COALESCE(status, :st) WHERE id = :i'),
+                             {'s': sector or first[0], 'st': 'approved', 'i': cid})
         if postgres:
             for t in TABLES:
                 conn.execute(text(f'ALTER TABLE {SCHEMA}.{t.name} ENABLE ROW LEVEL SECURITY'))

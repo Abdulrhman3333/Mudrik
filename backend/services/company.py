@@ -106,11 +106,13 @@ def similar_projects(feature_ids: list[str], projects: list[dict], limit: int = 
 
 
 class Catalog(list):
-    """A studio's catalog rows plus its mean hourly rate, so the scope rules price with both."""
+    """A studio's catalog rows plus its mean hourly rate and its written context (what it can and
+    cannot do), so the scope rules price with the rate and the chat prompt can include the context."""
 
-    def __init__(self, rows, rate: float | None):
+    def __init__(self, rows, rate: float | None, context: str = ''):
         super().__init__(rows)
         self.rate = rate
+        self.context = context
 
 
 class UnknownCompany(KeyError):
@@ -119,6 +121,43 @@ class UnknownCompany(KeyError):
 
 SLUG = re.compile(r'^[a-z0-9][a-z0-9-]{1,62}$')
 SAMPLE_SOURCE = 'Sample catalog (data/demo_company): edit it or import your own CSV'
+OPEN_SECTORS = ('app_maker',)  # real_estate comes later (same dashboard, its own spec and catalog)
+STATUSES = ('pending', 'approved', 'rejected')
+CONTEXT_LIMITS = {'summary': 2000, 'notes': 2000}
+EMPTY_CONTEXT = {'summary': '', 'can_do': [], 'cannot_do': [], 'notes': ''}
+
+
+def clean_context(ctx: dict) -> dict:
+    """What a company can and cannot do, in its own words: a summary, two lists and notes."""
+    out = dict(EMPTY_CONTEXT)
+    for key, limit in CONTEXT_LIMITS.items():
+        value = str(ctx.get(key) or '').strip()
+        if len(value) > limit:
+            raise ValueError(f'{key}: at most {limit} characters')
+        out[key] = value
+    for key in ('can_do', 'cannot_do'):
+        items = [str(x).strip() for x in (ctx.get(key) or []) if str(x).strip()]
+        if len(items) > 80 or any(len(x) > 300 for x in items):
+            raise ValueError(f'{key}: at most 80 lines of 300 characters')
+        out[key] = items
+    return out
+
+
+def context_text(company: dict) -> str:
+    """The company context as plain text for the chat prompt (empty when the company wrote none)."""
+    ctx = company.get('context') or {}
+    if not any(ctx.get(k) for k in ('summary', 'can_do', 'cannot_do', 'notes')):
+        return ''
+    parts = [f"Studio: {company['name']}"]
+    if ctx.get('summary'):
+        parts.append(f"About: {ctx['summary']}")
+    if ctx.get('can_do'):
+        parts.append('Can build:\n' + '\n'.join(f'- {x}' for x in ctx['can_do']))
+    if ctx.get('cannot_do'):
+        parts.append('Does not build:\n' + '\n'.join(f'- {x}' for x in ctx['cannot_do']))
+    if ctx.get('notes'):
+        parts.append(f"Notes: {ctx['notes']}")
+    return '\n'.join(parts)
 
 
 def _now() -> str:
@@ -135,14 +174,22 @@ class CompanyStore:
         self._cache.pop(company_id, None)
 
     # ---- create (team only, through scripts/create_studio.py) ---------------------------------
-    def create_company(self, name: str, slug: str, sectors: list[str] | None = None) -> str:
-        """A new studio, started from the sample catalog, rates and past projects."""
+    def create_company(self, name: str, slug: str, sector: str = 'app_maker', status: str = 'approved',
+                       application: dict | None = None, context: dict | None = None) -> str:
+        """A new company with exactly one sector, started from the sample catalog, rates and past
+        projects. Companies made by the team start approved; applications start pending."""
         slug = slug.strip().lower()
         if not SLUG.match(slug):
-            raise ValueError('Studio link name: 2 to 63 lowercase letters, digits or dashes')
-        sectors = sectors or ['app_maker']
-        if any(x not in SECTORS for x in sectors):
-            raise ValueError(f'Sectors must be among {SECTORS}')
+            raise ValueError('Link name: 2 to 63 lowercase letters, digits or dashes')
+        if not name.strip():
+            raise ValueError('Company name is required')
+        if sector not in SECTORS:
+            raise ValueError(f'Sector must be one of {SECTORS}')
+        if sector not in OPEN_SECTORS:
+            raise ValueError('Real estate companies are coming soon; only app development companies can join now')
+        if status not in STATUSES:
+            raise ValueError(f'Status must be one of {STATUSES}')
+        context = clean_context(context or {})
         profile = CompanyProfile.model_validate(json.loads((DEMO / 'company.json').read_text(encoding='utf-8')))
         profile = profile.model_copy(update={'name': name.strip()}).model_dump()
         with open(DEMO / 'rates.csv', encoding='utf-8', newline='') as f:
@@ -154,13 +201,20 @@ class CompanyStore:
         with self._lock, self.engine.begin() as conn:
             if conn.execute(select(db.companies.c.id).where(db.companies.c.slug == slug)).first():
                 raise ValueError(f'A studio with the link name {slug} already exists')
-            conn.execute(insert(db.companies).values(id=slug, slug=slug, name=name.strip(), sectors=sectors,
-                                                     profile=profile, catalog_source=SAMPLE_SOURCE, created_at=_now()))
+            conn.execute(insert(db.companies).values(
+                id=slug, slug=slug, name=name.strip(), sectors=[sector], sector=sector, status=status,
+                context=context, application=application or {}, review=None,
+                profile=profile, catalog_source=SAMPLE_SOURCE, created_at=_now()))
             self._write_catalog(conn, slug, catalog)
             self._write_rates(conn, slug, rates_rows)
             for i, p in enumerate(projects):
                 conn.execute(insert(db.past_projects).values(company_id=slug, id=p['id'], position=i, project=p))
         return slug
+
+    @staticmethod
+    def _sample_catalog() -> list[dict]:
+        return [CatalogRow.model_validate(r).model_dump()
+                for r in _read_catalog_csv((DEMO / 'catalog.csv').read_text(encoding='utf-8'))]
 
     @staticmethod
     def _write_catalog(conn, cid, rows):
@@ -193,26 +247,82 @@ class CompanyStore:
                                .where(db.rates.c.company_id == company_id).order_by(db.rates.c.position)).mappings().all()
             past = conn.execute(select(db.past_projects.c.project).where(db.past_projects.c.company_id == company_id)
                                 .order_by(db.past_projects.c.position)).scalars().all()
-        company = {'id': row['id'], 'slug': row['slug'], 'name': row['name'], 'sectors': list(row['sectors']),
+        sector = row['sector'] or (list(row['sectors']) or ['app_maker'])[0]
+        company = {'id': row['id'], 'slug': row['slug'], 'name': row['name'], 'sector': sector, 'sectors': [sector],
+                   'status': row['status'] or 'approved', 'context': {**EMPTY_CONTEXT, **dict(row['context'] or {})},
+                   'application': dict(row['application'] or {}), 'review': row['review'],
+                   'created_at': row['created_at'],
                    'profile': dict(row['profile']), 'catalog': [dict(c) for c in cat],
                    'catalog_source': row['catalog_source'], 'rates': [dict(r) for r in rts],
                    'past_projects': [dict(p) for p in past]}
         self._cache[company_id] = company
         return deepcopy(company)
 
-    def by_slug(self, slug: str) -> dict:
+    def by_slug(self, slug: str, open_only: bool = False) -> dict:
+        """``open_only``: only an accepted company in an open sector (what clients may work with)."""
         with self.engine.connect() as conn:
             cid = conn.execute(select(db.companies.c.id).where(db.companies.c.slug == slug.lower())).scalar()
         if cid is None:
             raise UnknownCompany(slug)
-        return self.get(cid)
+        c = self.get(cid)
+        if open_only and not self.is_open(c):
+            raise UnknownCompany(slug)
+        return c
+
+    @staticmethod
+    def is_open(c: dict) -> bool:
+        return c['status'] == 'approved' and c['sector'] in OPEN_SECTORS
 
     def public_list(self) -> list[dict]:
-        """Studios a client can start a project with (name and link only)."""
-        with self.engine.connect() as conn:
-            rows = conn.execute(select(db.companies.c.slug, db.companies.c.name, db.companies.c.sectors)
-                                .order_by(db.companies.c.name)).mappings().all()
-        return [{'slug': r['slug'], 'name': r['name'], 'sectors': list(r['sectors'])} for r in rows]
+        """Companies a client can start a project with: accepted, in an open sector."""
+        out = []
+        for cid in self.ids():
+            c = self.get(cid)
+            if self.is_open(c):
+                out.append({'slug': c['slug'], 'name': c['name'], 'sector': c['sector'],
+                            'summary': c['context'].get('summary', '')})
+        return sorted(out, key=lambda x: x['name'])
+
+    def list_all(self, status: str | None = None) -> list[dict]:
+        """Every company, for the Mudrik admin dashboard."""
+        rows = []
+        for cid in self.ids():
+            c = self.get(cid)
+            if status and c['status'] != status:
+                continue
+            rows.append({k: c[k] for k in ('id', 'slug', 'name', 'sector', 'status', 'created_at', 'review',
+                                             'application')} | {'catalog_count': len(c['catalog']),
+                                                                'has_context': any(c['context'].values())})
+        return sorted(rows, key=lambda r: r['created_at'], reverse=True)
+
+    def decide(self, company_id: str, decision: str, reason: str, by: str) -> dict:
+        """Mudrik admin: accept or reject a company. Rejected companies disappear for clients."""
+        if decision not in ('approve', 'reject'):
+            raise ValueError('Decision is approve or reject')
+        if decision == 'reject' and not reason.strip():
+            raise ValueError('Give the company a reason for rejecting')
+        self.get(company_id)  # 404 when unknown
+        review = {'decision': decision, 'reason': reason.strip(), 'by': by, 'at': _now()}
+        with self._lock, self.engine.begin() as conn:
+            conn.execute(update(db.companies).where(db.companies.c.id == company_id).values(
+                status='approved' if decision == 'approve' else 'rejected', review=review))
+        self._changed(company_id)
+        return self.get(company_id)
+
+    def delete_unused(self, company_id: str) -> None:
+        """Undo a company whose application failed before any account or project used it."""
+        with self._lock, self.engine.begin() as conn:
+            for t in (db.catalog_rows, db.rates, db.past_projects):
+                conn.execute(delete(t).where(t.c.company_id == company_id))
+            conn.execute(delete(db.companies).where(db.companies.c.id == company_id))
+        self._changed(company_id)
+
+    def set_context(self, company_id: str, ctx: dict) -> dict:
+        context = clean_context(ctx)
+        with self._lock, self.engine.begin() as conn:
+            conn.execute(update(db.companies).where(db.companies.c.id == company_id).values(context=context))
+        self._changed(company_id)
+        return context
 
     def mean_rate(self, company_id: str) -> float:
         rates = self.get(company_id)['rates']
@@ -223,7 +333,7 @@ class CompanyStore:
     def catalog_for(self, company_id: str) -> Catalog:
         c = self.get(company_id)
         rate = sum(r['hourly_rate_sar'] for r in c['rates']) / len(c['rates']) if c['rates'] else None
-        return Catalog(c['catalog'], rate)
+        return Catalog(c['catalog'], rate, context_text(c))
 
     # ---- onboarding (studio admin) -------------------------------------------------------------
     def import_catalog(self, company_id: str, raw: bytes, filename: str) -> dict:

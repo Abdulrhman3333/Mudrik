@@ -1,6 +1,6 @@
 'use client';
 // Sign-in and client sign-up form (6.3 real accounts). Clients and studios share the sign-in form;
-// the account decides where you land. Studio accounts are made by the Mudrik team.
+// the account decides where you land. Companies register at /register-company.
 import {useState, type FormEvent} from 'react';
 import {useSearchParams} from 'next/navigation';
 import Icon from './Icon';
@@ -64,7 +64,7 @@ export default function AuthForm({mode}: {mode: 'signin' | 'signup'}) {
           <a className="mk-btn mk-btn-ghost" href={other + keepNext}>
             <Icon name={mode === 'signin' ? 'plus' : 'user'} size={18} />{mode === 'signin' ? a.signUp : a.signIn}
           </a>
-          <p className="mk-note"><Icon name="building" size={14} />{a.studioNote}</p>
+          <p className="mk-note"><Icon name="building" size={14} />{a.studioNote} <a href="/register-company" data-action="register-company">{a.registerLink}</a></p>
         </section>
       </main>
     </div>

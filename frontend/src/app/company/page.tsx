@@ -3,19 +3,21 @@
 // the signed-in user's studio). Inbox of sent proposals (budget fit, risk flags, days waiting), a review page for the locked
 // version (read-only prototype, feasibility, estimate, similar past projects, change history) and the
 // decision: approve, request changes with comments pinned to features or screens, or decline with a
-// reason. Onboarding: catalog CSV import, hourly rates, past projects and settings. App Maker | Real
-// estate switch from the start (real estate plan R6.1): same inbox, filtered by sector.
+// reason. Onboarding: catalog CSV import, hourly rates, past projects, settings and what the studio
+// builds for the AI chat. A company has one sector; a new company is "pending" until a Mudrik admin
+// accepts it (it can set up meanwhile, and clients cannot see it).
 import {useCallback, useEffect, useState, type FormEvent} from 'react';
 import AppShell from '../../components/platform/AppShell';
 import Icon from '../../components/platform/Icon';
 import PhonePreview from '../../components/platform/PhonePreview';
+import ContextEditor from '../../components/platform/ContextEditor';
 import {PageHeader, appName} from '../../components/platform/PageParts';
 import {ApiError} from '../../lib/api';
 import {fitTone, num} from '../../lib/scope';
 import {
   addPastProject, decide, downloadExport, getInbox, getProfile, getSubmission, importCatalog, removePastProject,
-  saveProfile, saveRates, startReview, type CompanyProfile, type DecisionBody, type InboxRow, type NewComment,
-  type Sector, type Submission,
+  saveContext, saveProfile, saveRates, startReview, type CompanyProfile, type DecisionBody, type InboxRow, type NewComment,
+  type Submission,
 } from '../../lib/studio';
 import {useUser} from '../../lib/auth';
 import {useShellLang} from '../../lib/usePlatformLang';
@@ -370,21 +372,19 @@ function Onboarding({profile, reload}: {profile: CompanyProfile; reload: () => v
 }
 
 function Company() {
-  const {t, f, p, lang} = useShellLang();
+  const {t, f, p, a, lang} = useShellLang();
   const c = f.company, L = f.labels;
   const {user} = useUser();
   const [profile, setProfile] = useState<CompanyProfile | null>(null);
-  const [sector, setSector] = useState<Sector>('app_maker');
   const [rows, setRows] = useState<InboxRow[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [failure, setFailure] = useState('');
 
   const load = useCallback(() => {
-    getInbox(sector).then(setRows).catch(e => setFailure(errorText(e)));
-  }, [sector]);
+    getInbox().then(setRows).catch(e => setFailure(errorText(e)));
+  }, []);
   const loadProfile = useCallback(() => { getProfile().then(setProfile).catch(e => setFailure(errorText(e))); }, []);
   useEffect(() => { load(); loadProfile(); }, [load, loadProfile]);
-  useEffect(() => { setSelected(null); }, [sector]);
 
   const count = (s: string) => rows.filter(r => r.status === s).length;
   const stats: [string, string, number][] = [
@@ -397,15 +397,20 @@ function Company() {
       <PageHeader title={t.nav.company} subtitle={c.subtitle} />
       <div className="mk-studio-bar mk-no-print">
         <p className="mk-muted">{c.signedInAs} <bdi dir="ltr">{user?.email}</bdi>{profile && <> · <bdi>{profile.name}</bdi></>}</p>
-        <div className="mk-segment" role="group" aria-label="sector">
-          {(['app_maker', 'real_estate'] as const).map(s => (
-            <button key={s} type="button" aria-pressed={sector === s} onClick={() => setSector(s)}>
-              <Icon name={s === 'app_maker' ? 'phone' : 'building'} size={16} /><span>{c.sector[s]}</span>
-            </button>
-          ))}
-        </div>
+        {profile && <span className="mk-badge" data-sector={profile.sector}>
+          <Icon name={profile.sector === 'real_estate' ? 'building' : 'phone'} size={14} /> {a.reg.sectors[profile.sector]}</span>}
       </div>
       {failure && <p className="mk-card mk-error" role="alert">{failure}</p>}
+      {profile && profile.status !== 'approved' && (
+        <section className="mk-card mk-status-banner" data-tone={profile.status} data-section="studio-status">
+          <span className="mk-feature-icon"><Icon name={profile.status === 'pending' ? 'history' : 'close'} size={22} /></span>
+          <div>
+            <h2>{profile.status === 'pending' ? a.pending.title : a.pending.rejected}</h2>
+            <p className="mk-muted">{profile.status === 'pending' ? a.pending.body : a.pending.rejectedBody}</p>
+            {profile.status === 'rejected' && profile.review?.reason && <p><strong>{a.pending.reason}:</strong> <bdi>{profile.review.reason}</bdi></p>}
+          </div>
+        </section>
+      )}
 
       <ul className="mk-stats mk-no-print">
         {stats.map(([icon, label, n]) => (
@@ -425,7 +430,7 @@ function Company() {
               <span role="cell">
                 <Icon name="doc" size={22} />
                 <strong>{c.inboxEmpty}</strong>
-                <small>{sector === 'real_estate' ? c.reNote : c.inboxNone}</small>
+                <small>{c.inboxNone}</small>
               </span>
             </div>
           ) : rows.map(row => (
@@ -445,6 +450,8 @@ function Company() {
         {selected ? <Review id={selected} onChanged={load} /> : rows.length > 0 && <p className="mk-muted mk-no-print">{c.pick}</p>}
       </section>
 
+      {profile && <ContextEditor value={profile.context} editable={profile.role === 'admin'}
+        onSave={async v => { await saveContext(v); loadProfile(); }} />}
       {profile && <Onboarding profile={profile} reload={loadProfile} />}
     </div>
   );

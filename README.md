@@ -31,9 +31,9 @@ Needs Python 3.10+ (3.11 recommended) and Node 20+ (22 recommended), and interne
 git clone https://github.com/oShuail/Mudrik.git && cd Mudrik
 # optional: a .env file with DATABASE_URL=<Supabase Session pooler URI> (else a local SQLite file is used)
 start.bat                      # Windows (or double-click it); macOS / Linux: bash scripts/run_local.sh
-python -m scripts.create_studio --name "Riyadh Apps" --slug riyadh-apps --email admin@riyadhapps.sa
+python -m scripts.create_mudrik_admin --email you@mudrik.sa --name "Your name"   # first Mudrik admin, once
 ```
-`start.bat` creates `.venv`, installs `backend/requirements.txt`, runs `npm ci` and `next build`, starts the API on http://localhost:8000 and the app on http://localhost:3000, and opens the browser (`-Dev` for hot reload, `-SkipInstall` to reuse packages). Studios are created by the team with `create_studio` (it asks for the admin password); clients sign up in the app or through the studio's link `/start/<slug>`. Details: `docs/deployment.md`.
+`start.bat` creates `.venv`, installs `backend/requirements.txt`, runs `npm ci` and `next build`, starts the API on http://localhost:8000 and the app on http://localhost:3000, and opens the browser (`-Dev` for hot reload, `-SkipInstall` to reuse packages). Companies register at `/register-company` (one sector: app development; real estate is coming soon) and wait as *pending* until a Mudrik admin accepts them in the Mudrik dashboard `/admin`. Each company writes what it builds and does not build for the AI chat; clients sign up and start projects with accepted companies, or through a company's link `/start/<slug>`. The team's test company: `python -m scripts.seed_dev_studio`. Details: `docs/deployment.md`.
 
 ## Local quick start, step by step (fixture mode)
 Requires Python 3.11 and Node 22, or Docker Compose. From the repo root:

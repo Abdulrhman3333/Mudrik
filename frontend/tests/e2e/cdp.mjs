@@ -50,6 +50,11 @@ export async function launch(port = 9333) {
   const q = JSON.stringify;
   const b = {
     send, evaluate,
+    /** PNG of the viewport (base64), for checking a page by eye while developing. */
+    screenshot: async (w = 1400, h = 1000) => {
+      await send('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: w < 600});
+      return (await send('Page.captureScreenshot', {format: 'png'})).result?.data;
+    },
     goto: async url => { await send('Page.enable'); await send('Page.navigate', {url}); await sleep(1500); },
     waitFor: async (expression, timeout = 8000) => {
       const end = Date.now() + timeout;
@@ -65,10 +70,11 @@ export async function launch(port = 9333) {
         if (!el) throw new Error('no ' + ${q(sel)} + ' with text ' + ${q(text)}); el.click(); })()`);
       await sleep(150);
     },
-    /** Set an input/select value the way React sees a user edit. */
+    /** Set an input/textarea/select value the way React sees a user edit. */
     fill: async (sel, value, root = 'document') => {
       await evaluate(`(() => { const el = ${root}.querySelector(${q(sel)}); if (!el) throw new Error('missing ' + ${q(sel)});
-        const proto = el instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+        const proto = el instanceof HTMLSelectElement ? HTMLSelectElement.prototype
+          : el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, ${q(value)});
         el.dispatchEvent(new Event(el instanceof HTMLSelectElement ? 'change' : 'input', {bubbles: true})); })()`);
       await sleep(300); // let React re-render (enables buttons that depend on the value)

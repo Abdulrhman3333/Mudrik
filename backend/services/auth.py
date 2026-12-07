@@ -1,5 +1,7 @@
-"""Platform accounts (build spec section 5): clients sign up themselves; studio accounts (admin and
-reviewer) are created by the Mudrik team with ``python -m scripts.create_studio``.
+"""Platform accounts (build spec section 5). Clients sign up themselves. A company applies with its
+first admin account (``POST /companies/apply``) and waits for a Mudrik admin to accept it; the team
+can also create companies with ``python -m scripts.create_studio``. Mudrik admins run the platform
+dashboard; the first one is made with ``python -m scripts.create_mudrik_admin``.
 
 Passwords: PBKDF2-SHA256, 200k rounds, per-user salt. Sign-in returns an HMAC-signed bearer token
 (7 days) carrying the user id, role and studio. Signing key: MUDRIK_SECRET; outside production, when
@@ -25,7 +27,8 @@ from sqlalchemy.exc import IntegrityError
 from backend.db import schema as db
 
 TOKEN_TTL_S = 7 * 24 * 3600
-ROLES = ('client', 'reviewer', 'admin')
+ROLES = ('client', 'reviewer', 'admin', 'mudrik_admin')
+NO_COMPANY = ('client', 'mudrik_admin')
 EMAIL = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 
 
@@ -52,6 +55,10 @@ class Principal:
     @property
     def is_studio(self) -> bool:
         return self.role in ('reviewer', 'admin') and self.company_id is not None
+
+    @property
+    def is_mudrik(self) -> bool:
+        return self.role == 'mudrik_admin'
 
 
 def _hash(password: str, salt: bytes) -> bytes:
@@ -85,8 +92,8 @@ class Accounts:
             raise AccountError('Enter a valid email address')
         if len(password) < 8:
             raise AccountError('Use a password of at least 8 characters')
-        if role not in ROLES or (role != 'client') != (company_id is not None):
-            raise AccountError('Studio accounts need a studio; client accounts have none')
+        if role not in ROLES or (role in NO_COMPANY) == (company_id is not None):
+            raise AccountError('Company accounts need a company; client and Mudrik admin accounts have none')
         salt = secrets.token_bytes(16)
         uid = str(uuid4())
         try:
@@ -132,6 +139,17 @@ class Accounts:
         if data['x'] < time.time():
             raise AuthError('Sign-in expired')
         return Principal(data['u'], data['e'], data['r'], data['c'], data.get('n', ''))
+
+
+    def list_users(self, company_id: str | None = None, role: str | None = None) -> list[dict]:
+        q = select(db.users.c.id, db.users.c.email, db.users.c.name, db.users.c.role, db.users.c.company_id,
+                   db.users.c.created_at)
+        if company_id is not None:
+            q = q.where(db.users.c.company_id == company_id)
+        if role is not None:
+            q = q.where(db.users.c.role == role)
+        with self.engine.connect() as conn:
+            return [dict(r) for r in conn.execute(q.order_by(db.users.c.created_at)).mappings()]
 
 
 def authorize_company(principal: Principal, company_id: str) -> None:

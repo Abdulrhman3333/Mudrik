@@ -129,3 +129,36 @@ class RateIn(_Strict):
 
 class RatesIn(_Strict):
     rates: list[RateIn] = Field(min_length=1, max_length=30)
+
+
+# ---- companies apply; Mudrik admins decide -------------------------------------------------------
+class CompanyApplyIn(_Strict):
+    company_name: str = Field(min_length=2, max_length=200)
+    slug: str = Field(pattern=r'^[a-z0-9][a-z0-9-]{1,62}$')
+    sector: Literal['app_maker', 'real_estate']
+    admin_name: str = Field(min_length=1, max_length=200)
+    admin_email: str = Field(min_length=3, max_length=200)
+    password: str = Field(min_length=8, max_length=200)
+    phone: str = Field(default='', max_length=40)
+    website: str = Field(default='', max_length=300)
+    commercial_registration: str = Field(default='', max_length=40)
+    description: str = Field(default='', max_length=2000)
+
+
+class CompanyDecisionIn(_Strict):
+    decision: Literal['approve', 'reject']
+    reason: str = Field(default='', max_length=2000)
+
+
+class ContextIn(_Strict):
+    """What the company can and cannot build, for the AI chat (one item per line in the UI)."""
+    summary: str = Field(default='', max_length=2000)
+    can_do: list[str] = Field(default_factory=list, max_length=80)
+    cannot_do: list[str] = Field(default_factory=list, max_length=80)
+    notes: str = Field(default='', max_length=2000)
+
+
+class AdminIn(_Strict):
+    email: str = Field(min_length=3, max_length=200)
+    name: str = Field(default='', max_length=200)
+    password: str = Field(min_length=8, max_length=200)

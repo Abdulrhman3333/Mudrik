@@ -7,12 +7,23 @@
    ```
    Supabase dashboard: **Connect** (top bar) → **Session pooler** → copy the URI, put your database password in place of `[YOUR-PASSWORD]` (forgot it: Project Settings → Database → Reset database password). Without `.env` the API uses a local SQLite file, `data/local/mudrik.db`, which also keeps data between runs. The API creates its tables on first start (private schema `mudrik`, row level security on).
 2. **Start:** `start.bat` (Windows) or `bash scripts/run_local.sh`. API on :8000, app on :3000.
-3. **Create a studio (once per studio).** Studio accounts are made by the team, not by sign-up:
+3. **First Mudrik admin (once).** The platform dashboard `/admin` is for the Mudrik team:
    ```
-   .venv\Scripts\python -m scripts.create_studio --name "Riyadh Apps" --slug riyadh-apps --email admin@riyadhapps.sa
+   .venv\Scripts\python -m scripts.create_mudrik_admin --email you@mudrik.sa --name "Your name"
    ```
-   It asks for the admin's password. The studio starts from the sample catalog, rates and past projects (labelled "sample" in the dashboard); its admin edits or replaces them. Add a reviewer: `--add-user --slug riyadh-apps --email pm@riyadhapps.sa --role reviewer`.
-4. **Clients** sign up at `/signup`, or open the studio's link `http://localhost:3000/start/riyadh-apps`.
+   It asks for the password. More admins are added from the dashboard (**Mudrik admins → Add admin**).
+4. **Companies** register at `/register-company` (link on the sign-in page): company details, **one** sector
+   (app development; real estate shows "coming soon" and cannot be picked) and the first admin account. The
+   company signs in at once and sees "waiting for review"; it can set up its catalog, rates and its
+   **AI context** (what it builds and does not build), but clients cannot see it until a Mudrik admin opens
+   `/admin` → the company → **Accept** (or **Reject** with a reason the company sees). The Mudrik admin can also
+   correct the company's AI context there. The team can still create an accepted company from the command
+   line: `python -m scripts.create_studio --name "Riyadh Apps" --slug riyadh-apps --email admin@riyadhapps.sa`
+   (add a reviewer with `--add-user --slug riyadh-apps --email pm@riyadhapps.sa --role reviewer`).
+5. **Team test company:** `python -m scripts.seed_dev_studio` creates or refreshes *Mudrik Dev Studio*, a
+   coffee-shop app builder (Starbucks-style ordering, Apple Pay, mada, loyalty, wallet, government
+   integrations) with its AI context filled in. Sign in as `dev@mudrik.studio` / `MudrikDev2026`. Safe to rerun.
+6. **Clients** sign up at `/signup`, or open a company's link `http://localhost:3000/start/<slug>`.
 
 ## Try the whole loop
 The AI chat is on hold (Abdulrhman is finishing it), so a new project stays in intake until the chat makes its first prototype. To test everything after the chat today, run the browser tests (they use a test-only fixture project): see `frontend/tests/e2e/README.md`.
@@ -26,7 +37,7 @@ The AI chat is on hold (Abdulrhman is finishing it), so a new project stays in i
 | Item | Status |
 |---|---|
 | Fresh clone to running app in ≤ 5 commands | Done: `git clone`, `.env`, `start.bat`, `create_studio`. Needs a teammate run on another machine. |
-| Accounts | Clients sign up (`POST /auth/signup`); studio admin and reviewer accounts are created by `scripts/create_studio.py`. PBKDF2 passwords, HMAC-signed 7-day tokens (`MUDRIK_SECRET`). |
+| Accounts | Clients sign up (`POST /auth/signup`); companies apply (`POST /companies/apply`, pending until a Mudrik admin accepts them at `/admin`); Mudrik admins come from `scripts/create_mudrik_admin.py`, then the dashboard. PBKDF2 passwords, HMAC-signed 7-day tokens (`MUDRIK_SECRET`). |
 | Each client's and each studio's data isolated | Every project route checks the project belongs to the signed-in client; every `/company` route filters by the signed-in studio. Someone else's project or submission answers 404 (tested). Only studio admins change the catalog, rates, profile and past projects. |
 | Persistence | Done: Supabase Postgres through `DATABASE_URL` (SQLite file when unset). Sessions, versions, messages, pending changes, submissions, decisions, studios, catalogs, rates, past projects and users. A restart loses nothing (tested). |
 | Proposal export: JSON and PDF | JSON from the API for client and studio; PDF through the print stylesheet. |

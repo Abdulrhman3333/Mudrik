@@ -77,7 +77,7 @@ def test_projects_belong_to_their_client():
 
 def test_studios_and_intake():
     studios = client.get('/studios', headers={'Authorization': ''}).json()
-    assert {'slug': TEST_STUDIO, 'name': 'Test Studio', 'sectors': ['app_maker']} in studios
+    assert {'slug': TEST_STUDIO, 'name': 'Test Studio', 'sector': 'app_maker', 'summary': ''} in studios
     r = client.post('/sessions/intake', json={'studio': TEST_STUDIO})
     assert r.status_code == 201 and r.json()['state'] == 'intake' and r.json()['studio']['slug'] == TEST_STUDIO
     assert client.post('/sessions/intake', json={'studio': 'nobody'}).status_code == 404

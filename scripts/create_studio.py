@@ -1,5 +1,5 @@
-"""Create a studio and its admin account (studio accounts are made by the Mudrik team, not by
-public sign-up). The studio starts from the sample catalog, rates and past projects in
+"""Create a company (accepted at once) and its admin account, made by the Mudrik team. Companies can
+also apply from the app (/register-company) and wait for a Mudrik admin. The studio starts from the sample catalog, rates and past projects in
 data/demo_company, labelled as samples; its admin edits or replaces them from the dashboard.
 
 Uses the same database as the API (DATABASE_URL, or the local SQLite file when it is not set).
@@ -41,8 +41,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--name', help='Studio name shown to clients (new studio only)')
     p.add_argument('--slug', required=True, help='Link name: /start/<slug> (lowercase, digits, dashes)')
     p.add_argument('--email', required=True)
-    p.add_argument('--sector', action='append', choices=['app_maker', 'real_estate'],
-                   help='Repeat for several; default app_maker')
+    p.add_argument('--sector', choices=['app_maker'], default='app_maker',
+                   help='One sector per company; only app_maker for now (real estate later)')
     p.add_argument('--add-user', action='store_true', help='Add a user to an existing studio')
     p.add_argument('--role', choices=['admin', 'reviewer'], default='admin')
     args = p.parse_args(argv)

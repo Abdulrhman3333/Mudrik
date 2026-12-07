@@ -7,7 +7,7 @@ import AppShell from '../../../components/platform/AppShell';
 import Icon from '../../../components/platform/Icon';
 import {EmptyState, PageHeader} from '../../../components/platform/PageParts';
 import {ApiError, createIntakeSession, getStudio, type Studio} from '../../../lib/api';
-import {isStudio, loginUrl, useUser} from '../../../lib/auth';
+import {isMudrik, isStudio, loginUrl, useUser} from '../../../lib/auth';
 import {PICKED_STUDIO, openProject} from '../../../lib/projects';
 import {useShellLang} from '../../../lib/usePlatformLang';
 
@@ -42,12 +42,13 @@ function Start() {
       <section className="mk-card mk-empty">
         <span className="mk-feature-icon"><Icon name="building" size={24} /></span>
         <h2><bdi>{studio.name}</bdi></h2>
+        {studio.summary && <p className="mk-muted"><bdi>{studio.summary}</bdi></p>}
         {!user ? (
           <div className="mk-empty-actions">
             <a className="mk-btn mk-btn-primary mk-btn-sm" href={`/signup?next=${encodeURIComponent(here)}`}>{a.signUp}</a>
             <a className="mk-btn mk-btn-ghost mk-btn-sm" href={loginUrl(here)}>{a.signIn}</a>
           </div>
-        ) : isStudio(user) ? <p className="mk-muted">{a.clientOnlyBody}</p> : (
+        ) : isStudio(user) || isMudrik(user) ? <p className="mk-muted">{a.clientOnlyBody}</p> : (
           <div className="mk-empty-actions">
             <button type="button" className="mk-btn mk-btn-primary mk-btn-sm" data-action="start-project" disabled={busy} onClick={start}>
               <Icon name="plus" size={18} />{a.startButton}</button>
