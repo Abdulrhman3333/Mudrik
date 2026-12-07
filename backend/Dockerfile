@@ -14,4 +14,5 @@ COPY data/demo_company /app/data/demo_company
 COPY mudrik_data/models/ui_detector /app/mudrik_data/models/ui_detector
 COPY models/ui_detector/manifest.json /app/models/ui_detector/manifest.json
 EXPOSE 8000
-CMD ["python","-m","uvicorn","backend.main:app","--host","0.0.0.0","--port","8000"]
+# 6.3: hosts set PORT (Render, Railway; Hugging Face Spaces uses 7860). Local default 8000.
+CMD ["sh","-c","python -m uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers"]
