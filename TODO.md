@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (6.3 part 1: one-command run scripts, backend requirements fixed)_
+_Last updated: 7 Dec 2026 (6.1 and 6.2 built; 6.3 sign-in, export and deploy configs)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -22,7 +22,9 @@ _Last updated: 7 Dec 2026 (6.3 part 1: one-command run scripts, backend requirem
 ## Follow-ups from merged PRs
 - [ ] Qwen adapter is only tested against a fake endpoint. Check on a real Ollama that strict `json_schema` output works with our draft schema and that Saudi-dialect extraction is usable. Owner: whoever runs the provider comparison.
 - [ ] Default Anthropic model is `claude-opus-5-5`, the most expensive. Try a cheaper model via `MUDRIK_ANTHROPIC_MODEL` if Anthropic is chosen.
-- [ ] Persistence is in memory; the Postgres repository for `backend/db/001_initial.sql` is not wired (6.3).
+- [ ] Persistence is in memory; the Postgres repository for `backend/db/001_initial.sql` and `002_company.sql` is not wired (6.3). A free Render instance sleeps and loses all projects and submissions: warm it up before the demo.
+- [ ] 6.1: "email the company on send" is not built (no mail provider); the studio sees new proposals in its inbox. 6.3: no rate limits on the LLM routes yet.
+- [ ] 6.3 deploy: nothing is deployed. Steps in `docs/deployment.md` (Render blueprint `render.yaml` + Vercel root `frontend`). Needs Omar's Render and Vercel accounts. Then record the backup video (7.4).
 - [ ] Check that catalog feature mapping in `spec_builder.py` can use the trained feature matcher instead of LLM output alone.
 - [ ] #32: demo company rates are invented examples, and the backend Docker image with the detector runtime was never built. Build it once before demo day. Owner: Abdulrhman + Omar.
 - [ ] #32 wired requirement tagging and style directions to the phase 4 adapters before phase4-models was merged. Now that 4.2 and 4.3 are in main, run the app once and check that the real adapters load (req_clf `model.joblib` and style `clusters.npz` live on Drive). Owner: Abdulrhman + Omar.
@@ -37,17 +39,18 @@ _Last updated: 7 Dec 2026 (6.3 part 1: one-command run scripts, backend requirem
 
 ## Tasks not ticked yet
 - **Merged, acceptance pending:** 3.3 (live LLM run), 5.1 (40 scripted scenarios pass; live provider run missing), 5.3 (300-message set), 7.1 (LLM runs and user study)
-- **Open:** 6.1, 6.2, 6.3, 7.2, 7.3, 7.4
+- **Built, acceptance pending:** 6.3 (needs the public URL and a teammate running `start.bat` from a fresh clone)
+- **Open:** 7.2, 7.3, 7.4
 
 ## In progress
 - R2.15 (was R5.6) real estate edit messages: label addendum `docs/change_label_guide_real_estate.md` and build script are ready; **the ~300 messages must be written by people** (team and classmates) into `data/real_estate/change_requests_re/raw/<name>.csv`, then `08_change_requests_re.py build`, a second person fills `label_b`, then `kappa`. Open question in the guide: is "parking to the basement" `structural` or `feature` when the basement is new? Owner: Reham + Omar.
 - Real estate module plan: `docs/real_estate_plan.html` (switch to it from the App Maker plan header). Tasks renumbered into the same 8 phases (old R1 to R5 numbers map is on the page). Phase 2 is mostly done; phases 0, 1 and 3 to 7 are open. Decision taken: real estate lives in the same app, the same company dashboard and the same deployment as App Maker, with an App Maker | Real estate switch (R3.1, R6.1, R6.3). Build App Maker 6.2 and 6.3 with a `sector` field so this needs no rework.
 - For 9 Dec only the tasks tagged "9 Dec" on that page: R1.3, R2.12 review, R4.1 baseline valuation, R7.3 (done), R7.4 demo close.
 - **Platform design (Rawan, #48, merged 7 Dec):** shared identity, collapsible sidebar, landing, inner pages (projects, preview, editor, versions, settings), and UI-only pages for proposal (6.1), company dashboard (6.2) and login (visual only, no accounts). Editor and AI chat are in Arabic and English. Open items below.
-  - Proposal and company pages read real data (spec, `GET /sessions/{id}/scope`, versions). Submit, lock, withdraw, the inbox and the decisions stay disabled until 6.1 and 6.2 add their endpoints. Owner of 6.1/6.2: Omar.
   - `ImpactCard` and `ReferenceUpload` (teammates' components) are still English; translating them needs their owners.
 
 ## Recently done
+- 7 Dec: 6.1 and 6.2 (Omar), on the proposal and company pages from #48. 6.1: review checkbox, lock warning dialog, `POST /submit` freezes the version as an immutable submission; the API refuses messages, patches, undo and restore on a sent version (409); withdraw only before the studio opens it; reopen after changes requested or decline. 6.2: studio sign-in (`POST /auth/login`, accounts from `MUDRIK_COMPANY_USERS`, local demo `studio@demo.sa` / `mudrik-demo`, none in production), inbox with budget fit, risk flags and days waiting, App Maker | Real estate sector switch, review page (locked prototype, feasibility, estimate, similar past projects by feature overlap, history), decisions with comments pinned to features or screens and optional estimate override kept with the original; onboarding with all-or-nothing catalog CSV import and editable rates. Each company only sees its own data (404 for others, tested). 6.3 parts: JSON export (client and studio), print-to-PDF stylesheet, production Dockerfiles, `render.yaml`, `docs/deployment.md`. Evidence: `backend/tests/test_company_side.py` 15 tests; backend + ml 520 passed, 4 skipped; frontend typecheck, 13 unit tests, all 8 browser test files pass, including the new `proposal.e2e.mjs`.
 - 7 Dec: 6.3 part 1 (Omar): `start.bat` (Windows) and `scripts/run_local.sh` take a fresh clone to a running app in one command (venv, requirements, `npm ci`, `next build`, both servers, browser). `backend/requirements.txt` now pins `numpy`, `scikit-learn` and `joblib` (same pins as `ml/requirements.txt`); a clean venv imports `backend.main` again.
 - 7 Dec: R2.13 (was R5.4): `data/real_estate/clean/unit_sizes.csv`, typical rented unit area for all 189 Riyadh districts × 5 types from REGA rents (rent ÷ rent per m²). City medians: apartment 112 m², studio 40, floor 203, duplex 212, villa 300. 667 of 945 rows have a district value, the rest fall back to the city median (`source = city`). MOJ 2023 labelled apartments are about 1.2× larger and do not rank districts the same way; noted in the data card. #43.
 - 7 Dec: R2.14 (was R5.5): `data/real_estate/clean/dev_assumptions.json`, 15 development cost and timing items with source, date and confidence. Official: RETT 5% (ZATCA, law in force 10 Apr 2025), building permit 3 SAR/m² in Riyadh (MOMAH fee regulation), brokerage 2.5% (REGA), white land fee up to 10% on plots or owners with 5,000 m² or more (MOMAH), off-plan escrow rules and 5% reservation cap (REGA). 5 items left `null` for the interviews. #44.

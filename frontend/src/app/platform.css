@@ -340,6 +340,7 @@ a.mk-nav-item:hover{background:rgba(120,153,232,.08);color:var(--mk-text)}
 .mk-review-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
 .mk-review-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
 .mk-review-side>.mk-card:first-child{grid-column:1 / -1}
+.mk-review-side>.mk-decision{grid-column:1 / -1}
 .mk-mini-history{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.86rem}
 .mk-mini-history li{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .mk-mini-history small{flex-basis:100%}
@@ -486,3 +487,45 @@ a.mk-nav-item:hover{background:rgba(120,153,232,.08);color:var(--mk-text)}
   .mk-landing-actions .mk-btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){.mk *{transition:none!important}}
+
+/* 6.1 / 6.2: lock warning dialog, status banner, studio comments, inbox rows, review forms */
+.mk-modal-scrim{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(3,8,24,.7);backdrop-filter:blur(4px)}
+.mk-modal{max-inline-size:480px;display:flex;flex-direction:column;gap:12px}
+.mk-modal h2{display:flex;align-items:center;gap:8px;font-size:1.1rem}
+.mk-modal-actions,.mk-submit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mk-banner{display:flex;flex-direction:column;gap:10px;border-inline-start:4px solid var(--mk-accent)}
+.mk-banner-approved{border-inline-start-color:#46AA78}
+.mk-banner-changes_requested{border-inline-start-color:#A078E8}
+.mk-banner-declined,.mk-banner-withdrawn{border-inline-start-color:#DC5A5A}
+.mk-banner-submitted,.mk-banner-in_review{border-inline-start-color:#D6A342}
+.mk-error{border:1px solid rgba(220,90,90,.45);color:#F5C4C4;white-space:pre-line}
+.mk-ok{color:#9FE0BE}
+.mk-comments{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mk-comments li{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.mk .mk-row-btn{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:12px;align-items:center;inline-size:100%;padding:12px 14px;border:0;border-block-start:1px solid var(--mk-line);background:transparent;color:var(--mk-text);text-align:start}
+.mk .mk-row-btn:hover,.mk .mk-row-btn[aria-pressed=true]{background:rgba(52,88,181,.18)}
+.mk-row-btn strong{display:block}
+.mk-row-btn small{color:var(--mk-text-2)}
+.mk-field{display:flex;flex-direction:column;gap:6px;font-size:.86rem;color:var(--mk-text-2)}
+.mk .mk-field input,.mk .mk-field select,.mk .mk-field textarea{padding:9px 12px;border-radius:10px;border:1px solid var(--mk-line-strong);background:rgba(10,18,40,.65);color:var(--mk-text);font:inherit;text-align:start}
+.mk .mk-field textarea{min-block-size:70px;resize:vertical}
+.mk-field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mk-comment-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) auto;gap:8px;align-items:end}
+.mk-studio-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.mk-rates{display:flex;flex-direction:column;gap:8px}
+.mk-rates .mk-field-row{align-items:end}
+@media (max-width:760px){
+  .mk .mk-row-btn{grid-template-columns:1fr 1fr}
+  .mk-comment-row{grid-template-columns:1fr}
+}
+
+/* 6.3 export: "Print / save as PDF" prints the page content only, on white paper */
+@media print{
+  body:has(.mk){background:#fff}
+  .mk{background:#fff !important;color:#111 !important;--mk-text:#111;--mk-text-2:#444;--mk-line:#ccc;--mk-line-strong:#999}
+  .mk-sidebar,.mk-topbar,.mk-scrim,.mk-skip,.mk-no-print,.mk-page-actions,.mk-decision,.mk-modal-scrim,.mk-onboarding{display:none !important}
+  .mk-shell{display:block !important}
+  .mk-body{margin:0 !important;padding:0 !important}
+  .mk-card{background:#fff !important;box-shadow:none !important;border:1px solid #ccc !important;break-inside:avoid}
+  .mk-badge{color:#111 !important;background:#eee !important;border-color:#bbb !important}
+}

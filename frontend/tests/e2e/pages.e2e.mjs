@@ -1,5 +1,5 @@
 // Platform pages on a real session (backend running, no LLM provider): projects, preview, editor,
-// versions, settings. Each page reads the API; nothing is invented.
+// versions, settings, proposal, company sign-in, login. Each page reads the API; nothing is invented.
 import {API, BASE, scenario, sleep} from './cdp.mjs';
 
 await scenario('platform pages', 9338, async (b, expect) => {
@@ -60,26 +60,31 @@ await scenario('platform pages', 9338, async (b, expect) => {
   await b.waitFor(`[...document.querySelectorAll('.mk-badge')].some(x => x.textContent.includes('متصل'))`);
   expect(true, 'settings shows the live server status');
 
-  // proposal: real spec + scope report; submitting is task 6.1, so it is disabled, not faked
+  // proposal: real spec + scope report; sending is behind the review checkbox (full flow in proposal.e2e.mjs)
   await b.goto(BASE + '/proposal');
   await b.waitFor(`document.querySelector('.mk-big')`);
   const cols = await b.evaluate(`[...document.querySelectorAll('.mk-feature-col')].map(c => c.querySelectorAll('.mk-flist li').length)`);
   expect(cols.join() === '12,1,0', 'features grouped included / needs review / out of scope: ' + cols.join());
   expect(await b.evaluate(`document.querySelector('.mk-big').textContent.includes('26,752')`), 'estimate comes from the scope API');
-  expect(await b.evaluate(`[...document.querySelectorAll('.mk-submit button, .mk-submit input')].every(x => x.disabled)`), 'send, withdraw and the review checkbox are disabled');
+  expect(await b.evaluate(`!document.querySelector('.mk-submit input').disabled && document.querySelector('.mk-submit .mk-btn-primary').disabled`), 'review checkbox enabled, send disabled until it is ticked');
   expect(await b.evaluate(`document.querySelector('.mk-track li[data-status=now] strong')?.textContent`) === 'التعديلات', 'progress tracker: editing = edits stage');
 
-  // company: no submissions endpoint, so an empty inbox and disabled decisions
+  // company: studio data needs sign-in, so the dashboard shows the sign-in form and no inbox
+  await b.evaluate(`localStorage.removeItem('mudrik.studio')`);
   await b.goto(BASE + '/company');
-  await b.waitFor(`document.querySelector('.mk-review-grid .mk-proposal-title h2')?.textContent === 'Bunn'`);
-  expect(await b.evaluate(`!!document.querySelector('.mk-table-empty')`), 'inbox is empty (nothing sent)');
-  expect(await b.evaluate(`[...document.querySelectorAll('.mk-decision button')].every(x => x.disabled)`), 'decision buttons are disabled');
-  expect(await b.evaluate(`[...document.querySelectorAll('.mk-stat strong')].every(s => s.textContent === '—')`), 'no invented counters');
+  await b.waitFor(`document.querySelector('.mk-login-card input[type=password]')`);
+  expect(await b.evaluate(`!document.querySelector('.mk-inbox')`), 'no inbox before the studio signs in');
 
-  // login: design only, nothing is sent
+  // login: clients need no account (nothing is sent); a wrong studio password is refused by the API
   await b.goto(BASE + '/login');
   await b.waitFor(`document.querySelector('.mk-login-card form')`);
   await b.click('.mk-login-card form button[type=submit]'); await sleep(200);
-  expect(await b.evaluate(`document.querySelector('.mk-login-warn')?.textContent.includes('غير مفعّل') && location.pathname === '/login'`), 'sign-in says it is not enabled and stays on the page');
+  expect(await b.evaluate(`document.querySelector('.mk-login-warn')?.textContent.includes('لا يحتاجون') && location.pathname === '/login'`), 'client sign-in says no account is needed and stays on the page');
   expect(await b.evaluate(`document.querySelector('[data-action=guest]').getAttribute('href')`) === '/projects', 'demo visitor opens My projects');
+  await b.click('.mk-login-role button:nth-child(2)'); await sleep(200);
+  await b.fill('.mk-login-card input[type=email]', 'studio@demo.sa');
+  await b.fill('.mk-login-card input[type=password]', 'wrong-password');
+  await b.click('.mk-login-card form button[type=submit]');
+  await b.waitFor(`document.querySelector('.mk-login-warn')?.textContent.length > 0`);
+  expect(await b.evaluate(`location.pathname === '/login' && !localStorage.getItem('mudrik.studio')`), 'a wrong studio password is refused');
 });
