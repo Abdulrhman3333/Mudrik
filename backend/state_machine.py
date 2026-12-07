@@ -28,7 +28,7 @@ ALLOWED: dict[State, set[State]] = {
     State.GENERATING: {State.EDITING, State.INTAKE},  # INTAKE: generation failed, keep collecting
     State.EDITING: {State.IMPACT, State.DIAGNOSING, State.READY},
     State.IMPACT: {State.EDITING},
-    State.DIAGNOSING: {State.EDITING},
+    State.DIAGNOSING: {State.EDITING, State.IMPACT},
     State.READY: {State.SUBMITTED, State.EDITING},
     State.SUBMITTED: {State.IN_REVIEW, State.WITHDRAWN},
     State.IN_REVIEW: {State.APPROVED, State.CHANGES, State.DECLINED},

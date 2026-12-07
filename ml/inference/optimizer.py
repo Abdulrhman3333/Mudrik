@@ -104,7 +104,10 @@ def optimize_scope(features: list[dict], budget_sar: float) -> dict:
     original = _option('original', list(by_id), by_id, budget_sar)
     musts = [f['id'] for f in features if f['priority'] == 'must']
     leanest = _option('leanest_mvp', _closure(musts, by_id), by_id, budget_sar)
-    if original['within_budget']:
+    if violations(leanest['feature_ids'], features, budget_sar)['two_variants']:
+        return {'status': 'infeasible', 'budget_sar': budget_sar, 'original': original,
+                'best_within_budget': None, 'leanest_mvp': None}
+    if original['within_budget'] and not violations(original['feature_ids'], features, budget_sar)['two_variants']:
         return {'status': 'fits', 'budget_sar': budget_sar, 'original': original,
                 'best_within_budget': original, 'leanest_mvp': leanest}
     best = _solve(features, budget_sar, by_id)

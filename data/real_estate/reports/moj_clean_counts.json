@@ -1,14 +1,13 @@
 {
- "dropped_duplicate_file_rows": 47518,
- "rows_all_regions": 624746,
+ "rows_all_regions": 732276,
  "q1_2025_rows_all_regions": 65729,
  "dropped_repeated_ref_no": 5,
- "riyadh_residential_rows": 138163,
- "district_id_match_rate": 0.9512,
- "flag_multi_property": 1566,
- "flag_price_lt_10k": 61,
+ "riyadh_residential_rows": 145495,
+ "district_id_match_rate": 0.9519,
+ "flag_multi_property": 1650,
+ "flag_price_lt_10k": 68,
  "flag_area_le_0": 1,
- "flag_ppm2_outlier": 3361,
+ "flag_ppm2_outlier": 3476,
  "check_2025q1_single_rows": 14425,
  "check_2025q1_median_ppm2": 2272.0,
  "rows_per_quarter": {
@@ -21,9 +20,11 @@
   "2024Q3": 18976,
   "2024Q4": 18417,
   "2025Q1": 14600,
+  "2025Q2": 5832,
   "2025Q3": 6765,
   "2025Q4": 4367,
-  "2026Q1": 2597
+  "2026Q1": 2597,
+  "2026Q2": 1500
  },
- "rows_out": 138163
+ "rows_out": 145495
 }

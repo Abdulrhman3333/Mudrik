@@ -7,16 +7,17 @@ Owner: Reham. Models that read these files: Omar (R3). Built 6 Dec 2026.
 ## Read this first: the three biggest data problems
 
 1. **MOJ has no property type after 2023-Q3.** One MOJ price per m² mixes land, villas and apartments (two separate price clusters in some busy districts; notebook finding 2). Type-specific prices come from REGA (`district_prices.csv`), not MOJ.
-2. **Gaps in time.** `MOJ-Sales-2025-Q2.csv` is a copy of 2024-Q2 (47,211 of its 47,518 reference numbers are in 2024-Q2, and every date is April to June 2024), so MOJ has no 2025-Q2. REGA's 2025-Q4 and 2026-Q1 sales files have no district column, so REGA district prices stop at 2025-Q3. The last MOJ quarters are small (2025-Q4: 4,367 rows; 2026-Q1: 2,597).
-3. **Thin cells.** 22% of REGA district × type × quarter cells have fewer than 3 deeds, and 30% of MOJ district × quarter cells have fewer than 10 deals. They are marked `thin`, not dropped or silently averaged.
+2. **Riyadh fades out of MOJ after 2025-Q1, and REGA districts stop at 2025-Q3.** Riyadh was 22–32% of all MOJ deals until 2025-Q1 (15,626 deals), then 15% in 2025-Q2, 9% in 2026-Q1, 5% in 2026-Q2 and one deal in 2026-Q3, while other cities keep reporting (notebook finding 7). The cause is unknown (one guess, not checked: Riyadh deeds moving to the Real Estate Registry), so every MOJ trend after 2025-Q2 carries this caveat. REGA's 2025-Q4 and 2026-Q1 sales files have no district column. So there is no good district-level Riyadh price data after 2025-Q3; finding one is the main data gap. (The mirror's `MOJ-Sales-2025-Q2.csv` was a copy of 2024-Q2; it was replaced by the real file from open.data.gov.sa and kept in `raw/moj/excluded/`.)
+3. **Thin cells.** 22% of REGA district × type × quarter cells have fewer than 3 deeds, and 33% of MOJ district × quarter cells have fewer than 10 deals. They are marked `thin`, not dropped or silently averaged.
 
-Also: **no Bayut listings yet.** bayut.sa answered HTTP 401 to the scraper on the first request, so it stopped (see `listings_riyadh.csv` below). Zoning rules are `verified: false` until a second person checks them.
+Also: **Bayut listings are paused.** bayut.sa answered HTTP 401 to the scraper on the first request, so it stopped and we do not work around it (see `listings_riyadh.csv` below). Unit sizes will come from REGA rent data instead (R5.4). Zoning rules are `verified: false` until a second person checks them.
 
 ## Folder
 
 ```
 raw/                  downloaded files, unchanged (tracked in Git)
-  moj/                MOJ deals, one CSV per quarter, 2023-Q1 to 2026-Q1
+  moj/                MOJ deals, one CSV per quarter, 2023-Q1 to 2026-Q3
+  moj/excluded/       the mirror's bad 2025-Q2 file (a copy of 2024-Q2), kept for the record, not read
   rega/sales/         REGA sales indicators, Riyadh region, 2024-Q1 to 2026-Q1
   rega/rental/        REGA rental indicators, Riyadh region, 2025-Q1 to 2026-Q1
   kapsarc/            GASTAT price and construction cost indices (via KAPSARC)
@@ -27,8 +28,8 @@ raw/                  downloaded files, unchanged (tracked in Git)
 clean/                the 8 outputs below (tracked)
 reports/              audit and intermediate tables written by the scripts
 scripts/              01–05 build everything in clean/; scrape_bayut.py, parse_bayut.py
-notebooks/            01_eda_riyadh.ipynb: six findings, one chart each
-figures/              charts from the notebook, for the slides
+notebooks/            01_eda_riyadh.ipynb: seven findings, one chart each
+figures/              charts from the notebook (local only: data/**/*.png is git-ignored; slide PNGs are in docs/slides/real_estate/)
 raw_checksums.txt     sha256 of every raw file
 clean_checksums.txt   sha256 of every clean file
 ```
@@ -43,34 +44,36 @@ python data/real_estate/scripts/03_districts.py      # district names map + geoj
 python data/real_estate/scripts/04_clean_moj.py      # sales_riyadh.parquet
 python data/real_estate/scripts/05_model_tables.py   # district_prices, rents, price_index, ppm2_today
 jupyter nbconvert --to notebook --execute --inplace data/real_estate/notebooks/01_eda_riyadh.ipynb
+cd data/real_estate && sha256sum -c raw_checksums.txt clean_checksums.txt   # every line should say OK
 ```
 
 On Windows, if you get `FileNotFoundError` from long paths, map the repo to a drive letter first (`subst R: <repo path>`) and run from `R:\`.
 
 ## Data cards
 
-Every card: synthetic share **0%** (all rows are real published data or read from official documents). Checksums are in `raw_checksums.txt` (raw) and `clean_checksums.txt` (clean).
+Every card: synthetic share **0%** (all rows are real published data or read from official documents). Checksums are in `raw_checksums.txt` (raw) and `clean_checksums.txt` (clean). All CSVs are written with Unix line endings (`lineterminator`), so the checksums verify on Windows, Mac and Linux.
 
 ### 1. `clean/sales_riyadh.parquet`
 
 | | |
 |---|---|
 | One row | one MOJ registered sale (deal) |
-| Source | Ministry of Justice open data (open.data.gov.sa), via the unmodified mirror github.com/civillizard/Saudi-Real-Estate-Data (commit b3530b6; every raw file byte-identical) |
+| Source | Ministry of Justice open data (open.data.gov.sa). 2023-Q1 to 2026-Q1 came via the unmodified mirror github.com/civillizard/Saudi-Real-Estate-Data (commit b3530b6); 2025-Q2, 2026-Q2 and 2026-Q3 were downloaded from open.data.gov.sa directly |
 | License | KSA Open Data License; cite MOJ as the source (see `raw/LICENSE-DATA.md`) |
 | Downloaded | Dec 2026 |
-| Period | 2023-01-01 to 2026-03-31, no 2025-Q2 |
-| Rows | 138,163 (Riyadh city, residential), from 624,746 rows nationwide |
+| Period | 2023-01-01 to 2026-09-30 (Riyadh coverage thin after 2025-Q1, see problem 2) |
+| Rows | 145,495 (Riyadh city, residential), from 732,276 rows nationwide |
 | Columns | ref_no, date, quarter, district_id, district_raw, class, type_2023, n_props, price_sar, area_m2, ppm2, flag, source_file, ppm2_today |
 | Built by | `scripts/04_clean_moj.py`, then `05_model_tables.py` adds `ppm2_today` |
 
 Issues and how they were handled:
-- `MOJ-Sales-2025-Q2.csv` dropped as a duplicate of 2024-Q2 (47,518 rows); 5 repeated reference numbers dropped.
-- Rows per quarter: 2023Q1 6,480 · Q2 8,316 · Q3 12,380 · Q4 15,185 · 2024Q1 17,239 · Q2 12,841 · Q3 18,976 · Q4 18,417 · 2025Q1 14,600 · Q3 6,765 · Q4 4,367 · 2026Q1 2,597. The low 2023 counts are as published, not fixed.
-- `ppm2` only when `n_props == 1` and area > 0. Flags (rows kept): multi_property 1,566 · price_lt_10k 61 · area_le_0 1 · ppm2_outlier 3,361 (outside the 1st–99th percentile of its own district and year). `flag` is an empty string when the row is clean; several flags are joined with `;`.
-- `district_id` match rate 95.1%. `type_2023` exists only up to 2023-Q3.
+- The mirror's `MOJ-Sales-2025-Q2.csv` (47,518 rows, all dated April–June 2024; 47,211 reference numbers also in 2024-Q2) was replaced by the official 2025-Q2 file and moved to `raw/moj/excluded/`. `reports/moj_file_audit.csv` now shows every file as ok. 5 repeated reference numbers dropped.
+- Rows per quarter: 2023Q1 6,480 · Q2 8,316 · Q3 12,380 · Q4 15,185 · 2024Q1 17,239 · Q2 12,841 · Q3 18,976 · Q4 18,417 · 2025Q1 14,600 · Q2 5,832 · Q3 6,765 · Q4 4,367 · 2026Q1 2,597 · Q2 1,500 · Q3 0. The low 2023 counts and the drop after 2025-Q1 are as published, not fixed.
+- `ppm2` only when `n_props == 1` and area > 0. Flags (rows kept): multi_property 1,650 · price_lt_10k 68 · area_le_0 1 · ppm2_outlier 3,476 (outside the 1st–99th percentile of its own district and year). `flag` is an empty string when the row is clean; several flags are joined with `;`.
+- `district_id` match rate 95.2%. `type_2023` exists only up to 2023-Q3.
 - Plan check reproduced exactly: 2025-Q1 has 65,729 rows nationwide, 14,425 Riyadh single-property residential deals, median 2,272 SAR/m².
-- Not done yet: matching two quarters against open.data.gov.sa by hand (the portal needs a browser).
+- **Checked against the official portal (6 Dec 2026):** the 2024-Q1 and 2025-Q1 CSVs downloaded from open.data.gov.sa (MOJ datasets "الصفقات العقارية 2024 الربع الأول" and "2025 الربع الأول") have the same SHA256 and size as our raw files (7,737,267 and 8,629,226 bytes; 59,099 and 65,729 rows). The mirror's files are the government files, unchanged.
+- **The real 2025-Q2 exists on the portal** (dataset `ad218919-2014-4917-a85d-d4ec1a43c050`): 42,518 rows dated 2025-04-01 to 2025-06-30, SHA256 `de0d53a1…8b97`. It is now `raw/moj/MOJ-Sales-2025-Q2.csv`. Also added from the portal: 2026-Q2 (34,664 rows, SHA256 `83a2f1d8…f1e4`) and 2026-Q3 (30,348 rows, `aa290f55…aff1`).
 
 Example row:
 ```
@@ -168,7 +171,7 @@ Example row (names):
 | One row | one Bayut for-sale listing (villa, apartment or land) |
 | Source | bayut.sa search result pages only (robots.txt allows them; Aqar blocks its search pages, so no Aqar) |
 | Columns | listing_id, type, district_id, district_raw, area_m2, asking_price_sar, ppm2_asking, beds, scraped_at |
-| Status | **Blocked.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. No pages, no rows. |
+| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (R5.4). |
 
 How it will work once there are saved pages: `parse_bayut.py` reads `raw/bayut_html/` offline, writes `raw/bayut/items.jsonl` with every contact field and phone number removed (tested on a sample record), and writes this CSV with property fields only. The price is an **asking** price, not a sale price. Scraper settings: 4–7 s between pages, at most 30 pages per type, stops on 401/403/429.
 
@@ -179,10 +182,10 @@ How it will work once there are saved pages: `parse_bayut.py` reads `raw/bayut_h
 | One row | quarter |
 | Source | GASTAT real estate price index for the Riyadh region (2023 = 100) and the construction cost index, via KAPSARC (`raw/kapsarc/`) |
 | License | GASTAT open data via the KAPSARC data portal; cite GASTAT |
-| Period | 2023-Q1 to 2026-Q1 (13 rows) |
+| Period | 2023-Q1 to 2026-Q3 (15 rows) |
 | Columns | quarter, re_index, build_cost_index, filled, source |
 
-Issues: the real estate index ends at 2025-Q3 (110.91); later quarters carry that value forward and are marked in `filled`. The construction cost index is monthly, averaged to quarters, gaps filled forward then backward. `ppm2_today = ppm2 × index(2026-Q1) ÷ index(quarter)`. Both raw `ppm2` and `ppm2_today` are kept: say which one a model uses.
+Issues: the real estate index ends at 2025-Q3 (110.91); later quarters carry that value forward and are marked in `filled`. The construction cost index is monthly, averaged to quarters, gaps filled forward then backward. `ppm2_today = ppm2 × index(2026-Q3) ÷ index(quarter)` (2026-Q3 carries the 2025-Q3 value, so "today" is effectively 2025-Q3 prices). Both raw `ppm2` and `ppm2_today` are kept: say which one a model uses.
 
 Example row:
 ```
@@ -191,10 +194,9 @@ Example row:
 
 ## EDA
 
-`notebooks/01_eda_riyadh.ipynb` runs top to bottom on a fresh kernel and saves six charts to `figures/`. Headlines: thin cells need a fallback; MOJ mixes types; built units sell at about 1.7–1.8× land per m²; the city median is moved by mix, not only prices; gross rental yield is about 3–6% (apartments 4.3%, villas 4.5%); land price varies about 50-fold across districts. The asking-vs-sold finding waits for Bayut data.
+`notebooks/01_eda_riyadh.ipynb` runs top to bottom on a fresh kernel and saves seven charts to `figures/`. Headlines: thin cells need a fallback; MOJ mixes types; built units sell at about 1.7–1.8× land per m²; the city median is moved by mix, not only prices; gross rental yield is about 3–6% (apartments 4.3%, villas 4.5%); land price varies about 90-fold across districts (150 to 13,750 SAR/m²); Riyadh almost disappears from MOJ after 2025-Q1. The asking-vs-sold finding waits for Bayut data.
 
 ## Still to do by hand
 
-- Match two MOJ quarters against open.data.gov.sa (row count and checksum).
+- Find Riyadh deal data after 2025-Q1 (check REGA's Real Estate Registry open data; ask REGA if needed).
 - Second person checks `zoning_rules.json` against the PDF pages and the 15 manual district aliases.
-- Team lead decides what to do about Bayut (HTTP 401).

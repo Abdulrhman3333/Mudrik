@@ -15,11 +15,10 @@ provider"). Without one the API answers `not_configured` and the script stops wi
     python -m scripts.replay_gold --in-process --n 10
 
 Message modes:
-- joined (default): all of a scenario's client messages are sent as one chat message. Until the
-  slot checker (5.1) decides when to generate, every intake message builds a prototype at once,
-  so sending them one by one would build from the first message only.
+- joined (default): all of a scenario's client messages are sent as one chat message. The slot checker may ask follow-up questions after this
+  message, so a joined scenario can finish without a prototype.
 - sequential: one message per round, as a client types them; reports the round in which the
-  first prototype appeared. Use it once 5.1 is in place.
+  first prototype appeared. A scenario can still end while clarification is pending; report it as such.
 
 Scoring notes: expected_feature_ids include catalog dependencies (docs/gold_scenarios.md), so the
 features compared are every *included* feature with a catalog id, whatever its source.

@@ -14,6 +14,10 @@ def send(monkeypatch, prediction, text='ابي اضيف تتبع الطلب'):
             raise prediction
         return prediction
     monkeypatch.setattr('backend.orchestrator.predict_change', fake)
+    class ChangeDraft:
+        def extract(self, messages, schema):
+            return {'edits': [{'op': 'add_feature', 'target': 'reorder'}]}
+    monkeypatch.setattr('backend.main.llm_factory', ChangeDraft)
     sid = client.post('/sessions').json()['id']
     return client.post(f'/sessions/{sid}/messages', json={'text': text}).json()
 

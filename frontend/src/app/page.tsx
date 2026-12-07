@@ -1,14 +1,18 @@
 'use client';
 // 3.2/3.4: client workspace. Chat and edit panel on one side, the prototype iframe in a phone frame on the other.
 import {useCallback, useEffect, useRef, useState} from 'react';
+import ImpactCard from '../components/ImpactCard';
+import ReferenceUpload from '../components/ReferenceUpload';
 import EditPanel from '../components/EditPanel';
 import {createIntakeSession, createSession, sendMessage, type SessionView} from '../lib/api';
 import type {AppSpec} from '../lib/contracts';
 import {isFromPreview, type ToPreview} from '../lib/previewBridge';
 
 export default function Home() {
+  const activeSession = useRef<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [session, setSession] = useState<{id: string; state: string; mode: string} | null>(null);
+  const [pending,setPending] = useState<SessionView['pending']>(null);
   const [spec, setSpec] = useState<AppSpec | null>(null);
   const [version, setVersion] = useState<number | null>(null);
   const [editMode, setEditMode] = useState(false);
@@ -35,7 +39,9 @@ export default function Home() {
   }, [pushSpec]);
 
   const onChange = useCallback((view: SessionView, message: string) => {
+    if (view.id !== activeSession.current) return;
     if (view.spec) setSpec(view.spec);
+    setPending(view.pending);
     setVersion(view.version);
     setSession(s => (s ? {...s, state: view.state} : s));
     setNote(message);
@@ -45,7 +51,7 @@ export default function Home() {
     setBusy(true);
     try {
       const s = await createSession();
-      setSession({id: s.id, state: s.state, mode: s.mode});
+      activeSession.current = s.id; setPending(null); setSession({id: s.id, state: s.state, mode: s.mode});
       setSpec(s.spec); setVersion(s.spec.spec_version); setSelectedId(null);
       setNote('Fixture session created (hand-written coffee spec, not AI output).');
     } catch (e) { setNote(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
@@ -61,7 +67,7 @@ export default function Home() {
             setBusy(true);
             try {
               const s = await createIntakeSession();
-              setSession({id: s.id, state: s.state, mode: s.mode}); setSpec(null); setVersion(null); setSelectedId(null);
+              activeSession.current = s.id; setPending(null); setSession({id: s.id, state: s.state, mode: s.mode}); setSpec(null); setVersion(null); setSelectedId(null);
               setNote('New session: describe the app you want.');
             } catch (e) { setNote(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
           }}>Start from chat</button>
@@ -84,11 +90,14 @@ export default function Home() {
           {session && <p className="muted">Session {session.id} · {session.state} · {session.mode} · v{version}</p>}
           <p role="status">{note}</p>
         </div>
-        {session && spec && version !== null && (
-          <EditPanel sessionId={session.id} spec={spec} version={version} editMode={editMode}
+        {session && spec && version !== null && !pending && (
+          <EditPanel key={session.id} sessionId={session.id} spec={spec} version={version} editMode={editMode}
             onEditMode={on => { setEditMode(on); if (!on) setSelectedId(null); }}
             selectedId={selectedId} onClearSelection={() => setSelectedId(null)} onChange={onChange} onNote={setNote} />
         )}
+        {session && version !== null && (pending ?
+          <ImpactCard key={pending.id} sessionId={session.id} version={version} pending={pending} onChange={onChange} onNote={setNote}/> :
+          session.state === 'editing' && <ReferenceUpload key={session.id} sessionId={session.id} version={version} onChange={onChange} onNote={setNote}/>)}
         <p><a href="/proposal">Proposal placeholder</a> · <a href="/company">Company placeholder</a></p>
       </section>
       <section className="workspace-phone">
