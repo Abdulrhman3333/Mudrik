@@ -787,8 +787,10 @@ ar:[
 /* ---------- state ---------- */
 let lang=store.get("mudrik_plan_lang","en");
 let filter="all";
-// Tasks merged into main with acceptance evidence. Phase 5 draft PR #32 stays unticked until review and merge. A tick or untick in the browser overrides these.
-const REPO_DONE={"0.1":true,"0.2":true,"0.3":true,"0.4":true,"1.1":true,"1.2":true,"1.3":true,"2.1":true,"2.2":true,"2.3":true,"2.4":true,"2.5":true,"4.1":true,"4.4":true,"5.4":true};
+// Tasks merged into main with acceptance evidence (7 Dec 2026: #32, #38 to #40 and phase4-models merged).
+// Still open on purpose: 3.3 (needs a live LLM run), 5.1 (live provider), 5.3 (300-message set), phase 6, 7.1 to 7.4.
+// A tick or untick in the browser overrides these.
+const REPO_DONE={"0.1":true,"0.2":true,"0.3":true,"0.4":true,"1.1":true,"1.2":true,"1.3":true,"2.1":true,"2.2":true,"2.3":true,"2.4":true,"2.5":true,"3.1":true,"3.2":true,"3.4":true,"3.5":true,"4.1":true,"4.2":true,"4.3":true,"4.4":true,"4.5":true,"4.6":true,"5.2":true,"5.4":true,"5.5":true};
 let doneMap=Object.assign({},REPO_DONE,store.get("mudrik_done",{}));
 let names=store.get("mudrik_names",{});
 let start=store.get("mudrik_start","2026-12-05");
