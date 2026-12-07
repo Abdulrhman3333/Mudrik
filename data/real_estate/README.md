@@ -4,7 +4,7 @@ Data for the real estate side of Mudrik: what a plot in Riyadh is worth, what ca
 
 Owner: Reham. Models that read these files: Omar (R3). Built 6 Dec 2026.
 
-Plan and task list: `docs/real_estate_plan.html`. Task numbers changed on 7 Dec 2026 to follow the App Maker plan's 8 phases (R1.x and R2.x are now R0.1 and R2.1 to R2.10, R3 is R4, R5.x is R2.11 to R2.16 and R7.3); the page has the full old-to-new map. This README still uses the old numbers.
+Plan and task list: `docs/real_estate_plan.html`; workflow: `docs/real_estate_workflow.html`. On 7 Dec 2026 the real estate module changed customer to engineering design offices (a needs brief and a design preview before the concept). The brief reads `zoning_rules.json`, `build_costs.csv`, `dev_assumptions.json` (permit fee) and the gold plots; the market data files (MOJ, REGA prices and rents, unit sizes, districts) are kept but not used by it. Open data tasks are now RE-H1 to RE-H5 (RE-H2 was R2.12, RE-H4 was R2.15, RE-H5 was R2.16); this README still uses the older numbers below.
 
 ## Read this first: the three biggest data problems
 
