@@ -21,6 +21,7 @@ class SessionView(_Strict):
     version: int | None
     pending: dict | None = None
     mode: Literal['fixture', 'live'] = 'fixture'
+    studio: dict | None = None  # {'slug', 'name'} of the studio this project is for
 
 
 class MessageView(SessionView):
@@ -65,9 +66,9 @@ class PatchIn(_Strict):
 
 # ---- 6.1 / 6.2 / 6.3 -------------------------------------------------------------------------
 class SubmitIn(ExpectedVersion):
-    """Send the proposal. ``reviewed`` is the 'I reviewed the features and screens' checkbox."""
+    """Send the proposal to the project's studio. ``reviewed`` is the 'I reviewed the features and
+    screens' checkbox."""
     reviewed: bool
-    sector: Literal['app_maker', 'real_estate'] = 'app_maker'
 
 
 class CommentIn(_Strict):
@@ -93,6 +94,32 @@ class DecisionIn(_Strict):
 class LoginIn(_Strict):
     email: str = Field(min_length=3, max_length=200)
     password: str = Field(min_length=1, max_length=200)
+
+
+class SignupIn(LoginIn):
+    name: str = Field(default='', max_length=200)
+
+
+class IntakeIn(_Strict):
+    """Which studio the new project is for (its link name, e.g. from /start/<studio>)."""
+    studio: str = Field(min_length=1, max_length=64)
+
+
+class ProfileIn(_Strict):
+    minimum_project_sar: float | None = Field(default=None, ge=0)
+    typical_timeline_weeks: list[int] | None = Field(default=None, min_length=2, max_length=2)
+    integrations: list[str] | None = Field(default=None, max_length=40)
+
+
+class PastProjectIn(_Strict):
+    id: str = Field(pattern=r'^[a-z0-9_-]{1,64}$')
+    title: str = Field(min_length=1, max_length=200)
+    category: Literal['ordering', 'booking', 'listings']
+    description: str = Field(default='', max_length=2000)
+    features: list[str] = Field(default_factory=list, max_length=200)
+    platforms: list[Literal['ios', 'android', 'web']] = Field(min_length=1)
+    actual_hours: float | None = Field(default=None, gt=0)
+    duration_weeks: float | None = Field(default=None, gt=0)
 
 
 class RateIn(_Strict):

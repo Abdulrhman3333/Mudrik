@@ -529,3 +529,12 @@ a.mk-nav-item:hover{background:rgba(120,153,232,.08);color:var(--mk-text)}
   .mk-card{background:#fff !important;box-shadow:none !important;border:1px solid #ccc !important;break-inside:avoid}
   .mk-badge{color:#111 !important;background:#eee !important;border-color:#bbb !important}
 }
+
+/* Accounts: signed-in box in the sidebar */
+.mk-account{position:relative}
+.mk .mk-account-out{margin-inline-start:auto;inline-size:32px;block-size:32px}
+.mk-shell[data-collapsed=true] .mk-account-out{display:none}
+.mk .mk-studio-pick select{min-inline-size:200px}
+.mk-device-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-block-size:520px;text-align:center;padding:24px;color:var(--mk-text-2)}
+.mk fieldset.mk-field{border:0;padding:0;margin:0;min-inline-size:0}
+.mk fieldset.mk-field label{display:inline-flex;align-items:center;gap:4px;color:var(--mk-text)}

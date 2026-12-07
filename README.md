@@ -25,14 +25,15 @@ Their real alternative today is a free Figma mockup plus WhatsApp. Mudrik beats 
 - `data/` small starter templates and dataset guides; store real data outside Git.
 - `models/` artifact instructions only; `docs/` member briefs and project deliverables.
 
-## Run it (one command)
+## Run it
 Needs Python 3.10+ (3.11 recommended) and Node 20+ (22 recommended), and internet the first time.
 ```bash
 git clone https://github.com/oShuail/Mudrik.git && cd Mudrik
-start.bat                      # Windows (or double-click it)
-bash scripts/run_local.sh      # macOS / Linux
+# optional: a .env file with DATABASE_URL=<Supabase Session pooler URI> (else a local SQLite file is used)
+start.bat                      # Windows (or double-click it); macOS / Linux: bash scripts/run_local.sh
+python -m scripts.create_studio --name "Riyadh Apps" --slug riyadh-apps --email admin@riyadhapps.sa
 ```
-It creates `.venv`, installs `backend/requirements.txt`, runs `npm ci` and `next build`, starts the API on http://localhost:8000 and the app on http://localhost:3000, and opens the browser. Add `-Dev` (Windows) or `--dev` for hot reload, `-SkipInstall` / `--skip-install` to reuse installed packages. Data lives in memory: restarting the API clears every project.
+`start.bat` creates `.venv`, installs `backend/requirements.txt`, runs `npm ci` and `next build`, starts the API on http://localhost:8000 and the app on http://localhost:3000, and opens the browser (`-Dev` for hot reload, `-SkipInstall` to reuse packages). Studios are created by the team with `create_studio` (it asks for the admin password); clients sign up in the app or through the studio's link `/start/<slug>`. Details: `docs/deployment.md`.
 
 ## Local quick start, step by step (fixture mode)
 Requires Python 3.11 and Node 22, or Docker Compose. From the repo root:

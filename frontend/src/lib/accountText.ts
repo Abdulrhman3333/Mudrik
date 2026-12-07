@@ -1,0 +1,71 @@
+// Text of sign-in, sign-up, the studio link page, account gates and the studio setup forms (ar, en).
+import type {PlatformLang} from './platformText';
+
+const ar = {
+  signIn: 'تسجيل الدخول', signUp: 'إنشاء حساب', signOut: 'تسجيل الخروج',
+  email: 'البريد الإلكتروني', password: 'كلمة المرور', name: 'الاسم',
+  emailPh: 'name@example.com', passwordHint: '8 أحرف على الأقل',
+  signInTitle: 'تسجيل الدخول', signInBody: 'ادخل إلى مشاريعك، أو إلى لوحة شركتك إذا كان حسابك حساب شركة.',
+  signUpTitle: 'إنشاء حساب عميل', signUpBody: 'حساب واحد لكل مشاريعك مع الشركات.',
+  noAccount: 'ما عندك حساب؟', haveAccount: 'عندك حساب؟',
+  studioNote: 'حسابات الشركات ينشئها فريق مُدرك. تواصل معنا لإضافة شركتك.',
+  busy: 'لحظة…', wrong: 'البريد أو كلمة المرور غير صحيحة.',
+  needSignIn: 'سجّل الدخول أولاً', needSignInBody: 'مشاريعك محفوظة في حسابك. سجّل الدخول أو أنشئ حساباً للمتابعة.',
+  studioOnly: 'هذه الصفحة لحسابات الشركات', studioOnlyBody: 'أنت داخل بحساب عميل. سجّل الدخول بحساب الشركة لفتح اللوحة.',
+  clientOnly: 'هذه الصفحة للعملاء', clientOnlyBody: 'أنت داخل بحساب شركة. لوحة الشركة فيها طلبات العملاء.',
+  goCompany: 'لوحة الشركة', goProjects: 'مشاريعي',
+  signedInAs: 'مسجّل باسم',
+  roles: {client: 'عميل', reviewer: 'مراجع في الشركة', admin: 'مدير الشركة'} as Record<string, string>,
+  startTitle: (name: string) => `ابدأ مشروعك مع ${name}`,
+  startBody: 'صف فكرة تطبيقك في المحادثة، وجرّب النموذج، ثم أرسل المقترح للشركة.',
+  startButton: 'ابدأ مشروعاً جديداً',
+  unknownStudio: 'رابط الشركة غير صحيح', unknownStudioBody: 'تأكد من الرابط مع الشركة.',
+  studio: 'الشركة', chooseStudio: 'اختر الشركة', noStudios: 'لا توجد شركات بعد.',
+  pickFirst: 'اختر الشركة التي تريد العمل معها أولاً.',
+  chatOnHold: 'المحادثة الذكية قيد التطوير: يُنشأ المشروع لكن النموذج الأول يأتي من المحادثة عند تفعيلها.',
+  sample: 'عينة', sampleNote: 'بيانات بداية تجريبية: عدّلها أو استبدلها ببيانات شركتك.',
+  adminOnly: 'التعديل لمدير الشركة فقط.',
+  addProject: 'إضافة مشروع سابق', title: 'العنوان', category: 'التصنيف', platforms: 'المنصات',
+  features: 'ميزات الكتالوج (مفصولة بفواصل)', hours: 'الساعات الفعلية', weeks: 'المدة بالأسابيع',
+  add: 'إضافة', remove: 'حذف', saved: 'تم الحفظ.',
+  profile: 'بيانات الشركة', minProject: 'أقل قيمة مشروع (ريال)', timelineFrom: 'المدة المعتادة من (أسابيع)', timelineTo: 'إلى',
+  saveProfile: 'حفظ',
+  storage: {postgresql: 'قاعدة بيانات Postgres', sqlite: 'ملف قاعدة بيانات محلي'} as Record<string, string>,
+};
+
+type AccountText = typeof ar;
+
+const en: AccountText = {
+  signIn: 'Sign in', signUp: 'Create account', signOut: 'Sign out',
+  email: 'Email', password: 'Password', name: 'Name',
+  emailPh: 'name@example.com', passwordHint: 'At least 8 characters',
+  signInTitle: 'Sign in', signInBody: 'Open your projects, or your studio dashboard if this is a studio account.',
+  signUpTitle: 'Create a client account', signUpBody: 'One account for all your projects with studios.',
+  noAccount: 'No account yet?', haveAccount: 'Already have an account?',
+  studioNote: 'Studio accounts are created by the Mudrik team. Contact us to add your studio.',
+  busy: 'One moment…', wrong: 'Wrong email or password.',
+  needSignIn: 'Sign in first', needSignInBody: 'Your projects are saved to your account. Sign in or create an account to continue.',
+  studioOnly: 'This page is for studio accounts', studioOnlyBody: 'You are signed in as a client. Sign in with a studio account to open the dashboard.',
+  clientOnly: 'This page is for clients', clientOnlyBody: 'You are signed in as a studio. Client proposals are in the studio dashboard.',
+  goCompany: 'Studio dashboard', goProjects: 'My projects',
+  signedInAs: 'Signed in as',
+  roles: {client: 'Client', reviewer: 'Studio reviewer', admin: 'Studio admin'},
+  startTitle: (name: string) => `Start your project with ${name}`,
+  startBody: 'Describe your app in the chat, try the prototype, then send the proposal to the studio.',
+  startButton: 'Start a new project',
+  unknownStudio: 'This studio link is not valid', unknownStudioBody: 'Check the link with the studio.',
+  studio: 'Studio', chooseStudio: 'Choose a studio', noStudios: 'No studios yet.',
+  pickFirst: 'First choose the studio you want to work with.',
+  chatOnHold: 'The AI chat is being finished: the project is created, and its first prototype comes from the chat once it is on.',
+  sample: 'Sample', sampleNote: 'Starter sample data: edit it or replace it with your studio’s own.',
+  adminOnly: 'Only the studio admin can change this.',
+  addProject: 'Add a past project', title: 'Title', category: 'Category', platforms: 'Platforms',
+  features: 'Catalog features (comma separated)', hours: 'Actual hours', weeks: 'Duration (weeks)',
+  add: 'Add', remove: 'Remove', saved: 'Saved.',
+  profile: 'Studio details', minProject: 'Minimum project (SAR)', timelineFrom: 'Usual timeline from (weeks)', timelineTo: 'to',
+  saveProfile: 'Save',
+  storage: {postgresql: 'Postgres database', sqlite: 'Local database file'},
+};
+
+export const ACCOUNT_TEXT: Record<PlatformLang, AccountText> = {ar, en};
+export type {AccountText};
