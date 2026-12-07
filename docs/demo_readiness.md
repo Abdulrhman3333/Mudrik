@@ -1,4 +1,4 @@
-# App Maker readiness audit — 7 December 2026
+# App Maker readiness audit — 7 December 2026 (updated after merging main: #49, #51–#53)
 
 Target: public App Maker demo on 8 December. Real estate is excluded. This audit separates checked-in evidence from acceptance that still needs a person, model artifact, live provider, or deployed service. No task is closed by this document alone.
 
@@ -22,9 +22,9 @@ OpenAI API for intake and edits (instructor approval confirmed by the user); Ver
 | 2.3 | Data guide records 177 double-labelled reviews, kappa 0.917 and 240 prototype tests | Original 200/300 requirements differ from revised dataset. Resolve explicitly; do not fabricate extra human rows. Reham |
 | 2.4 | 40 gold scenarios and validation/replay tools exist | Verify lead review; preserve held-out set. Reham |
 | 2.5 | Modern data mapping/preparation code exists | Verify external YOLO exports and license/sample review evidence. Reham |
-| 3.1 | Versioned API, memory repository and state tests exist | Public deployment needs persistent repository; memory tests do not prove it. Rawan |
+| 3.1 | Versioned API and state tests exist; main still uses the memory repository | Persistent storage arrives with #54 (SQLAlchemy: Postgres or local SQLite, restart test included). Rawan |
 | 3.2 | Fixed 19-component renderer and browser tests exist | Re-run production browser suite after integration. Rawan |
-| 3.3 | Anthropic/Qwen adapters exist; OpenAI adapter added in this branch | Live OpenAI key needed here; 10/10 valid specs still unmeasured. Rawan |
+| 3.3 | OpenAI adapter (#55). **Live run 7 Dec: 10/10 valid specs**, precision 0.876, recall 0.582, F1 0.699, 8.2–16.6 s per case (`gpt-6.2-sol`) | Acceptance criterion (10 valid specs) met; owner review and tick pending. Low recall on vague briefs (G013: one screen, F1 0) is a known limitation that discovery questions (5.1) must cover. Rawan |
 | 3.4 | Patch, undo, restore and scripted replay exist | Measure live natural-language edits separately from reference patches. Rawan |
 | 3.5 | Simulated order runtime and browser checks exist | Re-run order flow with backend stopped. Rawan |
 | 4.1 | Detector manifest, recorded results and tracked weights exist | Runtime dependency/image build unverified; move weights to approved external storage. Omar |
@@ -38,13 +38,13 @@ OpenAI API for intake and edits (instructor approval confirmed by the user); Ver
 | 5.3 | Router/diff guard/impact card implemented | Load real classifier; score 300 human messages; no unsafe direct patches. Abdulrhman + Reham |
 | 5.4 | Optimizer tests cover 30 over-budget cases | Re-run constraint checks and deployed cheaper-option flow. Abdulrhman |
 | 5.5 | Reference uploads and confirmation implemented | Verify three screenshots with deployed detector and palette; no silent colors-only substitution. Abdulrhman |
-| 6.1 | Proposal UI reads data; submit service remains stub | Implement submit snapshot, review checkbox, lock, withdrawal and notification outbox. Omar |
-| 6.2 | Company UI is preview-only; service/DB migration remain stubs | Implement company catalog/settings, inbox, review/decision and pinned comments. Omar |
-| 6.3 | Local Compose only; auth/export are stubs; memory storage | Implement Postgres, invited login/isolation, export, deployment, fresh clone and backup video. Omar |
+| 6.1 | Merged in #51 and ticked: review checkbox, lock warning, immutable submission, 409 on edits after submit, withdraw before review, reopen; `test_company_side.py` and `proposal.e2e.mjs` pass on this branch | Submission emails (Resend outbox with recorded failures) not built. Omar |
+| 6.2 | Merged in #51 and ticked: studio sign-in, inbox, start review, decisions with pinned comments visible to the client, catalog CSV import, rates; cross-company 404 tested | Accounts come from an env var on main; #54 replaces them with database accounts and admin-approved studios. Omar |
+| 6.3 | Main: JSON export, print-to-PDF stylesheet, Dockerfiles, `render.yaml`, `docs/deployment.md`; memory storage. #54 (open): Postgres/SQLite storage, accounts, ownership, restart test, fixture off by default | Open: invited-only accounts (#54 has public sign-up), HttpOnly session cookies and same-origin `/api` proxy (#54 keeps a 7-day bearer token in localStorage), sign-in rate limit, Resend email, server-side PDF with Arabic, public URL, fresh-clone run. Omar |
 | 7.1 | Prior fixture replay/browser results recorded | Current release tests, live 40-case replay, natural-language edits and consented study. Everyone |
-| 7.2 | results.csv has measurements; results.md is still placeholder | Consolidate baselines, confusion matrices, three failures/model and limitations. Everyone |
-| 7.3 | Two draft slides and TODO demo script | Final slides, speakers, measured results and three-minute flow. Everyone |
-| 7.4 | Rehearsal document is placeholder | Two actual timed rehearsals and backup recording. Everyone |
+| 7.2 | Merged in #52 and ticked: `ml/results/results.md` has the table, baselines, confusion matrices, 3 failures per model; `python -m ml.error_analysis` reproduces them | Re-score after the gold label-noise fix noted in TODO; add the live OpenAI numbers. Everyone |
+| 7.3 | `docs/demo_script.md` (3 min with fallbacks), slide scripts in `docs/presentation.md`, 10-slide draft | Final slides, speakers and measured numbers. Everyone |
+| 7.4 | `docs/rehearsal.md` has Q&A, 1-minute explanation and day-of checklist | Two actual timed rehearsals and a backup recording. Everyone |
 
 ## Owner PR sequence
 
@@ -59,19 +59,23 @@ Keep LLMService.extract/patch and AppSpec unchanged. Add login/logout/me, sessio
 
 ## Execution evidence
 
-Results below are from this branch on 7 December, not live model quality scores. Python 3.11.18 in an isolated temporary environment; frontend dependencies restored from package-lock.json. Full verification results are appended after each run. No deployment secrets or live model artifacts were available in the process at audit time.
+Results below are from this branch on 7 December. Rows marked live used the real OpenAI API with a key loaded from the git-ignored `.env`; all other rows are tests. Python 3.11.18 in an isolated temporary environment; frontend dependencies restored from package-lock.json. Full verification results are appended after each run. No deployment secrets or live model artifacts were available in the process at audit time.
 
 | Check | Result |
 |---|---|
-| Backend tests (including new mock OpenAI tests) | 469 passed, 1 skipped |
+| Backend + ML tests after merging main | 542 passed, 4 skipped (Python 3.11.18) |
+| Same with open PR #54 merged on top (scratch worktree, SQLite) | 555 passed, 4 skipped; only `TODO.md` conflicts |
 | OpenAI adapter tests alone | 22 passed; mock HTTP only |
-| ML tests | 58 passed, 3 skipped (external artifact dependent tests) |
-| Frontend lockfile install | npm ci succeeded; audit reported 0 vulnerabilities |
-| Frontend typecheck / unit files | Passed / 2 files passed on Node 24.22.3 |
-| Next production build | Passed on locked Next 15.5.29 |
-| Browser tests | All 7 files passed: shell, renderer, components, order, edit, chat, pages |
-| 100 scripted edits | 100 correct, all under 3 s; median 20.5 ms, p90 31.9 ms, max 103.9 ms |
-| Live OpenAI 10-case run | Not run: key not configured; command exits 2 |
-| Public URL, DB/auth, email, exports | Not run: phase 6 services remain stubs and no deployment configuration supplied |
+| Frontend typecheck / unit tests / production build | Passed / 13 of 13 / passed (Next 15.5.29, Node 24.22.3) |
+| Browser tests | All 8 files passed: shell, renderer, components, order (backend stopped), edit, chat, pages, proposal |
+| **Live OpenAI, 3.3 one-shot (10 gold scenarios, `gpt-6.2-sol`)** | 10/10 valid specs; precision 0.876, recall 0.582, F1 0.699; 8.2–16.6 s per case |
+| **Live OpenAI, 7.1 sequential replay (40 gold scenarios)** | Prototype built 38/40, valid specs 38/38; precision 0.862, recall 0.677, F1 0.737; must-haves captured 28/38; unsupported requests flagged 4/4; median 19.9 s and p90 35.4 s to prototype; 2.34 rounds on average |
+| Public URL, email, server PDF | Not run: no deployment yet; Resend not configured |
+
+**Failures in the live replay (owners: 5.1 Abdulrhman, 3.3 Rawan):**
+- G019 and G032 (clear English briefs): no prototype. Discovery kept asking "Which languages should the prototype support?" after the scripted messages ran out. Either the language slot should default from the message language, or the gold scripts need an answer. Decide before re-scoring; do not edit gold to pass.
+- Vague briefs (G013, G025, G026, G038, G040): a prototype is built after 2 rounds with 1 screen and F1 0 to 0.29. Discovery stops asking too early on vague briefs; most of the 10 missed must-haves are here.
+- `phone_otp_login` is the most common missing feature (implicit in most gold scenarios; the model only adds what the client says).
+- One-shot and replay outputs were kept outside Git (`chat_to_spec_gold --out`, `replay_gold --out`); rerun the same commands to reproduce. These are single runs; LLM output varies between runs.
 
 The pages browser test explicitly confirms submission, decisions and login are disabled. Its pass does not establish phase 6 completion. Tests ran outside restricted socket isolation after the restricted TestClient run stalled. ML test dependencies were installed separately from backend serving requirements.
