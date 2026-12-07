@@ -50,6 +50,7 @@ _Last updated: 7 Dec 2026 (demo/public: #55 + #54 for the free-tier public demo;
 - **Open:** 7.3 (slides draft ready, needs speakers and final numbers), 7.4 (two timed rehearsals, backup video)
 
 ## In progress
+- **Public demo is live (7 Dec):** https://mudrik-frontend-puce.vercel.app, API on Render free + Render Postgres, seeded with `scripts/seed_demo.py` (3 demo studios, shared visitor and reviewer logins, 4 example projects). Browser-checked as visitor and as studio reviewer. Open: OpenAI budget for the exhibition (key capped at $2), Resend email, invite-only sign-up, HttpOnly cookies, rate limits.
 - **Public demo (free tier):** `backend/Dockerfile` gains `WITH_DETECTOR=0` (no torch) for Render free; demo branch = #55 + #54 deployed from a fork while Omar's repo is not connected to Render/Vercel. Owner: Abdulrhman, review Omar.
 - **5.1 discovery gaps found in the live replay:** G019/G032 stall on the language question; vague briefs build a 1-screen prototype after 2 rounds (must-haves 28/38). Owner: Abdulrhman.
 - **Demo readiness integration (#55):** `docs/demo_readiness.md` audits all 35 App Maker tasks. OpenAI adapter and mock protocol tests added; live acceptance and public deployment remain open. Real estate excluded from this demo.

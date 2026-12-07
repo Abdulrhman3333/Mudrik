@@ -54,7 +54,11 @@ The AI chat is on hold (Abdulrhman is finishing it), so a new project stays in i
 | Backup video of the demo | To record (7.4). |
 
 ## Deploy (frontend on Vercel, backend on Render)
-Nothing is deployed yet; these are the steps.
+**Live demo (7 Dec 2026, from the fork `Abdulrhman3333/Mudrik`, branch `demo/public`):** frontend https://mudrik-frontend-puce.vercel.app (Vercel), API https://mudrik-api.onrender.com (Render free, `WITH_DETECTOR=0`, about 140 MB of 512 MB), Render free Postgres in Frankfurt (expires 6 Jan 2027).
+
+**Demo data:** `python -m scripts.seed_demo db` with `DATABASE_URL` set to the Render External Database URL (kept in the git-ignored `.env.render`, never in chat or Git) creates three studios labelled "Mudrik Demo Studio", a reviewer and an admin per studio, a shared visitor client and a Mudrik admin; generated passwords go only to the git-ignored `.env.demo-accounts`. `python -m scripts.seed_demo projects --api https://mudrik-api.onrender.com` then builds four example projects through the live LLM (approved, changes requested with pinned comments, waiting, draft). Both steps are safe to rerun.
+
+The steps for a new deployment:
 
 **Backend (Render, Docker):**
 1. Render → New → Blueprint → this repo. It reads `render.yaml` (service `mudrik-api`, `backend/Dockerfile`, health check `/health`).
