@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (6.1 and 6.2 built; 6.3 sign-in, export and deploy configs)_
+_Last updated: 7 Dec 2026 (phase 7 material: results table and error analysis, user study kit, demo script, slides draft, Q&A)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -20,6 +20,7 @@ _Last updated: 7 Dec 2026 (6.1 and 6.2 built; 6.3 sign-in, export and deploy con
 - [ ] **5.3 acceptance needs the 300-message routing set.** Only 240 held-out rows exist; #32 routed 211 of 240 (87.9%) with a reproduced classifier, and no feature message reached the direct patch path. Owner: Reham (data) + Abdulrhman.
 
 ## Follow-ups from merged PRs
+- [ ] 7.2: fix the label of the two payment-provider gold clauses (functional to constraint, per the labelling rule) and re-score the requirement classifier. Owner: Omar.
 - [ ] Qwen adapter is only tested against a fake endpoint. Check on a real Ollama that strict `json_schema` output works with our draft schema and that Saudi-dialect extraction is usable. Owner: whoever runs the provider comparison.
 - [ ] Default Anthropic model is `claude-opus-5-5`, the most expensive. Try a cheaper model via `MUDRIK_ANTHROPIC_MODEL` if Anthropic is chosen.
 - [ ] Persistence is in memory; the Postgres repository for `backend/db/001_initial.sql` and `002_company.sql` is not wired (6.3). A free Render instance sleeps and loses all projects and submissions: warm it up before the demo.
@@ -38,9 +39,9 @@ _Last updated: 7 Dec 2026 (6.1 and 6.2 built; 6.3 sign-in, export and deploy con
 - [ ] R1.2 interviews: add the 5 questions in `data/real_estate/clean/dev_assumptions.json` → `interview_questions` (design fees, marketing %, build time, off-plan payment stages, bank margin). Their answers fill the `null` items. Owner: Omar + Reham.
 
 ## Tasks not ticked yet
-- **Merged, acceptance pending:** 3.3 (live LLM run), 5.1 (40 scripted scenarios pass; live provider run missing), 5.3 (300-message set), 7.1 (LLM runs and user study)
+- **Merged, acceptance pending:** 3.3 (live LLM run), 5.1 (40 scripted scenarios pass; live provider run missing), 5.3 (300-message set), 7.1 (LLM runs and user study; kit in `docs/user_study.md`)
 - **Built, acceptance pending:** 6.3 (needs the public URL and a teammate running `start.bat` from a fresh clone)
-- **Open:** 7.2, 7.3, 7.4
+- **Open:** 7.3 (slides draft ready, needs speakers and final numbers), 7.4 (two timed rehearsals, backup video)
 
 ## In progress
 - R2.15 (was R5.6) real estate edit messages: label addendum `docs/change_label_guide_real_estate.md` and build script are ready; **the ~300 messages must be written by people** (team and classmates) into `data/real_estate/change_requests_re/raw/<name>.csv`, then `08_change_requests_re.py build`, a second person fills `label_b`, then `kappa`. Open question in the guide: is "parking to the basement" `structural` or `feature` when the basement is new? Owner: Reham + Omar.
@@ -50,6 +51,7 @@ _Last updated: 7 Dec 2026 (6.1 and 6.2 built; 6.3 sign-in, export and deploy con
   - `ImpactCard` and `ReferenceUpload` (teammates' components) are still English; translating them needs their owners.
 
 ## Recently done
+- 7 Dec: phase 7 material (Omar). 7.2: `ml/results/results.md` has the one table (every model, baseline, metric; trained vs pretrained), both confusion matrices and 3 failures per model; `python -m ml.error_analysis` reproduces both classifiers exactly (same version hashes, same scores) and writes every mistake to `ml/results/failures_*.csv`. Found label noise: gold clauses "الدفع STC Pay" and "ودفع مدى وآبل باي" are labelled functional, but the labelling rule says required providers are constraints (fix before re-scoring). 7.1: user study kit (`docs/user_study.md`, `data/user_study.template.csv`), eval report section 7 for 6.1/6.2. 7.3: `docs/demo_script.md` (3 min, with fallbacks), slides 3 to 7 scripts in `docs/presentation.md`, 10-slide deck draft (link at the top of that file). 7.4: Q&A answers, the 1-minute system explanation and day-of checklist in `docs/rehearsal.md`.
 - 7 Dec: 6.1 and 6.2 (Omar), on the proposal and company pages from #48. 6.1: review checkbox, lock warning dialog, `POST /submit` freezes the version as an immutable submission; the API refuses messages, patches, undo and restore on a sent version (409); withdraw only before the studio opens it; reopen after changes requested or decline. 6.2: studio sign-in (`POST /auth/login`, accounts from `MUDRIK_COMPANY_USERS`, local demo `studio@demo.sa` / `mudrik-demo`, none in production), inbox with budget fit, risk flags and days waiting, App Maker | Real estate sector switch, review page (locked prototype, feasibility, estimate, similar past projects by feature overlap, history), decisions with comments pinned to features or screens and optional estimate override kept with the original; onboarding with all-or-nothing catalog CSV import and editable rates. Each company only sees its own data (404 for others, tested). 6.3 parts: JSON export (client and studio), print-to-PDF stylesheet, production Dockerfiles, `render.yaml`, `docs/deployment.md`. Evidence: `backend/tests/test_company_side.py` 15 tests; backend + ml 520 passed, 4 skipped; frontend typecheck, 13 unit tests, all 8 browser test files pass, including the new `proposal.e2e.mjs`.
 - 7 Dec: 6.3 part 1 (Omar): `start.bat` (Windows) and `scripts/run_local.sh` take a fresh clone to a running app in one command (venv, requirements, `npm ci`, `next build`, both servers, browser). `backend/requirements.txt` now pins `numpy`, `scikit-learn` and `joblib` (same pins as `ml/requirements.txt`); a clean venv imports `backend.main` again.
 - 7 Dec: R2.13 (was R5.4): `data/real_estate/clean/unit_sizes.csv`, typical rented unit area for all 189 Riyadh districts × 5 types from REGA rents (rent ÷ rent per m²). City medians: apartment 112 m², studio 40, floor 203, duplex 212, villa 300. 667 of 945 rows have a district value, the rest fall back to the city median (`source = city`). MOJ 2023 labelled apartments are about 1.2× larger and do not rank districts the same way; noted in the data card. #43.
