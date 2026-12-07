@@ -38,7 +38,10 @@ _Last updated: 7 Dec 2026 (merged #32, #38, #39, #40 and phase4-models; plan pag
 - **Open:** 6.1, 6.2, 6.3, 7.2, 7.3, 7.4
 
 ## In progress
-- Nothing open as a PR after this merge.
+- **Platform design (Rawan, branch `m2/design-shell`, not committed yet):** shared identity, collapsible sidebar, landing, inner pages (projects, preview, editor, versions, settings), and UI-only pages for proposal (6.1), company dashboard (6.2) and login (visual only, no accounts). Editor and AI chat are in Arabic and English. Waiting for Rawan's visual approval before the PR.
+  - Proposal and company pages read real data (spec, `GET /sessions/{id}/scope`, versions). Submit, lock, withdraw, the inbox and the decisions stay disabled until 6.1 and 6.2 add their endpoints. Owner of 6.1/6.2: Omar.
+  - `ImpactCard` and `ReferenceUpload` (teammates' components) are still English; translating them needs their owners.
+  - `backend/requirements.txt` is missing `numpy`, `scikit-learn` and `joblib`: the backend fails to start on a clean venv. Owner: Omar.
 
 ## Recently done
 - 7 Dec: merged #38 (R5.1 real estate review fixes), #39 (R5.2 slide charts), #40 (R5.3 real estate gold scenarios), #32 (phase 5 wiring: slots, dependencies, feasibility, change router, impact card, screenshot themes) and the `phase4-models` branch (4.2 palette and style clusters, 4.3 requirement classifier with XLM-R comparison, 4.5 effort estimator with the catalog fallback decision, 4.6 recommender). After merging all five: backend + ml tests 505 passed, 4 skipped. Ticked on the plan page: 3.1, 3.2, 3.4, 3.5, 4.2, 4.3, 4.5, 4.6, 5.2, 5.5.
