@@ -156,16 +156,22 @@ client = TestClient(main.app)
 
 def test_api_chat_to_edit_with_adapter(monkeypatch):
     scenario = GOLD[0]
-    server = FakeServer(answer(oracle_draft(scenario)))
+    server = FakeServer(*(answer(oracle_draft(scenario)) for _ in range(3)))
     llm = server.llm()
     monkeypatch.setattr(main, 'llm_factory', lambda: llm)
     sid = client.post('/sessions/intake').json()['id']
     body = client.post(f'/sessions/{sid}/messages', json={'text': scenario['messages'][0]}).json()
+    for text in scenario['messages'][1:]:
+        if body['route'] == 'generated':
+            break
+        body = client.post(f'/sessions/{sid}/messages', json={'text': text}).json()
     assert body['route'] == 'generated' and body['version'] == 1
     button = next(c for s in body['spec']['screens'] for c in s['components'] if c['type'] == 'PrimaryButton')
+    monkeypatch.setattr('backend.orchestrator.predict_change', lambda text: {'label': 'cosmetic', 'confidence': .95, 'model_version': 'test'})
+    server.replies.clear()
     server.replies.append(answer({'ops': [{'op': 'replace', 'path': '/props/label', 'value': 'تم'}]}))
     edit = client.post(f'/sessions/{sid}/messages', json={'text': 'خل النص تم', 'selected_component_id': button['id']}).json()
-    assert edit['route'] == 'patch' and edit['version'] == 2
+    assert edit['route'] == 'patch' and edit['version'] == 2, edit
 
 
 def test_api_unreachable_model_keeps_intake(monkeypatch):

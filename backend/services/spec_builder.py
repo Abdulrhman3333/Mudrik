@@ -21,6 +21,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from backend.rules.dependencies import with_dependencies
 from backend.schemas import AppCategory, AppSpec, Platform
 from backend.services.llm import LLMError, LLMService
 
@@ -44,7 +45,17 @@ class DraftFeature(_Strict):
     priority: Literal['must', 'should', 'could'] = 'should'
 
 
+class IntakeAnswers(_Strict):
+    """Only explicit decisions from client turns; None means the subject was not answered."""
+    login: str | None = None
+    payments: Literal['in_app', 'outside_app', 'none'] | None = None
+    payment_methods: str | None = None
+    delivery: str | None = None
+    booking: str | None = None
+
+
 class ExtractionDraft(_Strict):
+    intake_answers: IntakeAnswers = Field(default_factory=IntakeAnswers)
     name: str = Field(min_length=1, max_length=80)
     category: AppCategory
     purpose: str = Field(min_length=1, max_length=300)
@@ -102,29 +113,6 @@ def extract_draft(messages: list[dict], catalog: list[dict], llm: LLMService) ->
 _RANK = {'must': 0, 'should': 1, 'could': 2}
 
 
-def _closure(ids: list[str], by_id: dict[str, dict]) -> list[str]:
-    """Requested ids plus catalog dependencies, dependencies first.
-    TODO(5.2): use rules.dependencies.with_dependencies once implemented."""
-    try:
-        from backend.rules.dependencies import with_dependencies
-        return with_dependencies(ids, list(by_id.values()))
-    except NotImplementedError:
-        pass
-    seen: list[str] = []
-
-    def visit(cid: str, stack: tuple[str, ...] = ()) -> None:
-        if cid in seen or cid not in by_id:
-            return
-        if cid in stack:
-            raise SpecBuildError(f'Catalog dependency cycle at {cid}')
-        for dep in by_id[cid]['requires']:
-            visit(dep, (*stack, cid))
-        seen.append(cid)
-    for cid in ids:
-        visit(cid)
-    return seen
-
-
 def build_features(draft: ExtractionDraft, catalog: list[dict]) -> tuple[list[dict], list[str]]:
     by_id = {r['id']: r for r in catalog}
     notes: list[str] = []
@@ -140,30 +128,29 @@ def build_features(draft: ExtractionDraft, catalog: list[dict]) -> tuple[list[di
             review.append({'title': row['name'], 'catalog_id': row['id'], 'priority': f.priority})
             notes.append(f"{row['name']} is not offered by the company; it is listed for company review.")
             continue
-        group = row['variant_group']
-        if group and group in used_groups and used_groups[group] != row['id']:
-            notes.append(f"Only one {group.replace('_', ' ')} option fits; kept {by_id[used_groups[group]]['name']}, "
-                         f"not {row['name']}.")
-            continue
-        if group:
-            used_groups[group] = row['id']
-        best = min(requested.get(row['id'], f.priority), f.priority, key=_RANK.get)
-        requested[row['id']] = best
-
+        groups = used_groups.copy()
+        for cid in with_dependencies([row['id']], catalog):
+            group = by_id[cid]['variant_group']
+            if group and groups.setdefault(group, cid) != cid:
+                notes.append(f"Only one {group.replace('_', ' ')} option fits; kept {by_id[groups[group]]['name']}. "
+                             f"{row['name']} requires a conflicting option.")
+                break
+        else:
+            used_groups = groups
+            best = min(requested.get(row['id'], f.priority), f.priority, key=_RANK.get)
+            requested[row['id']] = best
     # A dependency is as important as the most important feature that needs it.
     dep_priority: dict[str, str] = {}
     for cid, priority in requested.items():
-        for dep in _closure([cid], by_id):
+        for dep in with_dependencies([cid], catalog):
             if dep != cid:
                 dep_priority[dep] = min(dep_priority.get(dep, priority), priority, key=_RANK.get)
 
     features: list[dict] = []
     fid = {cid: f'f_{cid}' for cid in by_id}
-    for cid in _closure(list(requested), by_id):
+    for cid in with_dependencies(list(requested), catalog):
         row = by_id[cid]
         group = row['variant_group']
-        if cid not in requested and group and group in used_groups and used_groups[group] != cid:
-            continue  # a dependency must not add a second variant
         feature: dict[str, Any] = {
             'id': fid[cid], 'catalog_id': cid,
             'priority': requested.get(cid) or dep_priority.get(cid, 'should'),
@@ -176,9 +163,6 @@ def build_features(draft: ExtractionDraft, catalog: list[dict]) -> tuple[list[di
         if row['status'] == 'needs_provider_setup':
             notes.append(f"{row['name']} needs a provider account set up by the client.")
         features.append(feature)
-    present = {f['id'] for f in features}
-    for f in features:  # requires that were skipped (variant conflicts) cannot be referenced
-        f['requires'] = [r for r in f['requires'] if r in present]
     for n, item in enumerate(review, 1):
         features.append({'id': f'f_review_{n}', 'catalog_id': item['catalog_id'], 'title': item['title'][:120],
                          'priority': item['priority'], 'status': 'needs_review', 'source': 'client'})

@@ -116,3 +116,12 @@ def test_30_over_budget_scenarios_zero_violations():
         value = lambda ids: sum(VALUE[f['priority']] for f in feats if f['id'] in ids)
         assert value(r['best_within_budget']['feature_ids']) >= value(greedy), sid
     assert results == {'optimized': 30}
+
+
+def test_under_budget_still_respects_exclusive_variants():
+    result = optimize_scope(FEATS, 100000)
+    assert zero(violations(result['best_within_budget']['feature_ids'], FEATS, 100000))
+    conflict = [dict(row, priority='must') for row in FEATS]
+    impossible = optimize_scope(conflict, 100000)
+    assert impossible['status'] == 'infeasible'
+    assert impossible['best_within_budget'] is None and impossible['leanest_mvp'] is None
