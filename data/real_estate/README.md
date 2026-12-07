@@ -174,7 +174,7 @@ Example row (names):
 | One row | one Bayut for-sale listing (villa, apartment or land) |
 | Source | bayut.sa search result pages only (robots.txt allows them; Aqar blocks its search pages, so no Aqar) |
 | Columns | listing_id, type, district_id, district_raw, area_m2, asking_price_sar, ppm2_asking, beds, scraped_at |
-| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (`unit_sizes.csv`, R2.13). |
+| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (`unit_sizes.csv`, R2.13). **If listings come back (dropped from the design-office plan on 7 Dec):** REGA's Real Estate Indicators platform has a "Real Estate Listings" service with every licensed property ad (every ad in Saudi Arabia needs a REGA ad licence, so Bayut and Aqar ads are in it): <https://rei.rega.gov.sa/en/advanced-search/ads-supply-market>. It needs a Nafath login. A team member logs in, checks for an export, and if there is none records district-level counts and asking prices by hand. No scraper on a logged-in government service. |
 
 How it will work once there are saved pages: `parse_bayut.py` reads `raw/bayut_html/` offline, writes `raw/bayut/items.jsonl` with every contact field and phone number removed (tested on a sample record), and writes this CSV with property fields only. The price is an **asking** price, not a sale price. Scraper settings: 4–7 s between pages, at most 30 pages per type, stops on 401/403/429.
 
@@ -250,5 +250,5 @@ Every rule in `clean/zoning_rules.json` stays `verified: false` until **someone 
 
 ## Still to do by hand
 
-- Find Riyadh deal data after 2025-Q1 (check REGA's Real Estate Registry open data; ask REGA if needed).
+- Find Riyadh deal data after 2025-Q1 (optional under the design-office plan). Best lead: the "Daily real estate sales transactions" service on REGA's Real Estate Indicators platform shows MOJ **and Real Estate Registry** deals (<https://rei.rega.gov.sa/en/advanced-search/live>). The Registry is the likely place Riyadh deeds moved to. Needs a Nafath login; check for an export first. If none, ask REGA through the open data request form.
 - Second person checks `zoning_rules.json` against the PDF pages and the 15 manual district aliases.
