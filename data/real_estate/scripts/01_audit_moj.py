@@ -28,7 +28,7 @@ audit = pd.DataFrame(rows)
 audit['verdict'] = 'ok'
 audit.loc[audit['share_dates_in_named_quarter'] < 0.9, 'verdict'] = 'dates do not match name'
 audit.loc[audit['refs_seen_in_earlier_file'] > 0.5 * audit['unique_refs'], 'verdict'] = 'duplicate of earlier file'
-audit.to_csv(REPORTS / 'moj_file_audit.csv', index=False)
+audit.to_csv(REPORTS / 'moj_file_audit.csv', index=False, lineterminator='\n')
 print(audit.to_string(index=False))
 
 with open(ROOT / 'raw_checksums.txt', 'w', encoding='utf-8', newline='\n') as fh:

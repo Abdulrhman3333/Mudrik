@@ -2,14 +2,14 @@
 
 price_index.csv: GASTAT real estate price index for Riyadh (2023 = 100, via KAPSARC) and the
 construction cost index (monthly, averaged to quarters). Quarters after the last published value
-carry the last value forward (marked in `filled`). "Today" = the latest quarter in our data (2026Q1).
+carry the last value forward (marked in `filled`). "Today" = the latest quarter in our data (2026Q3).
 ppm2_today = ppm2 * index(today) / index(quarter). Raw ppm2 is always kept next to it.
 """
 import pandas as pd
 
 from common import CLEAN, RAW, REPORTS
 
-QUARTERS = [f'{y}Q{q}' for y in range(2023, 2027) for q in range(1, 5)][:13]   # 2023Q1..2026Q1
+QUARTERS = [f'{y}Q{q}' for y in range(2023, 2027) for q in range(1, 5)][:15]   # 2023Q1..2026Q3
 K = RAW / 'kapsarc'
 
 re_ = pd.read_csv(K / 'KAPSARC-RE-Index-Regions-2023base.csv', sep=';', encoding='utf-8-sig')
@@ -31,7 +31,7 @@ for c in ('re_index', 'build_cost_index'):
     idx.loc[miss, 'filled'] += c + ' carried from nearest published quarter;'
 idx['source'] = 'GASTAT via KAPSARC (Riyadh RE price index 2023=100; construction cost general index)'
 idx = idx.reset_index()
-idx.to_csv(CLEAN / 'price_index.csv', index=False)
+idx.to_csv(CLEAN / 'price_index.csv', index=False, lineterminator='\n')
 today = idx.set_index('quarter')['re_index'].iloc[-1]
 factor = (today / idx.set_index('quarter')['re_index']).to_dict()
 
@@ -43,11 +43,11 @@ def with_id(df, source):
 dp = with_id(pd.read_csv(REPORTS / 'rega_sales_long.csv'), 'sales')
 dp['ppm2_today'] = dp['ppm2'] * dp['quarter'].map(factor)
 dp = dp[['district_id', 'district_raw', 'type', 'quarter', 'deeds', 'value_sar', 'area_m2', 'ppm2', 'ppm2_today', 'thin', 'source']]
-dp.to_csv(CLEAN / 'district_prices.csv', index=False)
+dp.to_csv(CLEAN / 'district_prices.csv', index=False, lineterminator='\n')
 
 rt = with_id(pd.read_csv(REPORTS / 'rega_rent_long.csv'), 'rent')
 rt = rt[['district_id', 'district_raw', 'type', 'quarter', 'contracts', 'avg_rent_sar', 'rent_ppm2', 'thin', 'source']]
-rt.to_csv(CLEAN / 'rents.csv', index=False)
+rt.to_csv(CLEAN / 'rents.csv', index=False, lineterminator='\n')
 
 s = pd.read_parquet(CLEAN / 'sales_riyadh.parquet')
 s['ppm2_today'] = s['ppm2'] * s['quarter'].map(factor)

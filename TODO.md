@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 6 Dec 2026 (Qwen adapter PR, after merging #33 to #37)_
+_Last updated: 6 Dec 2026 (R5.1 real estate review fixes)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -25,10 +25,8 @@ _Last updated: 6 Dec 2026 (Qwen adapter PR, after merging #33 to #37)_
 - [ ] Check that catalog feature mapping in `spec_builder.py` can use the trained feature matcher instead of LLM output alone.
 - [ ] **#32 (phase 5) conflicts with main** in `backend/orchestrator.py` after Rawan's 3.4 follow-up. Still a draft; its own tests pass (227). Rebase on main, resolve, mark ready. Owner: Abdulrhman.
 - [ ] `next build` downloads Noto Sans Arabic from Google Fonts (#34). A build without internet (offline demo machine, locked-down Docker build) fails. Build once with internet before demo day. Owner: Rawan.
-- [ ] Real estate clean CSVs are written with Windows line endings, so `clean_checksums.txt` fails when rebuilt on Mac or Linux (the data itself is identical). Pass `lineterminator="\n"` to `to_csv` in `data/real_estate/scripts/`. Owner: Reham.
-- [ ] Riyadh's share of MOJ sales in the raw files drops from 24% (2025 Q1) to 9% (2026 Q1); the cause is unknown. Note it in `data/real_estate/README.md` and keep it in mind for MOJ trend findings. Owner: Reham.
-- [ ] Bayut scraper stopped on HTTP 401, so `listings_riyadh.csv` does not exist yet (R1.7). Owner: Reham.
 - [ ] `zoning_rules.json`: every rule is `verified: false` until a second person checks it against the PDF; MOMAH 2024 and the Amanah form disagree on villa coverage and height. Owner: Reham + one reviewer.
+- [ ] Riyadh almost disappears from MOJ after 2025-Q1 (24% of KSA deals in 2025-Q1, 9% in 2026-Q1, 1 deal in 2026-Q3); cause unknown. REGA district prices stop at 2025-Q3. A source for Riyadh deals after 2025-Q3 is the main real estate data gap. Owner: Reham + Omar.
 
 ## Tasks not ticked yet
 - **Merged, owner to verify and tick:** 3.1, 3.2, 3.4, 3.5
@@ -37,9 +35,11 @@ _Last updated: 6 Dec 2026 (Qwen adapter PR, after merging #33 to #37)_
 - **Open:** 4.2, 4.3, 4.5, 4.6, 5.1, 5.2, 5.3, 5.5, 6.1, 6.2, 6.3, 7.2, 7.3, 7.4
 
 ## In progress
+- R5.1 real estate review fixes (this PR). Next: R5.2 slide charts, R5.3 demo plots. Owner: Reham.
 - Qwen adapter (`backend/services/llm_qwen.py`), `MUDRIK_LLM_PROVIDER=qwen`. This PR.
 
 ## Recently done
+- 6 Dec: R5.1 (#37 review follow-ups): real estate CSVs now written with Unix line endings and checksums regenerated (`sha256sum -c` passes); the mirror's duplicate MOJ 2025-Q2 replaced by the official file, and 2026-Q2 and Q3 added from open.data.gov.sa; two MOJ quarters verified byte-identical against the portal; README notes the Riyadh drop in MOJ; Bayut marked paused (HTTP 401, no workaround).
 - 6 Dec: merged #33 (3.5 follow-up), #34 (3.2 follow-up: Arabic font, Next 15.5.29, `npm audit` now 0 for production deps), #35 (3.4 follow-up, 100 scripted edits), #36 (7.1 replay tools, 100/100 edits reproduced), #37 (real estate data R1 to R2: raw and clean data, EDA, data cards; raw real estate data now allowed in Git). Before merging: backend 366 passed, frontend typecheck, 13 unit tests and 5 browser test files passed.
 - 6 Dec: merged #24 (lockfile), #25 (3.1 backend), #26 (3.2 renderer), #29 (3.5 mock runtime), #28 (3.4 edits), #27 (3.3 chat to spec). Backend 171 passed after the merge.
 - Ticked on the plan page before 6 Dec: 0.1 to 0.4, 1.1 to 1.3, 2.1 to 2.5, 4.1, 4.4, 5.4.

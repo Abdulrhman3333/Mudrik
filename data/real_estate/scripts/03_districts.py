@@ -46,10 +46,10 @@ seen['match'] = seen['district_id'].notna().map({True: 'exact', False: 'none'})
 seen.loc[seen['norm'].isin(MANUAL) & seen['district_id'].notna(), 'match'] = 'manual'
 
 out = seen.rename(columns={'district_raw': 'variant'})[['variant', 'source', 'district_id', 'match', 'n']]
-out.to_csv(CLEAN / 'district_names.csv', index=False)
+out.to_csv(CLEAN / 'district_names.csv', index=False, lineterminator='\n')
 un = seen[seen['district_id'].isna()].groupby(['norm', 'source'])['n'].sum().unstack(fill_value=0)
 un['total'] = un.sum(axis=1)
-un.sort_values('total', ascending=False).to_csv(REPORTS / 'district_unmatched.csv')
+un.sort_values('total', ascending=False).to_csv(REPORTS / 'district_unmatched.csv', lineterminator='\n')
 
 for src, g in seen.groupby('source'):
     print(f"{src}: match rate by count {g.loc[g.district_id.notna(), 'n'].sum() / g['n'].sum():.3f}"

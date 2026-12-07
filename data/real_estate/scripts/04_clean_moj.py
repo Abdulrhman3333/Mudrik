@@ -1,7 +1,9 @@
 """R2.1: clean MOJ deals for Riyadh city, residential -> clean/sales_riyadh.parquet.
 
 Rules (each counted in reports/moj_clean_counts.json):
-- drop MOJ-Sales-2025-Q2.csv (it repeats 2024 Q2, see reports/moj_file_audit.csv)
+- raw/moj/ holds the official open.data.gov.sa files. The mirror's 2025-Q2 file was a copy of
+  2024-Q2; it was replaced by the real 2025-Q2 and kept in raw/moj/excluded/ (not read here).
+  DUPLICATE_FILES stays as a guard if another bad file turns up.
 - drop repeated reference numbers across files (keep the first)
 - keep Riyadh city and residential class
 - n_props > 1: keep the row but ppm2 is empty (one price for several properties)
@@ -14,7 +16,7 @@ import pandas as pd
 
 from common import CLEAN, REPORTS, RIYADH_NAME, moj_files, read_moj
 
-DUPLICATE_FILES = {'MOJ-Sales-2025-Q2.csv'}
+DUPLICATE_FILES: set[str] = set()
 counts = {}
 
 parts = []

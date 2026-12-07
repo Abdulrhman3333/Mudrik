@@ -47,7 +47,7 @@ g = (sales.groupby(['quarter', 'district_raw', 'type'], as_index=False)
 g = g[(g['area_m2'] > 0) & (g['value_sar'] > 0)]
 g['ppm2'] = g['value_sar'] / g['area_m2']
 g['thin'] = g['deeds'] < THIN
-g.to_csv(REPORTS / 'rega_sales_long.csv', index=False)
+g.to_csv(REPORTS / 'rega_sales_long.csv', index=False, lineterminator='\n')
 
 # ---- rent
 rrows = []
@@ -66,7 +66,7 @@ for c in ('avg_rent_sar', 'rent_ppm2'):
     rent[c] = pd.to_numeric(rent[c], errors='coerce').where(lambda s: s > 0)   # 0.0 means not published
 rent = rent[['quarter', 'district_raw', 'type', 'contracts', 'avg_rent_sar', 'rent_ppm2', 'source']]
 rent['thin'] = rent['contracts'] < THIN
-rent.to_csv(REPORTS / 'rega_rent_long.csv', index=False)
+rent.to_csv(REPORTS / 'rega_rent_long.csv', index=False, lineterminator='\n')
 
 print('skipped (no district column):', skipped)
 print('dropped sale types:', dropped_types.to_dict())
