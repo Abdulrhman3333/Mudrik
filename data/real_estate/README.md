@@ -218,6 +218,21 @@ Example row:
 ```
 10100003001, العمل, apartment, unit_m2=87, p25_m2=87, p75_m2=89, n_records=5, contracts=4159, source=district
 ```
+### 10. `clean/dev_assumptions.json`
+
+| | |
+|---|---|
+| One entry | one cost, fee, tax or timing item for a development project |
+| Source | per item: ZATCA, MOMAH, REGA official pages first; law firm briefings, market data and commercial articles second (`source_type` and `confidence` on every item) |
+| Items | 15: RETT 5% (and first-home relief), RER transfer fee, white land fee, design and supervision fees, building permit fee, brokerage 2.5%, other sales and marketing, build time (villa, projects), off-plan escrow rules and reservation cap, off-plan payment stages, SAIBOR, bank margin |
+| Fields | id, item, value or low/high, unit, applies_to, source, source_url, source_type, date, confidence, note |
+| Built by | hand (R2.14), sources read 7 Dec 2026 |
+
+Issues:
+- 5 items have no source and are `null` with "ask in interviews": design and supervision fees, sales and marketing beyond brokerage, off-plan payment stages, bank margin (and the white land rate below 10% for Riyadh). Their questions are in `interview_questions` for R1.2.
+- Build times come from one commercial article and from contract announcements: `confidence: low`.
+- Building permit fee 3 SAR/m² was read from the rendered MOMAH fee regulation (table 1 item 1-1, page 9; Riyadh is category 1, page 21).
+- Two laws changed in 2025 (RETT, white land). The first-home RETT relief (SAR 1,000,000) comes from a ZATCA guide older than the new law: check it before quoting.
 
 ## EDA
 
