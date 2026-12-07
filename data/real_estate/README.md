@@ -45,6 +45,7 @@ python data/real_estate/scripts/02_rega.py           # REGA long tables
 python data/real_estate/scripts/03_districts.py      # district names map + geojson
 python data/real_estate/scripts/04_clean_moj.py      # sales_riyadh.parquet
 python data/real_estate/scripts/05_model_tables.py   # district_prices, rents, price_index, ppm2_today
+python data/real_estate/scripts/07_unit_sizes.py     # unit_sizes (R2.13)
 jupyter nbconvert --to notebook --execute --inplace data/real_estate/notebooks/01_eda_riyadh.ipynb
 cd data/real_estate && sha256sum -c raw_checksums.txt clean_checksums.txt   # every line should say OK
 ```
@@ -173,7 +174,7 @@ Example row (names):
 | One row | one Bayut for-sale listing (villa, apartment or land) |
 | Source | bayut.sa search result pages only (robots.txt allows them; Aqar blocks its search pages, so no Aqar) |
 | Columns | listing_id, type, district_id, district_raw, area_m2, asking_price_sar, ppm2_asking, beds, scraped_at |
-| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (R5.4). |
+| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (`unit_sizes.csv`, R2.13). |
 
 How it will work once there are saved pages: `parse_bayut.py` reads `raw/bayut_html/` offline, writes `raw/bayut/items.jsonl` with every contact field and phone number removed (tested on a sample record), and writes this CSV with property fields only. The price is an **asking** price, not a sale price. Scraper settings: 4–7 s between pages, at most 30 pages per type, stops on 401/403/429.
 
@@ -192,6 +193,30 @@ Issues: the real estate index ends at 2025-Q3 (110.91); later quarters carry tha
 Example row:
 ```
 2024Q3, re_index=109.85, build_cost_index=101.03, filled='', source=GASTAT via KAPSARC
+```
+
+### 9. `clean/unit_sizes.csv`
+
+| | |
+|---|---|
+| One row | district × unit type: typical rented unit area |
+| Source | `clean/rents.csv` (REGA rental indicators, 2025-Q1 to 2026-Q1) |
+| License | KSA Open Data License; cite REGA |
+| Rows | 945 = 189 Riyadh districts × 5 types (apartment, studio, floor, duplex, villa) |
+| Columns | district_id, name_ar, type, unit_m2, p25_m2, p75_m2, n_records, contracts, quarters, source |
+| Built by | `scripts/07_unit_sizes.py` (R2.13) |
+
+Method: `unit_m2 = avg_rent_sar ÷ rent_ppm2` on non-thin rows (both are yearly values per contract, so the ratio is the average unit area). Per district and type: median and 25th–75th percentile across quarters. A district needs at least 2 non-thin quarters of its own (`source = district`, 667 rows); otherwise it gets the city median and range (`source = city`, 278 rows), and `n_records` still shows how many own quarters it had. Studios are a separate type, never mixed into apartments.
+
+City medians: apartment 112 m² · studio 40 · floor 203 · duplex 212 · villa 300. Districts with their own value: apartment 165, floor 151, villa 144, studio 136, duplex 71.
+
+Issues:
+- These are **rented** units, not new builds. New projects, especially in north Riyadh, may be bigger.
+- Cross-check against MOJ 2023-Q1 to Q3 (the only quarters where MOJ labels apartments; 4,346 single-apartment deals): MOJ city median is 134 m², about 1.2× the REGA rent figure (deed areas likely include shares of common areas). Per district the two do not rank the same way (62 districts with ≥10 MOJ deals, rank correlation −0.11), so use this table for "typical size" only, not to compare districts finely. Table: `reports/unit_sizes_moj_check.csv`.
+
+Example row:
+```
+10100003001, العمل, apartment, unit_m2=87, p25_m2=87, p75_m2=89, n_records=5, contracts=4159, source=district
 ```
 
 ## EDA
