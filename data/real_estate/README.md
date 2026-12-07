@@ -4,6 +4,8 @@ Data for the real estate side of Mudrik: what a plot in Riyadh is worth, what ca
 
 Owner: Reham. Models that read these files: Omar (R3). Built 6 Dec 2026.
 
+Plan and task list: `docs/real_estate_plan.html`. Task numbers changed on 7 Dec 2026 to follow the App Maker plan's 8 phases (R1.x and R2.x are now R0.1 and R2.1 to R2.10, R3 is R4, R5.x is R2.11 to R2.16 and R7.3); the page has the full old-to-new map. This README still uses the old numbers.
+
 ## Read this first: the three biggest data problems
 
 1. **MOJ has no property type after 2023-Q3.** One MOJ price per m² mixes land, villas and apartments (two separate price clusters in some busy districts; notebook finding 2). Type-specific prices come from REGA (`district_prices.csv`), not MOJ.

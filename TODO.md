@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (merged #32, #38, #39, #40 and phase4-models; plan page ticks updated)_
+_Last updated: 7 Dec 2026 (real estate plan page added to docs/ with the 8 phases; earlier today: merged #32, #38 to #40 and phase4-models)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -28,9 +28,9 @@ _Last updated: 7 Dec 2026 (merged #32, #38, #39, #40 and phase4-models; plan pag
 - [ ] #32 wired requirement tagging and style directions to the phase 4 adapters before phase4-models was merged. Now that 4.2 and 4.3 are in main, run the app once and check that the real adapters load (req_clf `model.joblib` and style `clusters.npz` live on Drive). Owner: Abdulrhman + Omar.
 - [ ] 4.2: `models/style/manifest.json` is not in Git yet (only the results.csv rows from the Colab run). Commit the manifest. Clusters mostly follow screen type, not visual style (Enrico purity 0.283); say so on the slide. Owner: Omar.
 - [ ] 4.6: 42 of 54 reference apps are unverified AI drafts, and test P@5 on non-obvious features (0.167) shows they do not transfer. Verify more train rows if time allows. Owner: Omar.
-- [ ] R5.3: 12 real estate gold scenarios need review by Abdulrhman (rules owner), including the 30 m street setback question in RE009.
+- [ ] R2.12 (was R5.3): 12 real estate gold scenarios need review by Abdulrhman (rules owner), including the 30 m street setback question in RE009.
 - [ ] `next build` downloads Noto Sans Arabic from Google Fonts (#34). A build without internet (offline demo machine, locked-down Docker build) fails. Build once with internet before demo day. Owner: Rawan.
-- [ ] `zoning_rules.json`: every rule is `verified: false` until a second person checks it against the PDF; MOMAH 2024 and the Amanah form disagree on villa coverage and height. Owner: Reham + one reviewer.
+- [ ] `zoning_rules.json` (R2.16): every rule is `verified: false` until a second person checks it against the PDF; MOMAH 2024 and the Amanah form disagree on villa coverage and height. Owner: Reham + one reviewer.
 - [ ] Riyadh almost disappears from MOJ after 2025-Q1 (24% of KSA deals in 2025-Q1, 9% in 2026-Q1, 1 deal in 2026-Q3); cause unknown. REGA district prices stop at 2025-Q3. A source for Riyadh deals after 2025-Q3 is the main real estate data gap. Owner: Reham + Omar.
 
 ## Tasks not ticked yet
@@ -38,10 +38,11 @@ _Last updated: 7 Dec 2026 (merged #32, #38, #39, #40 and phase4-models; plan pag
 - **Open:** 6.1, 6.2, 6.3, 7.2, 7.3, 7.4
 
 ## In progress
-- Nothing open as a PR after this merge.
+- Real estate module plan: `docs/real_estate_plan.html` (switch to it from the App Maker plan header). Tasks renumbered into the same 8 phases (old R1 to R5 numbers map is on the page). Phase 2 is mostly done; phases 0, 1 and 3 to 7 are open. Decision taken: real estate lives in the same app, the same company dashboard and the same deployment as App Maker, with an App Maker | Real estate switch (R3.1, R6.1, R6.3). Build App Maker 6.2 and 6.3 with a `sector` field so this needs no rework.
+- For 9 Dec only the tasks tagged "9 Dec" on that page: R1.3, R2.12 review, R4.1 baseline valuation, R7.3 (done), R7.4 demo close.
 
 ## Recently done
-- 7 Dec: merged #38 (R5.1 real estate review fixes), #39 (R5.2 slide charts), #40 (R5.3 real estate gold scenarios), #32 (phase 5 wiring: slots, dependencies, feasibility, change router, impact card, screenshot themes) and the `phase4-models` branch (4.2 palette and style clusters, 4.3 requirement classifier with XLM-R comparison, 4.5 effort estimator with the catalog fallback decision, 4.6 recommender). After merging all five: backend + ml tests 505 passed, 4 skipped. Ticked on the plan page: 3.1, 3.2, 3.4, 3.5, 4.2, 4.3, 4.5, 4.6, 5.2, 5.5.
+- 7 Dec: merged #38 (R5.1, now R2.11: real estate review fixes), #39 (R5.2, now R7.3: slide charts), #40 (R5.3, now R2.12: real estate gold scenarios), #32 (phase 5 wiring: slots, dependencies, feasibility, change router, impact card, screenshot themes) and the `phase4-models` branch (4.2 palette and style clusters, 4.3 requirement classifier with XLM-R comparison, 4.5 effort estimator with the catalog fallback decision, 4.6 recommender). After merging all five: backend + ml tests 505 passed, 4 skipped. Ticked on the plan page: 3.1, 3.2, 3.4, 3.5, 4.2, 4.3, 4.5, 4.6, 5.2, 5.5.
 - 6 Dec: R5.1 (#37 review follow-ups): real estate CSVs now written with Unix line endings and checksums regenerated (`sha256sum -c` passes); the mirror's duplicate MOJ 2025-Q2 replaced by the official file, and 2026-Q2 and Q3 added from open.data.gov.sa; two MOJ quarters verified byte-identical against the portal; README notes the Riyadh drop in MOJ; Bayut marked paused (HTTP 401, no workaround).
 - 6 Dec: merged #33 (3.5 follow-up), #34 (3.2 follow-up: Arabic font, Next 15.5.29, `npm audit` now 0 for production deps), #35 (3.4 follow-up, 100 scripted edits), #36 (7.1 replay tools, 100/100 edits reproduced), #37 (real estate data R1 to R2: raw and clean data, EDA, data cards; raw real estate data now allowed in Git). Before merging: backend 366 passed, frontend typecheck, 13 unit tests and 5 browser test files passed.
 - 6 Dec: merged #24 (lockfile), #25 (3.1 backend), #26 (3.2 renderer), #29 (3.5 mock runtime), #28 (3.4 edits), #27 (3.3 chat to spec). Backend 171 passed after the merge.
