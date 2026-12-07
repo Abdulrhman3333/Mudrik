@@ -4,6 +4,8 @@ Data for the real estate side of Mudrik: what a plot in Riyadh is worth, what ca
 
 Owner: Reham. Models that read these files: Omar (R3). Built 6 Dec 2026.
 
+Plan and task list: `docs/real_estate_plan.html`. Task numbers changed on 7 Dec 2026 to follow the App Maker plan's 8 phases (R1.x and R2.x are now R0.1 and R2.1 to R2.10, R3 is R4, R5.x is R2.11 to R2.16 and R7.3); the page has the full old-to-new map. This README still uses the old numbers.
+
 ## Read this first: the three biggest data problems
 
 1. **MOJ has no property type after 2023-Q3.** One MOJ price per m² mixes land, villas and apartments (two separate price clusters in some busy districts; notebook finding 2). Type-specific prices come from REGA (`district_prices.csv`), not MOJ.
@@ -43,6 +45,7 @@ python data/real_estate/scripts/02_rega.py           # REGA long tables
 python data/real_estate/scripts/03_districts.py      # district names map + geojson
 python data/real_estate/scripts/04_clean_moj.py      # sales_riyadh.parquet
 python data/real_estate/scripts/05_model_tables.py   # district_prices, rents, price_index, ppm2_today
+python data/real_estate/scripts/07_unit_sizes.py     # unit_sizes (R2.13)
 jupyter nbconvert --to notebook --execute --inplace data/real_estate/notebooks/01_eda_riyadh.ipynb
 cd data/real_estate && sha256sum -c raw_checksums.txt clean_checksums.txt   # every line should say OK
 ```
@@ -171,7 +174,7 @@ Example row (names):
 | One row | one Bayut for-sale listing (villa, apartment or land) |
 | Source | bayut.sa search result pages only (robots.txt allows them; Aqar blocks its search pages, so no Aqar) |
 | Columns | listing_id, type, district_id, district_raw, area_m2, asking_price_sar, ppm2_asking, beds, scraped_at |
-| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (R5.4). |
+| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (`unit_sizes.csv`, R2.13). |
 
 How it will work once there are saved pages: `parse_bayut.py` reads `raw/bayut_html/` offline, writes `raw/bayut/items.jsonl` with every contact field and phone number removed (tested on a sample record), and writes this CSV with property fields only. The price is an **asking** price, not a sale price. Scraper settings: 4–7 s between pages, at most 30 pages per type, stops on 401/403/429.
 
@@ -192,9 +195,58 @@ Example row:
 2024Q3, re_index=109.85, build_cost_index=101.03, filled='', source=GASTAT via KAPSARC
 ```
 
+### 9. `clean/unit_sizes.csv`
+
+| | |
+|---|---|
+| One row | district × unit type: typical rented unit area |
+| Source | `clean/rents.csv` (REGA rental indicators, 2025-Q1 to 2026-Q1) |
+| License | KSA Open Data License; cite REGA |
+| Rows | 945 = 189 Riyadh districts × 5 types (apartment, studio, floor, duplex, villa) |
+| Columns | district_id, name_ar, type, unit_m2, p25_m2, p75_m2, n_records, contracts, quarters, source |
+| Built by | `scripts/07_unit_sizes.py` (R2.13) |
+
+Method: `unit_m2 = avg_rent_sar ÷ rent_ppm2` on non-thin rows (both are yearly values per contract, so the ratio is the average unit area). Per district and type: median and 25th–75th percentile across quarters. A district needs at least 2 non-thin quarters of its own (`source = district`, 667 rows); otherwise it gets the city median and range (`source = city`, 278 rows), and `n_records` still shows how many own quarters it had. Studios are a separate type, never mixed into apartments.
+
+City medians: apartment 112 m² · studio 40 · floor 203 · duplex 212 · villa 300. Districts with their own value: apartment 165, floor 151, villa 144, studio 136, duplex 71.
+
+Issues:
+- These are **rented** units, not new builds. New projects, especially in north Riyadh, may be bigger.
+- Cross-check against MOJ 2023-Q1 to Q3 (the only quarters where MOJ labels apartments; 4,346 single-apartment deals): MOJ city median is 134 m², about 1.2× the REGA rent figure (deed areas likely include shares of common areas). Per district the two do not rank the same way (62 districts with ≥10 MOJ deals, rank correlation −0.11), so use this table for "typical size" only, not to compare districts finely. Table: `reports/unit_sizes_moj_check.csv`.
+
+Example row:
+```
+10100003001, العمل, apartment, unit_m2=87, p25_m2=87, p75_m2=89, n_records=5, contracts=4159, source=district
+```
+### 10. `clean/dev_assumptions.json`
+
+| | |
+|---|---|
+| One entry | one cost, fee, tax or timing item for a development project |
+| Source | per item: ZATCA, MOMAH, REGA official pages first; law firm briefings, market data and commercial articles second (`source_type` and `confidence` on every item) |
+| Items | 15: RETT 5% (and first-home relief), RER transfer fee, white land fee, design and supervision fees, building permit fee, brokerage 2.5%, other sales and marketing, build time (villa, projects), off-plan escrow rules and reservation cap, off-plan payment stages, SAIBOR, bank margin |
+| Fields | id, item, value or low/high, unit, applies_to, source, source_url, source_type, date, confidence, note |
+| Built by | hand (R2.14), sources read 7 Dec 2026 |
+
+Issues:
+- 5 items have no source and are `null` with "ask in interviews": design and supervision fees, sales and marketing beyond brokerage, off-plan payment stages, bank margin (and the white land rate below 10% for Riyadh). Their questions are in `interview_questions` for R1.2.
+- Build times come from one commercial article and from contract announcements: `confidence: low`.
+- Building permit fee 3 SAR/m² was read from the rendered MOMAH fee regulation (table 1 item 1-1, page 9; Riyadh is category 1, page 21).
+- Two laws changed in 2025 (RETT, white land). The first-home RETT relief (SAR 1,000,000) comes from a ZATCA guide older than the new law: check it before quoting.
+
 ## EDA
 
 `notebooks/01_eda_riyadh.ipynb` runs top to bottom on a fresh kernel and saves seven charts to `figures/`. Headlines: thin cells need a fallback; MOJ mixes types; built units sell at about 1.7–1.8× land per m²; the city median is moved by mix, not only prices; gross rental yield is about 3–6% (apartments 4.3%, villas 4.5%); land price varies about 90-fold across districts (150 to 13,750 SAR/m²); Riyadh almost disappears from MOJ after 2025-Q1. The asking-vs-sold finding waits for Bayut data.
+
+## Zoning rules verification (R2.16)
+
+Every rule in `clean/zoning_rules.json` stays `verified: false` until **someone other than the person who extracted it** checks it.
+
+1. `python data/real_estate/scripts/09_zoning_checklist.py make` writes `reports/zoning_checklist.csv`: 36 rows, one per number, with the PDF and page (villa 15, apartment building 9, Amanah form 12).
+2. A 20-minute screen share with Abdulrhman or Rawan: Reham reads the row, the checker finds it on the page, types what the page says in `page_says`, `ok` = yes or no, and their name in `checked_by`.
+3. `python data/real_estate/scripts/09_zoning_checklist.py apply` sets `verified: true` and `verified_by` on a building type only when all its rows are `yes` and none were checked by the extractor. Rows marked `no` are printed: fix the JSON, then run `make` and check those rows again. Refresh the checksum after any change.
+
+**MOMAH 2024 vs the Amanah form.** They disagree on villa ground coverage (75% vs 60%), first floor (75% vs 65%), upper annex, height (14 m vs 12 m) and neighbour setback (1.5 m vs 2 m). Until the Amanah answers the question in `_meta.stricter_until_answered` (by phone, or in the R1.2 interviews), the engine uses the **stricter** value and shows both numbers with their sources.
 
 ## Still to do by hand
 
