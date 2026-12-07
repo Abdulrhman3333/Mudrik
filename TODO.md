@@ -45,6 +45,7 @@ _Last updated: 7 Dec 2026 (main merged into the OpenAI/demo-readiness branch #55
 - **Open:** 7.3 (slides draft ready, needs speakers and final numbers), 7.4 (two timed rehearsals, backup video)
 
 ## In progress
+- **Public demo (free tier):** `backend/Dockerfile` gains `WITH_DETECTOR=0` (no torch) for Render free; demo branch = #55 + #54 deployed from a fork while Omar's repo is not connected to Render/Vercel. Owner: Abdulrhman, review Omar.
 - **5.1 discovery gaps found in the live replay:** G019/G032 stall on the language question; vague briefs build a 1-screen prototype after 2 rounds (must-haves 28/38). Owner: Abdulrhman.
 - **Demo readiness integration (#55):** `docs/demo_readiness.md` audits all 35 App Maker tasks. OpenAI adapter and mock protocol tests added; live acceptance and public deployment remain open. Real estate excluded from this demo.
 - **Evidence conflict:** task 1.2 was ticked on the plan, but `docs/interviews.md` says 0/5 interviews. The default tick is removed until the real interviews are logged. Owner: Omar.
