@@ -4,7 +4,7 @@ Data for the real estate side of Mudrik: what a plot in Riyadh is worth, what ca
 
 Owner: Reham. Models that read these files: Omar (R3). Built 6 Dec 2026.
 
-Plan and task list: `docs/real_estate_plan.html`. Task numbers changed on 7 Dec 2026 to follow the App Maker plan's 8 phases (R1.x and R2.x are now R0.1 and R2.1 to R2.10, R3 is R4, R5.x is R2.11 to R2.16 and R7.3); the page has the full old-to-new map. This README still uses the old numbers.
+Plan and task list: `docs/real_estate_plan.html`; workflow: `docs/real_estate_workflow.html`. On 7 Dec 2026 the real estate module changed customer to engineering design offices (a needs brief and a design preview before the concept). The brief reads `zoning_rules.json`, `build_costs.csv`, `dev_assumptions.json` (permit fee) and the gold plots; the market data files (MOJ, REGA prices and rents, unit sizes, districts) are kept but not used by it. Open data tasks are now RE-H1 to RE-H5 (RE-H2 was R2.12, RE-H4 was R2.15, RE-H5 was R2.16); this README still uses the older numbers below.
 
 ## Read this first: the three biggest data problems
 
@@ -174,7 +174,7 @@ Example row (names):
 | One row | one Bayut for-sale listing (villa, apartment or land) |
 | Source | bayut.sa search result pages only (robots.txt allows them; Aqar blocks its search pages, so no Aqar) |
 | Columns | listing_id, type, district_id, district_raw, area_m2, asking_price_sar, ppm2_asking, beds, scraped_at |
-| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (`unit_sizes.csv`, R2.13). |
+| Status | **Paused.** `scripts/scrape_bayut.py` got HTTP 401 on the first page on 6 Dec 2026 and stopped, as the plan requires. 401 means the site said no, so there are no workarounds (no browser headers, logins or proxies). No pages, no rows. Unit sizes come from REGA rent data instead (`unit_sizes.csv`, R2.13). **If listings come back (dropped from the design-office plan on 7 Dec):** REGA's Real Estate Indicators platform has a "Real Estate Listings" service with every licensed property ad (every ad in Saudi Arabia needs a REGA ad licence, so Bayut and Aqar ads are in it): <https://rei.rega.gov.sa/en/advanced-search/ads-supply-market>. It needs a Nafath login. A team member logs in, checks for an export, and if there is none records district-level counts and asking prices by hand. No scraper on a logged-in government service. |
 
 How it will work once there are saved pages: `parse_bayut.py` reads `raw/bayut_html/` offline, writes `raw/bayut/items.jsonl` with every contact field and phone number removed (tested on a sample record), and writes this CSV with property fields only. The price is an **asking** price, not a sale price. Scraper settings: 4–7 s between pages, at most 30 pages per type, stops on 401/403/429.
 
@@ -250,5 +250,5 @@ Every rule in `clean/zoning_rules.json` stays `verified: false` until **someone 
 
 ## Still to do by hand
 
-- Find Riyadh deal data after 2025-Q1 (check REGA's Real Estate Registry open data; ask REGA if needed).
+- Find Riyadh deal data after 2025-Q1 (optional under the design-office plan). Best lead: the "Daily real estate sales transactions" service on REGA's Real Estate Indicators platform shows MOJ **and Real Estate Registry** deals (<https://rei.rega.gov.sa/en/advanced-search/live>). The Registry is the likely place Riyadh deeds moved to. Needs a Nafath login; check for an export first. If none, ask REGA through the open data request form.
 - Second person checks `zoning_rules.json` against the PDF pages and the 15 manual district aliases.

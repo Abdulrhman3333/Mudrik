@@ -53,8 +53,8 @@ export const PLATFORM_TEXT = {
       company: 'لوحة الشركة', settings: 'الإعدادات',
     },
     companyGroup: 'الشركة',
-    account: 'حساب تجريبي',
-    accountNote: 'لا يوجد تسجيل دخول بعد',
+    account: 'تسجيل الدخول',
+    accountNote: 'دخول الشركات',
     workspaceTitle: 'المحادثة الذكية',
   },
   en: {
@@ -105,8 +105,8 @@ export const PLATFORM_TEXT = {
       company: 'Company dashboard', settings: 'Settings',
     },
     companyGroup: 'Studio',
-    account: 'Demo account',
-    accountNote: 'No sign-in yet',
+    account: 'Sign in',
+    accountNote: 'Studio sign-in',
     workspaceTitle: 'AI chat',
   },
 } as const;

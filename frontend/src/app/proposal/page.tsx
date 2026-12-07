@@ -1,12 +1,14 @@
 'use client';
-// Proposal & approval (UI only). Reads the open project's current spec and its scope report
-// (GET /sessions/{id}/scope). TODO(6.1): submit/lock/withdraw are not built in the API yet, so the
-// review checkbox, the send button and withdraw are disabled and the page lists what is needed.
+// 6.1 Proposal & approval. Reads the open project's current spec and scope report (GET /sessions/{id}/scope).
+// Send: review checkbox, then a lock warning, then POST /submit freezes the version as an immutable
+// submission (the lock is enforced by the API: any edit returns 409). Withdraw works until the studio
+// starts its review. The studio's decision and its pinned comments show here; export as JSON or print.
 import {useEffect, useState} from 'react';
+import {ApiError, getMySubmission, myExportUrl, reopenProposal, submitProposal, withdrawProposal, type MySubmission} from '../../lib/api';
 import AppShell from '../../components/platform/AppShell';
 import Icon from '../../components/platform/Icon';
 import ProjectJourney from '../../components/platform/ProjectJourney';
-import {EmptyState, NeedsCard, PageHeader, ProjectGate, StateBadge, appName} from '../../components/platform/PageParts';
+import {EmptyState, PageHeader, ProjectGate, StateBadge, appName} from '../../components/platform/PageParts';
 import type {Feature} from '../../lib/contracts';
 import {useCurrentProject} from '../../lib/projects';
 import {fitTone, getScope, num, type ScopeReport} from '../../lib/scope';
@@ -15,10 +17,48 @@ import {useShellLang} from '../../lib/usePlatformLang';
 function Proposal() {
   const {t, f, p, lang} = useShellLang();
   const r = f.proposal, L = f.labels;
-  const {session, status, error} = useCurrentProject();
+  const {session, setSession, status, error} = useCurrentProject();
   const [scope, setScope] = useState<ScopeReport | null>(null);
   const [scopeError, setScopeError] = useState(false);
+  const [sub, setSub] = useState<MySubmission | null>(null);
+  const [reviewed, setReviewed] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState('');
   const spec = session?.spec ?? null;
+  const state = session?.state ?? '';
+  const canSend = (state === 'editing' || state === 'ready') && !session?.pending;
+  const sent = sub && sub.status !== 'withdrawn' && !canSend ? sub : null;
+
+  useEffect(() => {
+    if (!session?.id) return;
+    getMySubmission(session.id).then(setSub).catch(() => setSub(null));
+  }, [session?.id, session?.state]);
+  useEffect(() => {
+    if (!confirming) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setConfirming(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [confirming]);
+
+  async function act(run: () => Promise<void>) {
+    setBusy(true); setFailure('');
+    try { await run(); }
+    catch (e) { setFailure(e instanceof ApiError ? e.detail : String(e)); }
+    finally { setBusy(false); setConfirming(false); }
+  }
+  const send = () => act(async () => {
+    const r = await submitProposal(session!.id, session!.version!);
+    setSession(r.session); setSub(r.submission); setReviewed(false);
+  });
+  const withdraw = () => act(async () => {
+    const r = await withdrawProposal(session!.id, session!.version!);
+    setSession(r.session); setSub(r.submission);
+  });
+  const reopen = () => act(async () => { setSession(await reopenProposal(session!.id, session!.version!)); });
+  const targetName = (type: string, id: string) =>
+    type === 'feature' ? spec?.features.find(x => x.id === id)?.title || spec?.features.find(x => x.id === id)?.catalog_id || id
+    : type === 'screen' ? spec?.screens.find(x => x.id === id)?.title || id : r.general;
 
   useEffect(() => {
     if (!session?.spec) return;
@@ -38,10 +78,9 @@ function Proposal() {
     <div className="mk-page">
       <PageHeader title={t.nav.proposal} subtitle={r.subtitle} actions={spec && (
         <>
-          <a className="mk-btn mk-btn-ghost mk-btn-sm" href="/editor"><Icon name="pen" size={18} />{r.edit}</a>
-          <button type="button" className="mk-btn mk-btn-primary mk-btn-sm" disabled aria-describedby="mk-needs">
-            <Icon name="arrow" size={18} />{r.send}
-          </button>
+          {canSend && <a className="mk-btn mk-btn-ghost mk-btn-sm" href="/editor"><Icon name="pen" size={18} />{r.edit}</a>}
+          {sub && <a className="mk-btn mk-btn-ghost mk-btn-sm mk-no-print" href={myExportUrl(session!.id)} download><Icon name="doc" size={18} />{r.exportJson}</a>}
+          <button type="button" className="mk-btn mk-btn-ghost mk-btn-sm mk-no-print" onClick={() => window.print()}><Icon name="doc" size={18} />{r.exportPdf}</button>
         </>
       )} />
       <ProjectGate status={status} error={error}>
@@ -52,6 +91,33 @@ function Proposal() {
         ) : (
           <>
             <ProjectJourney state={session.state} />
+            {sub && (sent || sub.status === 'withdrawn' || sub.decision) && (
+              <section className={`mk-card mk-banner mk-banner-${sub.status}`} role="status">
+                <h2 className="mk-card-title"><Icon name={sub.status === 'approved' ? 'check' : sub.status === 'declined' ? 'close' : 'doc'} size={18} />{r.status[sub.status]}</h2>
+                {sent && <p className="mk-muted">{r.sentVersion(sub.version)}</p>}
+                {sub.decision?.reason && <p><strong>{r.reason}: </strong><bdi>{sub.decision.reason}</bdi></p>}
+                {sub.comments.length > 0 && (
+                  <div>
+                    <p className="mk-label">{r.comments} · {sub.comments.length}</p>
+                    <ul className="mk-comments">
+                      {sub.comments.map(c => (
+                        <li key={c.id}>
+                          <span className="mk-badge">{r.target[c.target_type]}{c.target_type !== 'general' && <>: <bdi>{targetName(c.target_type, c.target_id)}</bdi></>}</span>
+                          <bdi>{c.text}</bdi>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {(state === 'changes_requested' || state === 'declined') && (
+                  <div className="mk-submit-actions">
+                    <button type="button" className="mk-btn mk-btn-primary mk-btn-sm" disabled={busy} onClick={reopen}><Icon name="pen" size={16} />{r.reopen}</button>
+                    <small className="mk-muted">{r.reopenNote}</small>
+                  </div>
+                )}
+              </section>
+            )}
+            {failure && <p className="mk-card mk-error" role="alert">{r.failed} <bdi>{failure}</bdi></p>}
             <div className="mk-proposal">
               <div className="mk-proposal-main">
                 <section className="mk-card">
@@ -146,24 +212,50 @@ function Proposal() {
                   ) : <p className="mk-muted" role="status">{scopeError ? r.scopeError : p.common.loading}</p>}
                 </section>
 
-                <section className="mk-card mk-submit">
+                <section className="mk-card mk-submit mk-no-print">
                   <h2 className="mk-card-title">{r.submitTitle}</h2>
-                  <label className="mk-check" aria-disabled="true">
-                    <input type="checkbox" disabled aria-describedby="mk-needs" />
-                    <span>{r.reviewed}</span>
-                  </label>
-                  <p className="mk-note"><Icon name="settings" size={14} />{r.lockNote}</p>
-                  <div className="mk-submit-actions">
-                    <button type="button" className="mk-btn mk-btn-primary mk-btn-sm" disabled aria-describedby="mk-needs">{r.send}</button>
-                    <button type="button" className="mk-btn mk-btn-ghost mk-btn-sm" disabled aria-describedby="mk-needs">{r.withdraw}</button>
-                  </div>
+                  {canSend ? (
+                    <>
+                      <label className="mk-check">
+                        <input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)} />
+                        <span>{r.reviewed}</span>
+                      </label>
+                      <p className="mk-note"><Icon name="settings" size={14} />{r.lockNote}</p>
+                      <div className="mk-submit-actions">
+                        <button type="button" className="mk-btn mk-btn-primary mk-btn-sm" disabled={!reviewed || busy}
+                          onClick={() => setConfirming(true)}><Icon name="arrow" size={16} />{r.send}</button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p className="mk-muted">{sub ? r.status[sub.status] : ''}</p>
+                      {state === 'submitted' && (
+                        <button type="button" className="mk-btn mk-btn-ghost mk-btn-sm" disabled={busy} onClick={withdraw}>{r.withdraw}</button>
+                      )}
+                      {state === 'in_review' && <p className="mk-note"><Icon name="eye" size={14} />{r.withdrawLocked}</p>}
+                    </>
+                  )}
+                  <p className="mk-note"><Icon name="layers" size={14} />{r.notified}</p>
                 </section>
-                <NeedsCard items={f.needs.proposal} />
               </aside>
             </div>
           </>
         )}
       </ProjectGate>
+      {confirming && (
+        <div className="mk-modal-scrim" onClick={() => setConfirming(false)}>
+          <div className="mk-card mk-modal" role="alertdialog" aria-modal="true" aria-labelledby="mk-lock-title"
+            aria-describedby="mk-lock-body" onClick={e => e.stopPropagation()}>
+            <h2 id="mk-lock-title"><Icon name="settings" size={20} />{r.confirmTitle}</h2>
+            <p id="mk-lock-body">{r.confirmBody}</p>
+            <div className="mk-modal-actions">
+              <button type="button" className="mk-btn mk-btn-primary mk-btn-sm" autoFocus disabled={busy} onClick={send}>
+                {busy ? r.sending : r.confirm}</button>
+              <button type="button" className="mk-btn mk-btn-ghost mk-btn-sm" onClick={() => setConfirming(false)}>{r.cancel}</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
