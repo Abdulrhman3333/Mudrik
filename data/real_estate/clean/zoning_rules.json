@@ -7,7 +7,16 @@
     "verified": "false on every rule until a second person checks it against the PDF and sets verified_by.",
     "not_open_data": "The zoning of a specific plot (allowed use, floors for apartment buildings in that district, street width) is not open data. In v1 the user enters it.",
     "conflict": "The Amanah form is stricter than MOMAH 2024 (villa ground coverage 60% vs 75%, height 12 m vs 14 m, neighbour setback 2 m vs 1.5 m). MOMAH 2024 is newer; confirm with the Amanah which one a permit uses today.",
-    "later": "Riyadh area-specific codes (e.g. Wadi Hanifa) are out of scope for v1."
+    "later": "Riyadh area-specific codes (e.g. Wadi Hanifa) are out of scope for v1.",
+    "stricter_until_answered": {
+      "why": "R2.16: until the Amanah confirms which source a Riyadh villa permit uses today, the engine uses the stricter value and tells the user both numbers and their sources.",
+      "villa_ground_coverage_pct": {"use": 60, "momah_2024": 75, "amanah_form": 60},
+      "villa_first_floor_coverage_pct": {"use": 65, "momah_2024": 75, "amanah_form": 65},
+      "villa_upper_annex_pct": {"use": 50, "momah_2024": "70 of the floor below", "amanah_form": "50 of the first floor"},
+      "villa_max_height_m": {"use": 12, "momah_2024": 14, "amanah_form": 12},
+      "villa_neighbour_setback_m": {"use": 2, "momah_2024": 1.5, "amanah_form": 2},
+      "question": "Riyadh Amanah: for a new villa permit today, which ground coverage, height and neighbour setback apply: MOMAH 2024 (75%, 14 m, 1.5 m) or the Amanah audit form (60%, 12 m, 2 m)?"
+    }
   },
   "villa": {
     "source": "MOMAH 2024, section 4-1 (الفلل السكنية)",

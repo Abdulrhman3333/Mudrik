@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (real estate plan page added to docs/ with the 8 phases; earlier today: merged #32, #38 to #40 and phase4-models)_
+_Last updated: 7 Dec 2026 (R2.16 zoning rules verification checklist)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -30,7 +30,7 @@ _Last updated: 7 Dec 2026 (real estate plan page added to docs/ with the 8 phase
 - [ ] 4.6: 42 of 54 reference apps are unverified AI drafts, and test P@5 on non-obvious features (0.167) shows they do not transfer. Verify more train rows if time allows. Owner: Omar.
 - [ ] R2.12 (was R5.3): 12 real estate gold scenarios need review by Abdulrhman (rules owner), including the 30 m street setback question in RE009.
 - [ ] `next build` downloads Noto Sans Arabic from Google Fonts (#34). A build without internet (offline demo machine, locked-down Docker build) fails. Build once with internet before demo day. Owner: Rawan.
-- [ ] `zoning_rules.json` (R2.16): every rule is `verified: false` until a second person checks it against the PDF; MOMAH 2024 and the Amanah form disagree on villa coverage and height. Owner: Reham + one reviewer.
+- [ ] `zoning_rules.json` (R2.16): checklist ready (`data/real_estate/reports/zoning_checklist.csv`, 36 values with pages). Needs a 20-minute screen share where Abdulrhman or Rawan checks each value, then `09_zoning_checklist.py apply`. Until the Amanah answers the MOMAH vs Amanah conflict (question in `zoning_rules.json` → `_meta.stricter_until_answered`), the engine should use the stricter value. Owner: Reham + Abdulrhman or Rawan.
 - [ ] Riyadh almost disappears from MOJ after 2025-Q1 (24% of KSA deals in 2025-Q1, 9% in 2026-Q1, 1 deal in 2026-Q3); cause unknown. REGA district prices stop at 2025-Q3. A source for Riyadh deals after 2025-Q3 is the main real estate data gap. Owner: Reham + Omar.
 
 ## Tasks not ticked yet
