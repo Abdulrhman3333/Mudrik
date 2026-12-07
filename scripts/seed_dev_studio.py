@@ -4,9 +4,11 @@ estimates for testing (labelled in the catalog notes), not a real company's pric
 
 Run once from the repo root (uses DATABASE_URL from .env, like the API):
 
-    python -m scripts.seed_dev_studio --email you@example.com
+    python -m scripts.seed_dev_studio
 
-It asks for the admin password. Client link afterwards: /start/mudrik-dev
+Fixed test sign-in (team use only; change it or delete the studio before a public deployment):
+    email dev@mudrik.studio   password MudrikDev2026
+Client link afterwards: /start/mudrik-dev
 """
 from __future__ import annotations
 
@@ -24,9 +26,9 @@ from backend.db.schema import make_engine  # noqa: E402
 from backend.schemas import CatalogRow, PastProject  # noqa: E402
 from backend.services.auth import AccountError, Accounts  # noqa: E402
 from backend.services.company import CompanyStore  # noqa: E402
-from scripts.create_studio import _password  # noqa: E402
 
 SLUG, NAME = 'mudrik-dev', 'Mudrik Dev Studio'
+DEV_EMAIL, DEV_PASSWORD = 'dev@mudrik.studio', 'MudrikDev2026'  # test account, see the docstring
 NOTE = 'Team estimate for testing'
 IOS_ANDROID = ['ios', 'android']
 ALL = ['ios', 'android', 'web']
@@ -139,7 +141,8 @@ PAST = [
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    p.add_argument('--email', required=True, help='Admin account for the dev studio')
+    p.add_argument('--email', default=DEV_EMAIL, help=f'Admin account (default {DEV_EMAIL})')
+    p.add_argument('--password', default=DEV_PASSWORD, help='Admin password (default: the fixed test password)')
     args = p.parse_args(argv)
 
     engine = make_engine()
@@ -167,11 +170,11 @@ def main(argv=None) -> int:
         conn.execute(update(db.companies).where(db.companies.c.id == SLUG).values(
             catalog_source='Mudrik Dev Studio catalog: team test data (marketplaces, Apple Pay, government integrations)'))
     try:
-        accounts.create_user(args.email, _password(), 'admin', name='Dev studio admin', company_id=SLUG)
+        accounts.create_user(args.email, args.password, 'admin', name='Dev studio admin', company_id=SLUG)
     except AccountError as exc:
         sys.exit(str(exc))
     print(f'{NAME} ready: {len(catalog)} catalog features ({len(ADDITIONS)} marketplace and government additions), '
-          f'{len(projects)} past projects. Admin: {args.email}. Database: {engine.dialect.name}. '
+          f'{len(projects)} past projects. Sign in: {args.email} / {args.password}. Database: {engine.dialect.name}. '
           f'Client link: http://localhost:3000/start/{SLUG}')
     return 0
 
