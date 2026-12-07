@@ -3,7 +3,7 @@
 Speaker: whoever owns the live part (suggested: Rawan drives the mouse, Omar talks). Slow down: let each change land on screen before you speak.
 
 ## Before the talk (10 minutes before)
-- [ ] `start.bat -SkipInstall` on the demo laptop; both server windows open; http://localhost:3000 loads.
+- [ ] API (`uvicorn`) and app (`npm run dev`) started in two terminals; http://localhost:3000 loads.
 - [ ] Two browser windows side by side: **left = client** (normal window), **right = studio** (private window, so the studio sign-in does not mix with the client).
 - [ ] Studio window already signed in (`studio@demo.sa` / `mudrik-demo`) on **Studio dashboard**.
 - [ ] Decide the start: **A. live chat** only if the LLM provider is set and the 3.3 run passed; otherwise **B. demo project**. Never switch mid-demo.

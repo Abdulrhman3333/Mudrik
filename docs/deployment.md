@@ -6,7 +6,13 @@
    DATABASE_URL=postgresql://postgres.<project-ref>:<your-db-password>@aws-0-<region>.pooler.supabase.com:5432/postgres
    ```
    Supabase dashboard: **Connect** (top bar) → **Session pooler** → copy the URI, put your database password in place of `[YOUR-PASSWORD]` (forgot it: Project Settings → Database → Reset database password). Without `.env` the API uses a local SQLite file, `data/local/mudrik.db`, which also keeps data between runs. The API creates its tables on first start (private schema `mudrik`, row level security on).
-2. **Start:** `start.bat` (Windows) or `bash scripts/run_local.sh`. API on :8000, app on :3000.
+2. **Start** from two terminals in the repo folder (first time only: `python -m venv .venv`,
+   `.venv\Scripts\python -m pip install -r backend/requirements.txt`, and `npm ci` inside `frontend`):
+   ```
+   .venv\Scripts\python -m uvicorn backend.main:app --port 8000      # terminal 1: API
+   cd frontend; npm run dev                                     # terminal 2: app on http://localhost:3000
+   ```
+   For a faster production build instead of `npm run dev`: `npm run build; npm run start`.
 3. **First Mudrik admin (once).** The platform dashboard `/admin` is for the Mudrik team:
    ```
    .venv\Scripts\python -m scripts.create_mudrik_admin --email you@mudrik.sa --name "Your name"
@@ -36,7 +42,7 @@ The AI chat is on hold (Abdulrhman is finishing it), so a new project stays in i
 ## What 6.3 covers and what it does not
 | Item | Status |
 |---|---|
-| Fresh clone to running app in ≤ 5 commands | Done: `git clone`, `.env`, `start.bat`, `create_studio`. Needs a teammate run on another machine. |
+| Fresh clone to running app in ≤ 5 commands | Done: `git clone`, `.env`, the two terminal commands, `create_mudrik_admin`. Needs a teammate run on another machine. |
 | Accounts | Clients sign up (`POST /auth/signup`); companies apply (`POST /companies/apply`, pending until a Mudrik admin accepts them at `/admin`); Mudrik admins come from `scripts/create_mudrik_admin.py`, then the dashboard. PBKDF2 passwords, HMAC-signed 7-day tokens (`MUDRIK_SECRET`). |
 | Each client's and each studio's data isolated | Every project route checks the project belongs to the signed-in client; every `/company` route filters by the signed-in studio. Someone else's project or submission answers 404 (tested). Only studio admins change the catalog, rates, profile and past projects. |
 | Persistence | Done: Supabase Postgres through `DATABASE_URL` (SQLite file when unset). Sessions, versions, messages, pending changes, submissions, decisions, studios, catalogs, rates, past projects and users. A restart loses nothing (tested). |
