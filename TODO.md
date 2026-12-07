@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (real estate plan page added to docs/ with the 8 phases; earlier today: merged #32, #38 to #40 and phase4-models)_
+_Last updated: 7 Dec 2026 (R2.15 real estate edit messages: guide and pipeline)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -38,6 +38,7 @@ _Last updated: 7 Dec 2026 (real estate plan page added to docs/ with the 8 phase
 - **Open:** 6.1, 6.2, 6.3, 7.2, 7.3, 7.4
 
 ## In progress
+- R2.15 (was R5.6) real estate edit messages: label addendum `docs/change_label_guide_real_estate.md` and build script are ready; **the ~300 messages must be written by people** (team and classmates) into `data/real_estate/change_requests_re/raw/<name>.csv`, then `08_change_requests_re.py build`, a second person fills `label_b`, then `kappa`. Open question in the guide: is "parking to the basement" `structural` or `feature` when the basement is new? Owner: Reham + Omar.
 - Real estate module plan: `docs/real_estate_plan.html` (switch to it from the App Maker plan header). Tasks renumbered into the same 8 phases (old R1 to R5 numbers map is on the page). Phase 2 is mostly done; phases 0, 1 and 3 to 7 are open. Decision taken: real estate lives in the same app, the same company dashboard and the same deployment as App Maker, with an App Maker | Real estate switch (R3.1, R6.1, R6.3). Build App Maker 6.2 and 6.3 with a `sector` field so this needs no rework.
 - For 9 Dec only the tasks tagged "9 Dec" on that page: R1.3, R2.12 review, R4.1 baseline valuation, R7.3 (done), R7.4 demo close.
 
