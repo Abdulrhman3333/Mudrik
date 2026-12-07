@@ -3,7 +3,7 @@
 // opens /admin, reads the application and accepts it; clients can then find it with its summary.
 // Needs a Mudrik admin on the e2e database: python -m scripts.create_mudrik_admin --email admin@mudrik.test
 // (MUDRIK_NEW_PASSWORD=e2e-mudrik-pass), see README.md.
-import {API, BASE, api, scenario, sleep} from './cdp.mjs';
+import {API, BASE, api, newClient, scenario, sleep} from './cdp.mjs';
 
 const MUDRIK_EMAIL = process.env.E2E_MUDRIK_EMAIL ?? 'admin@mudrik.test';
 const MUDRIK_PASSWORD = process.env.E2E_MUDRIK_PASSWORD ?? 'e2e-mudrik-pass';
@@ -64,6 +64,32 @@ await scenario('platform: register, pending, AI context, Mudrik accepts', 9345, 
   await b.waitFor(`document.querySelector('.mk-admin-detail [data-status=approved]')`);
   expect((await studios()).includes(SLUG), 'once accepted, clients can find the company');
   expect((await api(`/studios/${SLUG}`)).body.summary.includes('Starbucks'), 'clients see the company summary');
+
+  // The company sends its client link; a client opens it signed out, signs in and starts a project with it
+  const owner = (await api('/auth/login', {method: 'POST', body: {email: EMAIL, password: 'brew-owner-pass'}})).body;
+  await b.evaluate(`localStorage.clear(); localStorage.setItem('mudrik.auth', ${JSON.stringify(JSON.stringify(owner))})`);
+  await b.goto(BASE + '/company');
+  await b.waitFor(`document.querySelector('[data-section=client-link] input')?.value.endsWith('/start/${SLUG}')`);
+  expect(true, 'the company dashboard shows its client link at the top');
+  const link = await b.evaluate(`document.querySelector('[data-section=client-link] input').value`);
+  await b.evaluate(`localStorage.clear()`);
+  await b.goto(link);
+  await b.waitFor(`document.querySelector('.mk-empty h2')?.textContent.includes('${NAME}')`);
+  expect(await b.evaluate(`document.body.textContent.includes('Starbucks')`), 'the link shows the company and its summary');
+  const signin = await b.evaluate(`[...document.querySelectorAll('.mk-empty a')].map(x => x.getAttribute('href')).find(h => h.startsWith('/login'))`);
+  expect(signin === `/login?next=${encodeURIComponent('/start/' + SLUG)}`, 'signed out: sign-in comes back to the same link');
+  const client = await newClient();
+  await b.goto(BASE + '/login?next=' + encodeURIComponent('/start/' + SLUG));
+  await b.waitFor(`document.querySelector('.mk-login-card input[type=password]')`);
+  await b.fill('.mk-login-card input[type=email]', client.user.email);
+  await b.fill('.mk-login-card input[type=password]', 'e2e-client-pass');
+  await b.click('.mk-login-card button[type=submit]');
+  await b.waitFor(`location.pathname === '/start/${SLUG}' && document.querySelector('[data-action=start-project]')`, 15000);
+  expect(true, 'after sign-in the client is back on the company link');
+  await b.click('[data-action=start-project]');
+  await b.waitFor(`location.pathname === '/workspace'`, 15000);
+  const mine = (await api('/me/sessions', {token: client.token})).body;
+  expect(mine.length === 1 && mine[0].studio?.slug === SLUG, 'the new project belongs to the company that sent the link');
 
   // Pages are gated by role
   await b.evaluate(`localStorage.clear()`);

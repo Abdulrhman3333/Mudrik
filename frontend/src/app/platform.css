@@ -572,3 +572,7 @@ a.mk-nav-item:hover{background:rgba(120,153,232,.08);color:var(--mk-text)}
 .mk-stats-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:1100px){.mk-stats-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.mk-stats-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mk-share{display:flex;flex-direction:column;gap:12px}
+.mk-share-row{display:flex;gap:8px;align-items:center}
+.mk-share-row input{flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid var(--mk-line-strong);background:rgba(10,18,40,.65);color:var(--mk-text);font:inherit}

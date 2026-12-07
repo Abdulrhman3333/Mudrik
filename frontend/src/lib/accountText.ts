@@ -45,6 +45,10 @@ const ar = {
     admin: 'حساب مدير الشركة', adminName: 'اسم المدير', optional: 'اختياري',
     submit: 'إرسال الطلب', haveAccount: 'سجّلت شركتك من قبل؟',
   },
+  share: {
+    title: 'رابط عملائك', body: 'أرسل هذا الرابط لعميلك. يسجّل دخوله ويبدأ مشروعه معكم مباشرة، والمساعد الذكي يلتزم بكتالوجكم ووصف شركتكم.',
+    copy: 'نسخ الرابط', copied: 'تم النسخ', pendingNote: 'يعمل الرابط بعد قبول شركتك.',
+  },
   pending: {
     title: 'طلب شركتك قيد المراجعة',
     body: 'يراجع فريق مُدرك الطلب. جهّز الكتالوج والأسعار ووصف ما تبنيه للمساعد الذكي الآن، وتظهر شركتك للعملاء بعد القبول.',
@@ -121,6 +125,10 @@ const en: AccountText = {
     cr: 'Commercial registration', phone: 'Contact number', website: 'Website', about: 'About the company and what it builds',
     admin: 'Company admin account', adminName: 'Admin name', optional: 'optional',
     submit: 'Send application', haveAccount: 'Already registered your company?',
+  },
+  share: {
+    title: 'Your client link', body: 'Send this link to your client. They sign in and start their project with you directly, and the AI assistant follows your catalog and company description.',
+    copy: 'Copy link', copied: 'Copied', pendingNote: 'The link works once your company is accepted.',
   },
   pending: {
     title: 'Your company is waiting for review',
