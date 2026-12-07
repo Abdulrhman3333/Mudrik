@@ -46,7 +46,16 @@ Without a provider, everything above still runs: chat-to-spec answers `not_confi
 3. Select the provider and start the API: PowerShell `$env:MUDRIK_LLM_PROVIDER='anthropic'`, bash `export MUDRIK_LLM_PROVIDER=anthropic`, then `python -m uvicorn backend.main:app`. With Docker, export the same two variables before `docker compose up --build` (`compose.yaml` passes them through).
 4. Optional: `MUDRIK_ANTHROPIC_MODEL` (default `claude-opus-5-5`); `MUDRIK_ANTHROPIC_FALLBACKS=0` turns off server-side refusal fallbacks.
 
-The model only returns a JSON draft or a component patch; Pydantic validates it, with one repair retry, and it never changes session state. Live acceptance check for 3.3 (10 gold scenarios, calls the API and costs money): `python scripts/chat_to_spec_gold.py --n 10`. The unit tests use mock answers only and are not evidence of model quality.
+For local Qwen, install and start Ollama on a machine with enough memory for `qwen3:8b`, then from the repo root:
+```bash
+ollama pull qwen3:8b
+export MUDRIK_LLM_PROVIDER=qwen
+export MUDRIK_QWEN_MODEL=qwen3:8b
+python -m scripts.chat_to_spec_gold --n 10 --out /tmp/mudrik-qwen-gold.json
+```
+The Qwen adapter defaults to `http://localhost:11434/v1`; set `MUDRIK_QWEN_BASE_URL` when the server is elsewhere. Check `ollama list` and `curl http://localhost:11434/api/tags` before the live run. The adapter's unit tests use a fake endpoint; only a run against Ollama measures actual model quality. Do not commit the output JSON if it contains client text or private data.
+
+The model only returns a JSON draft or a component patch; Pydantic validates it, with one repair retry, and it never changes session state. Live acceptance check for 3.3 (10 gold scenarios): `python scripts/chat_to_spec_gold.py --n 10`. Hosted APIs cost money; local Ollama has no per-call API charge. The unit tests use mock answers only and are not evidence of model quality.
 
 ## Browser tests
 `frontend/tests/e2e/` holds headless-browser checks for 3.2–3.5 (Chrome, Edge or Chromium; set `CHROME_PATH` if not found). Build and start the frontend, then from `frontend/`: `npm run test:e2e -- renderer components order` (stop the backend for `order`), and with the backend running `npm run test:e2e -- edit chat`. Details in `frontend/tests/e2e/README.md`. Frontend unit tests: `cd frontend && npm run test:unit`. Evaluation replays (7.1): `python -m scripts.replay_edits --in-process` (100 scripted edits, no LLM) and `python -m scripts.replay_gold` (40 gold scenarios, needs a provider); see `frontend/tests/README.md`, results in `docs/eval_report.md`.

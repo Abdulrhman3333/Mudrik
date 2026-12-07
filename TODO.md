@@ -4,7 +4,7 @@ Live list of open work, blockers and decisions. **Deadline: Wednesday 9 Dec 2026
 
 **Rule:** every PR updates this file in the same PR. Move what you finished to "Recently done", add anything you started, found broken, or left open. Tick tasks on the plan page (`docs/source_plan.html`) as usual; this file does not replace it. Owners per the plan page: phases 0, 1, 4, 6 Omar; phase 2 Reham; phase 3 Rawan; phase 5 Abdulrhman; phase 7 everyone.
 
-_Last updated: 7 Dec 2026 (merged R2.13 to R2.16: unit sizes, development assumptions, edit-message guide, zoning checklist)_
+_Last updated: 7 Dec 2026 (local Qwen test: backend dependency fix and live-run blocker recorded)_
 
 ## Decisions needed
 - [ ] **LLM provider for 3.3.** Run `scripts/chat_to_spec_gold.py --n 10` once with `qwen` and once with `anthropic`, pick by valid-spec rate, feature F1 and latency (kickoff: "pick by Arabic quality and valid-JSON rate"). Owner: Omar + Rawan.
@@ -16,7 +16,8 @@ _Last updated: 7 Dec 2026 (merged R2.13 to R2.16: unit sizes, development assump
 
 ## Blockers
 - [ ] **3.3 live acceptance** needs a running model: either `ollama pull qwen3:8b` locally (free) or an Anthropic key with a spending limit. Then the 10 gold scenarios must produce valid specs. 5.1 and 7.1 wait on the same run.
-- [ ] **Change classifier not loadable in the backend:** `models/change_clf/model.joblib` is on Drive, not in Git, and `joblib` is missing from `backend/requirements.txt`. Until both are fixed, unselected edit messages answer "classifier not available" (4.4 to 3.4 routing). Owner: Omar.
+- [ ] **Local Qwen integration check (7 Dec):** The Qwen/spec mock tests pass (82), and the full backend suite passes (447 passed, 1 skipped) after installing the missing inference dependencies. A direct G001 run reports that it cannot reach `http://localhost:11434/v1`. This workstation has no Ollama server or GPU and about 3.3 GiB free RAM; no live model quality or valid-spec result has been measured. Run the 10 gold scenarios on a suitable Ollama host and record valid-spec rate, feature F1 and latency. Owner: Abdulrhman with the 3.3 provider decision owners.
+- [ ] **Change classifier not loadable in the backend:** `models/change_clf/model.joblib` is on Drive, not in Git. The local Qwen branch adds the missing `joblib` runtime dependency; until that branch merges and the trusted artifact is installed, unselected edit messages answer "classifier not available" (4.4 to 3.4 routing). Owner: Omar.
 - [ ] **5.3 acceptance needs the 300-message routing set.** Only 240 held-out rows exist; #32 routed 211 of 240 (87.9%) with a reproduced classifier, and no feature message reached the direct patch path. Owner: Reham (data) + Abdulrhman.
 
 ## Follow-ups from merged PRs
@@ -45,6 +46,7 @@ _Last updated: 7 Dec 2026 (merged R2.13 to R2.16: unit sizes, development assump
 - For 9 Dec only the tasks tagged "9 Dec" on that page: R1.3, R2.12 review, R4.1 baseline valuation, R7.3 (done), R7.4 demo close.
 
 ## Recently done
+- 7 Dec: Local Qwen readiness check on `codex/qwen-local-test`: pinned NumPy, scikit-learn and joblib for backend startup and inference. Qwen/spec mock tests: 82 passed; full backend suite: 447 passed, 1 skipped; frontend typecheck and 2 unit tests passed. Live Qwen acceptance remains open above.
 - 7 Dec: R2.13 (was R5.4): `data/real_estate/clean/unit_sizes.csv`, typical rented unit area for all 189 Riyadh districts × 5 types from REGA rents (rent ÷ rent per m²). City medians: apartment 112 m², studio 40, floor 203, duplex 212, villa 300. 667 of 945 rows have a district value, the rest fall back to the city median (`source = city`). MOJ 2023 labelled apartments are about 1.2× larger and do not rank districts the same way; noted in the data card. #43.
 - 7 Dec: R2.14 (was R5.5): `data/real_estate/clean/dev_assumptions.json`, 15 development cost and timing items with source, date and confidence. Official: RETT 5% (ZATCA, law in force 10 Apr 2025), building permit 3 SAR/m² in Riyadh (MOMAH fee regulation), brokerage 2.5% (REGA), white land fee up to 10% on plots or owners with 5,000 m² or more (MOMAH), off-plan escrow rules and 5% reservation cap (REGA). 5 items left `null` for the interviews. #44.
 - 7 Dec: merged #38 (R5.1, now R2.11: real estate review fixes), #39 (R5.2, now R7.3: slide charts), #40 (R5.3, now R2.12: real estate gold scenarios), #32 (phase 5 wiring: slots, dependencies, feasibility, change router, impact card, screenshot themes) and the `phase4-models` branch (4.2 palette and style clusters, 4.3 requirement classifier with XLM-R comparison, 4.5 effort estimator with the catalog fallback decision, 4.6 recommender). After merging all five: backend + ml tests 505 passed, 4 skipped. Ticked on the plan page: 3.1, 3.2, 3.4, 3.5, 4.2, 4.3, 4.5, 4.6, 5.2, 5.5.
